@@ -52,6 +52,13 @@ guide, and an offer of help.
 - The form is the only way to get the member QR. The public LongFast channel remains open to anyone for discovery.
 - The GitHub issue templates are for site problems and suggestions — explicitly *not* for join requests.
 
+## Amendment — 2026-12-23: a public WhatsApp group
+
+A public WhatsApp group invite (`chat.whatsapp.com/…`) is linked from the site's Join page and footer via
+`js/config.js`. It is the **open front door for chat** — anyone may join it. This does not change what is gated:
+the **member-channel QR code is still only sent through the join form**. Discord, when configured, follows the same
+rule. The group should be treated as semi-public: no keys, no precise locations, no personal data in it.
+
 ## Alternatives considered
 
 - **Open Discord/WhatsApp invite on the site.** Rejected: key would be public within days; spam.

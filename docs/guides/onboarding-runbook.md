@@ -43,7 +43,8 @@ Great to have you. PAK-MESH is a volunteer-run LoRa text mesh in Karachi; we're 
 successful proof-of-concept phase and you're joining the pilot cohort.
 
 1. Chats
-   Discord: [invite]   WhatsApp: [invite]
+   WhatsApp (public group, also linked on the site): https://chat.whatsapp.com/IQjiNSfni8e1m86p2GLKcP
+   Discord: [invite, if configured in js/config.js]
 
 2. Member channel — scan this QR in the Meshtastic app and choose REPLACE (not Add)
    [attach QR]

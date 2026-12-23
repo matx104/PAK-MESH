@@ -12,7 +12,8 @@ LoRaWAN, verified Dec 2026)*. Getting listed is Phase 2/3 work but the prerequis
 - [x] A name that doesn't imply official sponsorship — "PAK-MESH" ([ADR 0004](../decisions/0004-brand-pak-mesh-not-meshtastic-pakistan.md))
 - [x] A one-line description: *"PAK-MESH — an independent community Meshtastic mesh in Karachi, Pakistan. Region TH,
       slot 16 (923.875 MHz), LongFast."*
-- [ ] A **non-expiring Discord invite** (and/or WhatsApp) — required if we list a chat. Rotate only when needed.
+- [x] A **WhatsApp group invite** — <https://chat.whatsapp.com/IQjiNSfni8e1m86p2GLKcP> (public; listed on the site)
+- [ ] A **non-expiring Discord invite** — pending; add to `js/config.js` when it exists
 - [ ] Evidence of current activity: a monthly drill log or a screenshot of a node list with timestamps.
 
 ## 1. Meshtastic local groups page

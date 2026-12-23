@@ -27,7 +27,7 @@ window.PAKMESH = {
    */
   channels: {
     discord: "",
-    whatsapp: "",
+    whatsapp: "https://chat.whatsapp.com/IQjiNSfni8e1m86p2GLKcP",
     reddit: "https://www.reddit.com/r/MeshtasticPK/",
     telegram: ""
   },
