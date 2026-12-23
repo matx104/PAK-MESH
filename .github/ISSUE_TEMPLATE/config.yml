@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Join PAK-MESH
+    url: https://matx104.github.io/PAK-MESH/#join
+    about: Want to get on the mesh? Use the join form — a volunteer will reply with the invites and your member-channel QR.
+  - name: Setup guide
+    url: https://matx104.github.io/PAK-MESH/#start
+    about: Eight steps to your first node.
+  - name: Security report
+    url: https://github.com/matx104/PAK-MESH/security/advisories/new
+    about: Found a vulnerability or a leaked key? Report it privately.

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAK-MESH — Pakistan's community LoRa mesh · Karachi</title>
+  <meta name="description" content="PAK-MESH is a volunteer-run Meshtastic LoRa mesh in Karachi, Pakistan. Off-grid text messaging that hops node to node — no mobile network, no internet. Live proof of concept; new nodes welcome.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0f0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://matx104.github.io/PAK-MESH/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PAK-MESH">
+  <meta property="og:title" content="PAK-MESH — Pakistan's community LoRa mesh">
+  <meta property="og:description" content="Off-grid text messaging that hops node to node across Karachi. No mobile network, no internet. Live proof of concept — join the mesh.">
+  <meta property="og:url" content="https://matx104.github.io/PAK-MESH/">
+  <meta property="og:image" content="https://matx104.github.io/PAK-MESH/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PAK-MESH — Pakistan's community LoRa mesh">
+  <meta name="twitter:description" content="Off-grid text messaging that hops node to node across Karachi. Live proof of concept — join the mesh.">
+  <meta name="twitter:image" content="https://matx104.github.io/PAK-MESH/assets/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      try {
+        var t = localStorage.getItem("pm-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        r.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M8.5 15.5a5 5 0 0 1 0-7M15.5 15.5a5 5 0 0 0 0-7M19.1 19.1a10 10 0 0 0 0-14.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5a4.5 4.5 0 0 1 5.5 4.4"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10a5 5 0 0 1 10 0v7H7v-7z"/><path d="M9 4l1.2 2.4M15 4l-1.2 2.4"/><path d="M10 13h.01M14 13h.01" stroke-width="2.6"/></g></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-1.3-1.6-3.8-1.4-5 .3-1.4 2-1 5.5.9 8 .9 1.2 2 2.2 3.1 2 1-.2 1.2-.7 2-.7s1 .5 2 .7c1.1.2 2.2-.8 3.1-2 1.9-2.5 2.3-6 .9-8-1.2-1.7-3.7-1.9-5-.3z"/><path d="M12 8c0-2 1-3.5 2.5-4"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.3c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3 5.4 3.3 5.4 3.3a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.7c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><circle cx="9" cy="14.5" r="2"/><path d="M14 13h3M14 16h3M12 9V5M12 5L9 3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M17 13V7M14 9.5l3-3 3 3"/></g></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 14v6M14 20h.01"/></g></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-antenna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 10v11M8 21h8"/><circle cx="12" cy="8" r="2"/><path d="M7.5 3.5a6 6 0 0 0 0 9M16.5 3.5a6 6 0 0 1 0 9"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h8M16 6h4M4 12h3M11 12h9M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></g></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M6 10v4M10 10v4"/></g></symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#home" data-route="home"><img src="assets/logo.svg" alt="" width="30" height="30">PAK-MESH <span class="sub">KHI</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#start" data-route="start">Start here</a>
+        <a href="#apps" data-route="apps">Apps</a>
+        <a href="#hardware" data-route="hardware">Hardware</a>
+        <a href="#radio" data-route="radio">Radio plan</a>
+        <a href="#map" data-route="map">Map</a>
+        <a href="#kb" data-route="kb">Knowledge base</a>
+        <a href="#faq" data-route="faq">FAQ</a>
+        <a href="#about" data-route="about">About</a>
+      </nav>
+      <div class="head-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg class="ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn--primary" href="#join" data-route="join"><span class="btn-long">Join the mesh</span><span class="btn-short">Join</span></a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="ico-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#start" data-route="start">Start here</a>
+    <a href="#apps" data-route="apps">Apps</a>
+    <a href="#hardware" data-route="hardware">Hardware</a>
+    <a href="#radio" data-route="radio">Radio plan</a>
+    <a href="#map" data-route="map">Map</a>
+    <a href="#kb" data-route="kb">Knowledge base</a>
+    <a href="#faq" data-route="faq">FAQ</a>
+    <a href="#about" data-route="about">About</a>
+    <a href="#team" data-route="team">Team</a>
+    <a class="btn btn--primary" href="#join" data-route="join">Join the mesh</a>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- ===================== HOME ===================== -->
+      <section class="page" id="home" data-title="PAK-MESH — Pakistan's community LoRa mesh · Karachi">
+        <div class="hero">
+          <div class="hero-grid">
+            <div>
+              <span class="pill pill--live"><span class="dot"></span> Proof of concept · live in Karachi</span>
+              <h1>Text messages that <span class="accent">don't need a network.</span></h1>
+              <p class="lead">PAK-MESH is a volunteer-run radio mesh. Small LoRa devices pass short text messages hop by hop across Karachi — no mobile coverage, no internet, no account. When the grid or the mobile network goes down, the mesh keeps talking.</p>
+              <div class="hero-actions">
+                <a class="btn btn--primary" href="#start">Start here — 15-minute setup <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="#join">Ask to join</a>
+              </div>
+              <p class="hero-note">New to all this? <a href="#about">What is PAK-MESH?</a> &nbsp;·&nbsp; Have a board already? <a href="#radio">Jump to the radio plan</a>.</p>
+              <div class="stat-row">
+                <div class="stat"><b>920–925 MHz</b><span>Region TH</span></div>
+                <div class="stat"><b>3 hops</b><span>Default reach</span></div>
+                <div class="stat"><b>≈200 bytes</b><span>Per message</span></div>
+                <div class="stat"><b>Rs 3,000+</b><span>To get on air</span></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="mesh-panel">
+                <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="var(--brand)" stop-opacity=".18"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <rect width="500" height="400" fill="url(#g)"/>
+                  <g stroke="var(--line-2)" stroke-width="1.6" fill="none">
+                    <line class="dash" x1="125" y1="262" x2="250" y2="150"/>
+                    <line class="dash" x1="250" y1="150" x2="385" y2="225"/>
+                    <line class="dash" x1="250" y1="150" x2="190" y2="92"/>
+                    <line class="dash" x1="385" y1="225" x2="425" y2="112"/>
+                    <line class="dash" x1="125" y1="262" x2="305" y2="325"/>
+                    <line class="dash" x1="385" y1="225" x2="305" y2="325"/>
+                  </g>
+                  <g>
+                    <circle class="node-ring" cx="125" cy="262" r="9" fill="none" stroke="var(--brand)" stroke-width="1.5"/>
+                    <circle class="node-ring d1" cx="250" cy="150" r="9" fill="none" stroke="var(--brand)" stroke-width="1.5"/>
+                    <circle class="node-ring d2" cx="385" cy="225" r="9" fill="none" stroke="var(--brand)" stroke-width="1.5"/>
+                  </g>
+                  <g>
+                    <circle cx="125" cy="262" r="11" fill="var(--brand)"/><circle cx="125" cy="262" r="4" fill="var(--brand-ink)"/>
+                    <circle cx="250" cy="150" r="9" fill="var(--text)"/><circle cx="250" cy="150" r="3.2" fill="var(--bg)"/>
+                    <circle cx="385" cy="225" r="9" fill="var(--text)"/><circle cx="385" cy="225" r="3.2" fill="var(--bg)"/>
+                    <circle cx="190" cy="92" r="7" fill="var(--muted)"/>
+                    <circle cx="425" cy="112" r="7" fill="var(--muted)"/>
+                    <circle cx="305" cy="325" r="7" fill="var(--muted)"/>
+                  </g>
+                  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="var(--muted)">
+                    <text x="142" y="284">your node</text>
+                    <text x="266" y="146">relay</text>
+                    <text x="402" y="229">neighbour</text>
+                    <text x="150" y="76">roof node</text>
+                    <text x="384" y="96">roof node</text>
+                    <text x="322" y="344">node</text>
+                  </g>
+                  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="var(--brand-2)">
+                    <text x="182" y="196">hop 1</text>
+                    <text x="322" y="198">hop 2</text>
+                  </g>
+                </svg>
+                <div class="mesh-caption">
+                  <span class="pill">923.875 MHz</span>
+                  <span class="pill">LongFast</span>
+                  <span class="pill">managed flooding</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">What it is</span>
+            <h2>A network you and your neighbours own.</h2>
+          </div>
+          <div class="grid grid--3">
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-wave"/></svg></span>
+              <h3>Off-grid by design</h3>
+              <p>Messages travel as radio packets, relayed by every node that hears them. No towers, no SIM, no ISP. Works through load-shedding on a power bank.</p>
+            </div>
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+              <h3>Community-run</h3>
+              <p>Founded and operated by volunteers in Karachi. Every rooftop relay is someone's contribution. The more nodes, the further the mesh reaches.</p>
+            </div>
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <h3>Private where it matters</h3>
+              <p>The member channel is encrypted end to end. Direct messages are readable only by the recipient. Node names on the public channel are not — so we never use real names there.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">How a message travels</span>
+            <h2>Your phone → your node → the mesh</h2>
+            <p class="sub">Each message is repeated by nodes that hear it, up to the hop limit (3 by default). It's called managed flooding, and it's why a message can travel well beyond one radio's range.</p>
+          </div>
+          <div class="flow">
+            <div class="flow-step"><h3>Your phone</h3><p>Pairs with your node over Bluetooth. The Meshtastic app is where you type, configure and see the network.</p></div>
+            <div class="flow-step"><h3>Your node</h3><p>A small LoRa radio, about the size of a matchbox, that sends your message out on 923.875 MHz.</p></div>
+            <div class="flow-step"><h3>The mesh</h3><p>Every node that hears a packet repeats it, up to three relays deep. Rooftop nodes reach further and stitch neighbourhoods together.</p></div>
+          </div>
+          <p class="small muted" style="margin-top:16px">Want the plain-language physics? Read <a href="https://omairaslam.com/lora/how-it-works.html" target="_blank" rel="noopener">How LoRa works, explained simply</a> — a 2-minute guide by our chair, Omair Aslam.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">Live map</span>
+            <h2>Who's on the air?</h2>
+            <p class="sub">Reported nodes from public MQTT feeds. Most PAK-MESH nodes do <em>not</em> uplink their positions, so a quiet map is not an empty mesh. <a href="#map">About the map</a></p>
+          </div>
+          <div class="map-frame">
+            <iframe title="Live Meshtastic node map centred on Karachi (MeshMap.live)" src="https://meshmap.live/embed/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=10&amp;theme=dark" loading="lazy" allow="geolocation; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="map-caption"><span>Map data: MeshMap.live · reported nodes show presence, not coverage.</span><a href="https://meshmap.live/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=10" target="_blank" rel="noopener">Open full map ↗</a></div>
+        </div>
+
+        <div class="section">
+          <div class="cta-band">
+            <div>
+              <span class="eyebrow">Where do you want to start?</span>
+              <h2>Three ways onto the mesh</h2>
+              <p>Pick the one that sounds like you. Each takes under 20 minutes to read.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn--primary" href="#start">I'm new — set up my first node</a>
+              <a class="btn btn--ghost" href="#radio">I have a radio — give me the settings</a>
+              <a class="btn btn--ghost" href="#join">I want to help — count me in</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section class="page" id="about" data-title="About — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">About</span>
+          <h2>A mesh for when it matters, built in the ordinary times.</h2>
+          <p class="lead">PAK-MESH exists so that Karachi has a communications layer that nobody can switch off — and so that a generation of Pakistanis learns radio, firmware and network thinking with their own hands.</p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>What PAK-MESH is</h3>
+            <ul>
+              <li>A <strong>text-messaging mesh</strong>: short messages (about 200 bytes — roughly 200 Latin characters or 100 in Urdu script) relayed node to node.</li>
+              <li><strong>Community-owned</strong>: founded in Karachi by four volunteers, grown one rooftop at a time.</li>
+              <li><strong>Open</strong>: open firmware, open knowledge base, open membership. Everything we decide is written down.</li>
+              <li><strong>Encrypted where it counts</strong>: a members-only channel and end-to-end direct messages.</li>
+              <li>Currently a <strong>successful proof of concept</strong>, onboarding its first wider cohort of operators.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What PAK-MESH is not</h3>
+            <ul>
+              <li><strong>Not the internet.</strong> No photos, video or browsing. LoRa trades speed for range.</li>
+              <li><strong>Not an emergency service.</strong> Call 15 (police), 1122 (rescue) or 115 (Edhi) first. The mesh is a supplement, not a substitute.</li>
+              <li><strong>Not a commercial network</strong> and not affiliated with Meshtastic LLC. <em>Meshtastic</em> is their registered trademark; we're an independent community that runs their open-source firmware.</li>
+              <li><strong>Not guaranteed delivery.</strong> Messages are best-effort. If it matters, ask for a reply.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">Why Karachi</span>
+            <h2>Dense city, tall buildings, fragile links</h2>
+          </div>
+          <div class="grid grid--3">
+            <div class="card"><h3>Outages happen</h3><p>Load-shedding, monsoon flooding and backhaul cuts all take mobile networks down. A radio mesh with a power bank doesn't care.</p></div>
+            <div class="card"><h3>Height beats power</h3><p>Karachi's density kills street-level range. One rooftop node per neighbourhood changes the map more than any amplifier could. That's why we organise relays.</p></div>
+            <div class="card"><h3>Nobody had done it here</h3><p>Pakistan has no official Meshtastic group in the global directory yet. We're building it from scratch — and documenting everything so the next city doesn't have to.</p></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><span class="eyebrow">Roadmap</span><h2>Proof of concept → pilot → city mesh</h2></div>
+          <ol class="timeline">
+            <li class="done"><span class="marker">✓</span><h3>Proof of concept <span class="pill pill--live">done</span></h3><p>Founders' nodes talk to each other across Karachi. Radio plan chosen and written up. <strong>Outcome: successful.</strong></p></li>
+            <li class="now"><span class="marker">●</span><h3>Pilot cohort <span class="pill">now</span></h3><p>Onboard the first 10–20 member nodes, light up 1–2 rooftop relays, run a monthly check-in drill. <a href="#join">Request to join</a> or offer a rooftop.</p></li>
+            <li><span class="marker">3</span><h3>City mesh</h3><p>Continuous coverage between major districts, a public node registry, and a directory listing in the Meshtastic local groups page and MeshAtlas.</p></li>
+            <li><span class="marker">4</span><h3>National chapters</h3><p>Repeat the playbook in Lahore and Islamabad with the same radio plan and knowledge base. Same standard, more cities.</p></li>
+          </ol>
+          <p class="small muted" style="margin-top:18px">Targets and exit criteria: <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/roadmap.md" target="_blank" rel="noopener">docs/community/roadmap.md</a></p>
+        </div>
+
+        <div class="section">
+          <div class="cta-band">
+            <div>
+              <span class="eyebrow">The people</span>
+              <h2>Four founders, one radio plan</h2>
+              <p>PAK-MESH started as a proof of concept among four people in Karachi. It's grown by teaching, not by gatekeeping.</p>
+            </div>
+            <div class="actions"><a class="btn btn--primary" href="#team">Meet the team</a><a class="btn btn--ghost" href="#kb">Read the knowledge base</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== START (onboarding) ===================== -->
+      <section class="page" id="start" data-title="Start here — 15-minute setup — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Start here</span>
+          <h2>Your first node, in eight steps.</h2>
+          <p class="lead">About 15 minutes once the hardware is in hand, and roughly Rs 6,250 for the common starter board. Tick each step as you go — your progress is saved on this device.</p>
+        </div>
+
+        <div class="progress no-print" id="progress" aria-live="polite">
+          <div class="progress-top">
+            <span id="progress-label">0 of 8 steps done</span>
+            <span class="muted small">Saved on this device <button class="btn btn--small btn--ghost progress-actions" type="button" id="progress-reset">Reset</button></span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Setup progress"><span id="progress-fill"></span></div>
+        </div>
+
+        <ol class="steps" id="steps">
+          <li class="step" data-step="radio">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Get a radio</h3>
+            <div class="step-body">
+              <p>You need a supported LoRa board in the <strong>868/915 MHz</strong> variant. In Pakistan the usual starter is a <strong>Heltec V3</strong> (≈ Rs 6,250 at Digilog, December 2026). A DIY ESP32 + RFM95 node costs about Rs 3,025 if you can solder.</p>
+              <p><strong>Never buy 433 MHz</strong> boards or modules (Ra-01, Ra-02): they cannot reach our band. <a href="#hardware">Full hardware guide →</a></p>
+            </div>
+          </li>
+          <li class="step" data-step="app">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Install the Meshtastic app</h3>
+            <div class="step-body">
+              <p>Android or iPhone — the official app is free. It pairs with your node over Bluetooth and is where you configure everything and chat.</p>
+              <p><a href="https://play.google.com/store/apps/details?id=com.geeksville.mesh" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/app/id1586432531" target="_blank" rel="noopener">App Store</a> · <a href="#apps">QR codes and the web client</a></p>
+            </div>
+          </li>
+          <li class="step" data-step="flash">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Flash the firmware</h3>
+            <div class="step-body">
+              <p>On a computer with Chrome or Edge, open <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a>, plug the board in by USB, pick your board model and the <strong>newest release marked stable</strong> (not an alpha), and flash. Choose <strong>full erase</strong> if the board arrived with firmware on it.</p>
+              <p>Fit the antenna <em>before</em> connecting power. If you attach a lithium cell, check its red/black wires match the +/− marks on the board — a reversed cell destroys it.</p>
+            </div>
+          </li>
+          <li class="step" data-step="settings">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Pair, then set the radio</h3>
+            <div class="step-body">
+              <p>Open the app, connect to your node (PIN on the screen; <code>123456</code> on boards without one) and follow the guided setup. Then make sure every value below matches — <strong>every node on PAK-MESH uses exactly these</strong>.</p>
+              <div class="spec" style="margin-top:12px">
+                <div class="setting"><span class="setting-label"><b>Region</b><small>Meshtastic has no "Pakistan" entry</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b>Frequency slot</b><small>Set by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b>Modem preset</b><small>250 kHz / SF11</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b>Transmit power</b><small>With the stock antenna; see the <a href="#radio">power table</a></small></span><span class="setting-value">20 dBm <button class="copy-btn" type="button" data-copy="20" aria-label="Copy power 20 dBm"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b>Device role</b><small>Rooftop relays use CLIENT_BASE</small></span><span class="setting-value">CLIENT <button class="copy-btn" type="button" data-copy="CLIENT" aria-label="Copy role CLIENT"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b>Override duty cycle</b><small>Keep off — TH limits airtime to 10% an hour</small></span><span class="setting-value">OFF</span></div>
+              </div>
+              <p class="small muted" style="margin-top:12px">A power value of <code>0</code> means "maximum the firmware allows", not zero. Type a real number. Why these values: <a href="#radio">Radio plan</a>.</p>
+            </div>
+          </li>
+          <li class="step" data-step="name">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Name your node</h3>
+            <div class="step-body">
+              <p>Give it a long name and a short name (4 characters). Node names are broadcast on your primary channel — <strong>never your real name, phone number or address</strong>. A good pattern is <code>KHI-&lt;area&gt;-&lt;number&gt;</code>, e.g. <code>KHI-Clifton-03</code> with the short name <code>CLF3</code>.</p>
+            </div>
+          </li>
+          <li class="step" data-step="channels">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Add the channels</h3>
+            <div class="step-body">
+              <p>When you join, we send you a <strong>QR code for the member channel</strong>. Scan it in the app and choose <strong>Replace</strong>, not Add. That makes it your primary channel, so node info, position and telemetry stay under the member key. Optionally add the default public <code>LongFast</code> channel second, for reaching non-members.</p>
+              <p>We never publish the member key. Typing the channel name by hand does <em>not</em> reproduce it — you need the QR code or the share link.</p>
+            </div>
+          </li>
+          <li class="step" data-step="test">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Test it</h3>
+            <div class="step-body">
+              <p>Send a message across the room, then walk to the end of your street with the node while someone watches at home. Check the Nodes list: neighbours appear as they're heard. If a message shows as "acknowledged", a neighbour relayed it — that's the mesh working.</p>
+            </div>
+          </li>
+          <li class="step" data-step="register">
+            <label class="check"><input type="checkbox"> Done</label>
+            <h3>Register your node and say hello</h3>
+            <div class="step-body">
+              <p>Add your node (short name, role, area — never your exact location) to <code>data/nodes.json</code>, or ask us to do it. Then introduce yourself in the member chat. Read <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">etiquette and safety</a> — it's two minutes and saves everyone grief.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="section">
+          <div class="print-card">
+            <h3>Setup card <button class="btn btn--small btn--ghost no-print" type="button" data-print><svg aria-hidden="true"><use href="#i-print"/></svg> Print this card</button></h3>
+            <table>
+              <tr><th scope="row">Region</th><td><span class="mono">TH</span> — 920–925 MHz</td></tr>
+              <tr><th scope="row">Frequency</th><td>Slot <span class="mono">16</span> → <span class="mono">923.875 MHz</span></td></tr>
+              <tr><th scope="row">Preset</th><td><span class="mono">LongFast</span> (250 kHz / SF11)</td></tr>
+              <tr><th scope="row">Power</th><td><span class="mono">20 dBm</span> with stock antenna · <span class="mono">16 dBm</span> with 8 dBi · <span class="mono">13 dBm</span> with 11 dBi</td></tr>
+              <tr><th scope="row">Role</th><td><span class="mono">CLIENT</span> · relays <span class="mono">CLIENT_BASE</span></td></tr>
+              <tr><th scope="row">Hop limit</th><td><span class="mono">3</span> (default)</td></tr>
+              <tr><th scope="row">Duty cycle</th><td>Override: <span class="mono">OFF</span></td></tr>
+              <tr><th scope="row">Channels</th><td>Primary: member channel (QR from us) · Secondary: public <span class="mono">LongFast</span></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="cta-band">
+            <div><span class="eyebrow">Stuck?</span><h2>Someone has seen it before.</h2><p>Pairing failures, "UNSET" region, a node that goes quiet — all common, all fixable.</p></div>
+            <div class="actions"><a class="btn btn--primary" href="#faq">Troubleshooting &amp; FAQ</a><a class="btn btn--ghost" href="#join">Ask us directly</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== APPS ===================== -->
+      <section class="page" id="apps" data-title="Apps — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">The mobile app</span>
+          <h2>Your phone is the screen and keyboard.</h2>
+          <p class="lead">Meshtastic nodes have no keyboard. The free official app on your phone does everything: pairing, settings, channels, chat, the list of nodes you can hear, and a signal survey that shows where your node reaches.</p>
+        </div>
+
+        <div class="store-grid">
+          <div class="card store-card">
+            <div>
+              <span class="card-kicker"><svg style="width:16px;height:16px;vertical-align:-3px" aria-hidden="true"><use href="#i-android"/></svg> Android</span>
+              <h3>Meshtastic for Android</h3>
+              <p>Install from Google Play, then pair over Bluetooth. A guided setup walks new nodes through region, name and channels, and a signal survey shows coverage as a heatmap while you walk.</p>
+              <div class="store-badges"><a class="btn btn--primary btn--small" href="https://play.google.com/store/apps/details?id=com.geeksville.mesh" target="_blank" rel="noopener">Open in Google Play <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="qr" title="QR code linking to Meshtastic on Google Play"><img src="assets/qr-play-store.svg" alt="QR code: Meshtastic on Google Play" width="132" height="132" loading="lazy"></div>
+          </div>
+          <div class="card store-card">
+            <div>
+              <span class="card-kicker"><svg style="width:16px;height:16px;vertical-align:-3px" aria-hidden="true"><use href="#i-apple"/></svg> iPhone / iPad</span>
+              <h3>Meshtastic for iOS</h3>
+              <p>iOS 17.5 and newer. Scan channel QR codes with the camera, configure over Bluetooth, and add home-screen widgets for messages, telemetry and the node map.</p>
+              <div class="store-badges"><a class="btn btn--primary btn--small" href="https://apps.apple.com/app/id1586432531" target="_blank" rel="noopener">Open in the App Store <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="qr" title="QR code linking to Meshtastic on the App Store"><img src="assets/qr-app-store.svg" alt="QR code: Meshtastic on the App Store" width="132" height="132" loading="lazy"></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><span class="eyebrow">Also useful</span><h2>Web client and flasher</h2></div>
+          <div class="grid grid--2">
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <h3>Web client</h3>
+              <p>Configure a node from a computer over USB or Bluetooth in Chrome or Edge — handy when a phone keyboard is too small for long names or URLs.</p>
+              <p style="margin-top:12px"><a class="btn btn--ghost btn--small" href="https://client.meshtastic.org" target="_blank" rel="noopener">client.meshtastic.org</a></p>
+            </div>
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+              <h3>Web flasher</h3>
+              <p>Installs and updates firmware from the browser. Always pick the newest release marked <strong>stable</strong>; alphas change the storage format and can strand your node.</p>
+              <p style="margin-top:12px"><a class="btn btn--ghost btn--small" href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="two-col">
+            <div>
+              <h3>What the app gives you</h3>
+              <ul>
+                <li><strong>Messages</strong> — channel chat and direct messages, with delivery acknowledgements.</li>
+                <li><strong>Nodes</strong> — every node you've heard, with signal quality, distance and last-seen time.</li>
+                <li><strong>Map and signal survey</strong> — see your coverage as a heatmap while you walk (Android).</li>
+                <li><strong>Channels</strong> — create, scan and share channels as QR codes or links.</li>
+                <li><strong>Settings</strong> — region, preset, power, roles, modules — all of <a href="#radio">our radio plan</a> lives here.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Keep firmware and app in step</h3>
+              <p>The app and the node's firmware are versioned together. Keep the whole mesh on the same <strong>stable</strong> line — mixing alphas is a common cause of "my node stopped talking". When a new stable lands, we post it in the member chat with a one-line changelog.</p>
+              <div class="callout callout--info">
+                <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-info"/></svg> Reading this on a laptop?</div>
+                <p>Scan this with your phone to open the guide there, then follow along while you flash.</p>
+                <div style="display:flex;gap:14px;align-items:center">
+                  <img src="assets/qr-site.svg" alt="QR code: open the PAK-MESH guide" width="112" height="112" loading="lazy" style="background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)">
+                  <span class="small mono">matx104.github.io/PAK-MESH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== HARDWARE ===================== -->
+      <section class="page" id="hardware" data-title="Hardware — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Hardware</span>
+          <h2>What to buy, and what to avoid.</h2>
+          <p class="lead">Any board supported by Meshtastic will work if it's the right frequency variant. Prices below are from the chair's <a href="https://omairaslam.com/lora/buy-pk.html" target="_blank" rel="noopener">Buying in Pakistan</a> guide, checked December 2026 — they will drift. The official device list is at <a href="https://meshtastic.org/docs/hardware/devices/" target="_blank" rel="noopener">meshtastic.org/docs/hardware/devices</a>.</p>
+        </div>
+
+        <div class="callout callout--warn">
+          <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-alert"/></svg> The one rule</div>
+          <p>Buy the <strong>868/915 MHz</strong> variant of every board. Never <strong>433 MHz</strong> — Ra-01/Ra-02 modules and "433" boards physically cannot tune to our 920–925 MHz band.</p>
+        </div>
+
+        <h3 style="margin-top:28px">Good starter boards</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Board</th><th>Approx. price</th><th>Why</th><th>Flash as</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Heltec V3</strong> (V3.4)<br><span class="small muted">the common starter in Pakistan</span></td><td class="nowrap">Rs 6,250<br><span class="small muted">$15–30 imported</span></td><td>Small OLED screen, huge community, fits in a pocket. The V3.4 sold locally uses the newer SX1262 radio.</td><td><span class="mono">Heltec V3</span></td></tr>
+              <tr><td><strong>Seeed XIAO ESP32S3 + Wio-SX1262</strong></td><td class="nowrap">$9.90 at launch</td><td>Cheapest entry, tiny. No screen, so the pairing PIN is <span class="mono">123456</span>.</td><td><span class="mono">XIAO ESP32S3 WIO SX1262</span></td></tr>
+              <tr><td><strong>Seeed XIAO nRF52840 + Wio-SX1262</strong></td><td class="nowrap">$13–16</td><td>Runs for weeks on a small cell. No Wi-Fi, no screen. Best for a node you'll carry daily.</td><td><span class="mono">XIAO nRF52840 + Wio-SX1262</span></td></tr>
+              <tr><td><strong>Heltec V4</strong></td><td class="nowrap">$25–40</td><td>Adds a solar input for a rooftop. Can transmit above our legal limit — <a href="#radio">set the power yourself</a>.</td><td><span class="mono">Heltec V4</span></td></tr>
+              <tr><td><strong>Elecrow ThinkNode M2</strong></td><td class="nowrap">$21.90<br><span class="small muted">$43.90 cased</span></td><td>Ready-made outdoor node in a case. Reference price only — this guide buys in Pakistan.</td><td><span class="mono">ThinkNode M2</span></td></tr>
+              <tr><td><strong>DIY: ESP32 + RFM95</strong></td><td class="nowrap">≈ Rs 3,025<br><span class="small muted">local parts</span></td><td>Cheapest on-air cost. Needs soldering. Great for relays.</td><td><span class="mono">DIY V1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px">Vendors, antennas and a full shopping list: <a href="https://omairaslam.com/lora/shops.html" target="_blank" rel="noopener">Shops for parts</a> · <a href="https://omairaslam.com/lora/best-buys.html" target="_blank" rel="noopener">Cheapest, easiest and best buys</a> · <a href="https://omairaslam.com/lora/choose-board.html" target="_blank" rel="noopener">Choosing a board</a></p>
+
+        <div class="section">
+          <div class="two-col">
+            <div>
+              <h3>Avoid</h3>
+              <ul>
+                <li><strong>433 MHz</strong> boards and modules (Ra-01, Ra-02). Wrong band.</li>
+                <li><strong>Older SX127x boards for new purchases</strong> (Heltec V2.x, old T-Beam V1.x). Still supported, no longer recommended.</li>
+                <li><strong>nRF52832 boards.</strong> The 2.8 firmware line is reported to drop them.</li>
+                <li><strong>ESP32 boards for a phone-paired node that must run for days</strong> on battery. They draw more; use nRF52 for that.</li>
+                <li><strong>Boards pre-set to the US region.</strong> "915 MHz" stock may arrive set to US, which transmits on Pakistan's mobile band. Full-erase and reflash before first use.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Antennas and power</h3>
+              <ul>
+                <li><strong>Fit the antenna before power.</strong> Transmitting without one can damage the radio.</li>
+                <li><strong>Height beats power.</strong> A node on an upper-floor window outperforms a more powerful one at street level. See <a href="https://omairaslam.com/lora/antennas.html" target="_blank" rel="noopener">Antennas and placement</a>.</li>
+                <li><strong>A power bank is enough.</strong> Check that it stays on with a board attached — some cut off on low current.</li>
+                <li><strong>Battery polarity.</strong> Plugs of the same shape are often wired the other way round. Check +/− before plugging in any lithium cell.</li>
+                <li><strong>High-gain antenna?</strong> Lower the transmit power to stay under 200 mW ERP. <a href="#radio">Power table</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="cta-band">
+            <div><span class="eyebrow">Rooftop owners</span><h2>Your roof is worth more than your money.</h2><p>A node on a high roof stitches neighbourhoods together. If you can host one — power, a window, a mast — tell us in the join form.</p></div>
+            <div class="actions"><a class="btn btn--primary" href="#join">Offer a rooftop</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== RADIO PLAN ===================== -->
+      <section class="page" id="radio" data-title="Radio plan — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Radio plan</span>
+          <h2>One band. One slot. One preset.</h2>
+          <p class="lead">Everyone uses the same settings so everyone can hear everyone. This is the community standard; the reasoning behind it is written up as <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0001-use-region-th-920-925-mhz.md" target="_blank" rel="noopener">decision record 0001</a>.</p>
+        </div>
+
+        <div class="spec">
+          <div class="setting"><span class="setting-label"><b>Region</b><small>Sits inside PTA's 920–925 MHz SRD band</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b>Frequency slot</b><small>Set the number by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b>Centre frequency</b><small>Slot 16 on TH</small></span><span class="setting-value">923.875 MHz <button class="copy-btn" type="button" data-copy="923.875" aria-label="Copy frequency 923.875 MHz"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b>Modem preset</b><small>250 kHz bandwidth · SF11 · coding rate 4/5</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b>Hop limit</b><small>Relays per message; 3 is the default, 7 the maximum</small></span><span class="setting-value">3</span></div>
+          <div class="setting"><span class="setting-label"><b>Channel bandwidth</b><small>Defined by the preset — don't change it</small></span><span class="setting-value">250 kHz</span></div>
+          <div class="setting"><span class="setting-label"><b>Override duty cycle</b><small>TH stops transmitting at 10% airtime per hour</small></span><span class="setting-value">OFF</span></div>
+          <div class="setting"><span class="setting-label"><b>Device role</b><small>CLIENT for handhelds, CLIENT_BASE for rooftop relays</small></span><span class="setting-value">CLIENT</span></div>
+        </div>
+
+        <div class="section">
+          <div class="two-col">
+            <div>
+              <h3>Transmit power — set it for your antenna</h3>
+              <p>Meshtastic's region maximum is a <em>firmware ceiling</em>, not the legal limit. PTA allows up to <strong>200 mW ERP</strong> on 920–925 MHz, and ERP counts your antenna's gain. Subtract the gain:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Antenna</th><th>Set power to</th></tr></thead>
+                  <tbody>
+                    <tr><td>Stock rubber-duck (~2 dBi)</td><td><span class="mono">20 dBm</span></td></tr>
+                    <tr><td>3 dBi roof antenna</td><td><span class="mono">20 dBm</span></td></tr>
+                    <tr><td>8 dBi outdoor</td><td><span class="mono">16 dBm</span></td></tr>
+                    <tr><td>11 dBi outdoor</td><td><span class="mono">13 dBm</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top:10px">On a board with a built-in amplifier, make sure the number you set is the power that comes out. In Meshtastic a setting of <code>0</code> means "region maximum", not zero.</p>
+            </div>
+            <div>
+              <h3>Why not EU_868, US or IN?</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Region</th><th>Fits PTA's table?</th><th>Why</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="mono">TH</span> / <span class="mono">TW</span><br><span class="small muted">920–925 MHz</span></td><td class="tbl-ok">Yes</td><td>Highest licence-free allowance (200 mW ERP). TH adds a 10% duty-cycle cap, the more cautious choice.</td></tr>
+                    <tr><td><span class="mono">EU_868</span><br><span class="small muted">869.4–869.65 MHz</span></td><td class="tbl-no">No</td><td>Not inside any band in PTA's SRD table. Some forum threads mention 868 MHz; our reading of the framework says otherwise.</td></tr>
+                    <tr><td><span class="mono">US</span><br><span class="small muted">902–928 MHz</span></td><td class="tbl-no">No</td><td>Overlaps Pakistan's 900 MHz <em>mobile</em> band (880–915 / 925–960 MHz). You'd be transmitting on top of a licensed network.</td></tr>
+                    <tr><td><span class="mono">IN</span> / <span class="mono">NP_865</span><br><span class="small muted">865–868 MHz</span></td><td class="tbl-warn">Too weak</td><td>Allowed, but under 20 mW with a listed range of 10 m. Useless for a mesh.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="callout callout--warn">
+            <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-alert"/></svg> Not legal advice — and there are open questions</div>
+            <p>Pakistan's regulator is the <strong>Pakistan Telecommunication Authority (PTA)</strong>; spectrum is coordinated with the Frequency Allocation Board. Short-range devices may be used licence-free inside band limits on a <em>secondary, non-interference</em> basis — but the framework also makes <strong>type approval</strong> a condition, lists a 100 m range for this band, and is silent on <strong>encryption</strong> over SRD links. Hobby boards almost certainly lack type approval. Read the full analysis in <a href="https://omairaslam.com/lora/rules.html" target="_blank" rel="noopener">Radio rules in Pakistan</a> and in <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">our PTA notes</a>. Ask PTA in writing if you need certainty.</p>
+            <ul class="small" style="margin-bottom:0">
+              <li>Framework: <a href="https://www.pta.gov.pk/assets/media/2025-12-18-Revised-IoT-and-SRD-Framework-18-Dec-2025.pdf" target="_blank" rel="noopener">PTA Regulatory Framework for Short Range Devices and Terrestrial IoT Services</a> (v1.4, 18 Dec 2025).</li>
+              <li>Stop transmitting if you interfere with anything. Keep the network private and non-commercial.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><span class="eyebrow">How sure are we?</span><h2>What's verified, what's inferred, what's open</h2></div>
+          <div class="grid grid--3">
+            <div class="card card--flat"><span class="tag tag--verified">verified</span><h3 style="margin-top:12px">The region table</h3><p>TH's frequency range, power ceiling and 10% duty cycle were read from Meshtastic's firmware source by the chair's guide (December 2026).</p></div>
+            <div class="card card--flat"><span class="tag tag--inferred">inferred</span><h3 style="margin-top:12px">Slot 16</h3><p>That slot 16 is 923.875 MHz, and that it lines up with the public LongFast channel, is arithmetic from the region table — not a statement from PTA or Meshtastic.</p></div>
+            <div class="card card--flat"><span class="tag tag--open">open</span><h3 style="margin-top:12px">Authorisation</h3><p>Whether a private mesh needs type approval or any authorisation beyond the SRD limits — and whether encrypted traffic is permitted — is unresolved. We keep the network private and non-commercial, and we're asking PTA.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MAP ===================== -->
+      <section class="page" id="map" data-title="Live map — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Live map</span>
+          <h2>The mesh, as far as it reports.</h2>
+          <p class="lead">This map shows nodes that forward their position over the internet to a public MQTT server. <strong>Many PAK-MESH nodes choose not to</strong>, and encrypted or offline nodes never appear. Treat it as a floor, not a ceiling.</p>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="seg" role="group" aria-label="Network">
+            <button type="button" data-network="meshtastic" aria-pressed="true">Meshtastic</button>
+            <button type="button" data-network="meshcore" aria-pressed="false">MeshCore</button>
+            <button type="button" data-network="reticulum" aria-pressed="false">Reticulum</button>
+          </div>
+          <a class="btn btn--ghost btn--small" href="https://meshmap.live/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=11" target="_blank" rel="noopener">Open full map ↗</a>
+        </div>
+        <div class="map-frame">
+          <iframe id="mesh-map" title="Live Meshtastic node map centred on Karachi (MeshMap.live)" src="https://meshmap.live/embed/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=11&amp;theme=dark" allow="geolocation; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-caption">
+          <span>Map: <a href="https://meshmap.live/about/" target="_blank" rel="noopener">MeshMap.live</a> · reported nodes show presence, not coverage.</span>
+          <span>Other views: <a href="https://meshtastic.liamcottle.net/" target="_blank" rel="noopener">Meshtastic node map</a> · <a href="https://blog.meshatlas.org/networks/community-networks-in-asia/" target="_blank" rel="noopener">MeshAtlas: networks in Asia</a></span>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><span class="eyebrow">Node registry</span><h2>Registered PAK-MESH nodes</h2><p class="sub">Short name, role and a coarse area — never exact coordinates. Add yours via <code>data/nodes.json</code> or the join form.</p></div>
+          <div class="table-wrap is-hidden" id="registry-wrap">
+            <table>
+              <thead><tr><th>Short</th><th>Name</th><th>Role</th><th>Area</th><th>Status</th></tr></thead>
+              <tbody id="registry-body"></tbody>
+            </table>
+          </div>
+          <p class="muted is-hidden" id="registry-empty">No nodes are registered publicly yet. The pilot cohort is onboarding now — <a href="#join">be among the first</a>.</p>
+          <p class="muted is-hidden" id="registry-error">The registry couldn't be loaded. It lives at <a href="https://github.com/matx104/PAK-MESH/blob/main/data/nodes.json">data/nodes.json</a>.</p>
+        </div>
+      </section>
+
+      <!-- ===================== KNOWLEDGE BASE ===================== -->
+      <section class="page" id="kb" data-title="Knowledge base — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Knowledge base</span>
+          <h2>Everything we know, and how sure we are.</h2>
+          <p class="lead">The knowledge base lives in the repo as markdown so anyone can fix it. Every claim carries a label: <span class="tag tag--verified">verified</span> we read the primary source · <span class="tag tag--inferred">inferred</span> our reasoning from sources · <span class="tag tag--open">open</span> nobody knows yet.</p>
+        </div>
+
+        <div class="callout callout--ok">
+          <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-book"/></svg> The deep dive: a full LoRa guide for Karachi</div>
+          <p>Our chair, Omair Aslam, maintains a 31-chapter guide covering the physics, six levels of setup, antennas, power, privacy, Pakistani radio rules, where to buy, and three complete build plans. Start with <a href="https://omairaslam.com/lora/" target="_blank" rel="noopener">omairaslam.com/lora</a>.</p>
+        </div>
+
+        <div class="kb-group">
+          <h3><svg style="width:18px;height:18px;color:var(--brand)" aria-hidden="true"><use href="#i-check"/></svg> Decisions — why the mesh is the way it is</h3>
+          <ul class="kb-list">
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0001-use-region-th-920-925-mhz.md" target="_blank" rel="noopener">0001 · Use region TH, 920–925 MHz, slot 16</a><span class="summary">Why we didn't follow the 868 MHz advice on forums, what PTA's table actually allows, and the open questions we're living with.</span><div class="meta"><span class="tag tag--verified">verified + inferred</span><span class="tag">rf</span><span class="tag">legal</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0002-longfast-preset-and-hop-limit.md" target="_blank" rel="noopener">0002 · LongFast preset, hop limit 3</a><span class="summary">Range versus capacity at Karachi density, and the trigger for revisiting the preset as the mesh grows.</span><div class="meta"><span class="tag tag--inferred">inferred</span><span class="tag">rf</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0003-channel-scheme-member-primary-public-secondary.md" target="_blank" rel="noopener">0003 · Channel scheme: member channel primary, public channel secondary</a><span class="summary">Why your primary channel should be the encrypted one, why we never publish its key, and what goes out on the public channel.</span><div class="meta"><span class="tag tag--verified">verified</span><span class="tag">privacy</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0004-brand-pak-mesh-not-meshtastic-pakistan.md" target="_blank" rel="noopener">0004 · The name is PAK-MESH, not "Meshtastic Pakistan"</a><span class="summary">Trademark rules, why community groups must not imply official sponsorship, and the branding we use everywhere.</span><div class="meta"><span class="tag tag--verified">verified</span><span class="tag">brand</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0005-static-site-on-github-pages.md" target="_blank" rel="noopener">0005 · A static single-page site on GitHub Pages</a><span class="summary">No build step, no trackers, one index.html with hash-routed sections, and a no-signup form backend. Trade-offs included.</span><div class="meta"><span class="tag">site</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0006-vetted-join-flow.md" target="_blank" rel="noopener">0006 · A vetted join flow</a><span class="summary">Why newcomers fill a form instead of grabbing an open invite, and what we send them when they're approved.</span><div class="meta"><span class="tag">community</span></div></li>
+          </ul>
+        </div>
+
+        <div class="kb-group">
+          <h3><svg style="width:18px;height:18px;color:var(--brand)" aria-hidden="true"><use href="#i-list"/></svg> Guides — doing it</h3>
+          <ul class="kb-list">
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/onboarding-runbook.md" target="_blank" rel="noopener">Onboarding runbook</a><span class="summary">For maintainers: handling a join request end to end — what to send, what to check, when to follow up.</span><div class="meta"><span class="tag">community</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/hardware-on-a-budget.md" target="_blank" rel="noopener">Hardware on a budget</a><span class="summary">What to buy in Pakistan, what to avoid, and a dated price table so nobody overpays.</span><div class="meta"><span class="tag">hardware</span><span class="tag tag--verified">verified</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/antennas-and-placement-in-karachi.md" target="_blank" rel="noopener">Antennas and placement in Karachi</a><span class="summary">Why height beats power, how to site a rooftop relay, and power that survives load-shedding.</span><div class="meta"><span class="tag">rf</span><span class="tag tag--inferred">inferred</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">Radio rules and PTA notes</a><span class="summary">What the SRD framework says, what we verified, what's inferred, what's open — and how to ask PTA.</span><div class="meta"><span class="tag">legal</span><span class="tag tag--open">open questions</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">Etiquette and safety</a><span class="summary">Names, locations, channel manners, emergency limits, and the code of conduct over the air.</span><div class="meta"><span class="tag">privacy</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/troubleshooting.md" target="_blank" rel="noopener">Troubleshooting</a><span class="summary">Symptom → likely cause → fix, for the ten things that go wrong most often.</span><div class="meta"><span class="tag">support</span></div></li>
+          </ul>
+        </div>
+
+        <div class="kb-group">
+          <h3><svg style="width:18px;height:18px;color:var(--brand)" aria-hidden="true"><use href="#i-users"/></svg> Community — running it</h3>
+          <ul class="kb-list">
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/roadmap.md" target="_blank" rel="noopener">Roadmap</a><span class="summary">Proof of concept → pilot → city mesh → national chapters, with exit criteria for each phase.</span><div class="meta"><span class="tag">plan</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/governance.md" target="_blank" rel="noopener">Governance</a><span class="summary">Roles, how decisions get made and recorded, and how we handle conflict.</span><div class="meta"><span class="tag">community</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/node-registry.md" target="_blank" rel="noopener">Node registry</a><span class="summary">The schema for data/nodes.json and the privacy rules for what may be published.</span><div class="meta"><span class="tag">privacy</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/directory-listing-checklist.md" target="_blank" rel="noopener">Directory listing checklist</a><span class="summary">Getting PAK-MESH onto the Meshtastic local-groups page, MeshAtlas and elsewhere — with the trademark rules.</span><div class="meta"><span class="tag">outreach</span></div></li>
+          </ul>
+        </div>
+
+        <div class="kb-group">
+          <h3><svg style="width:18px;height:18px;color:var(--brand)" aria-hidden="true"><use href="#i-book"/></svg> Reference</h3>
+          <ul class="kb-list">
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/sources.md" target="_blank" rel="noopener">Sources</a><span class="summary">Every reference we relied on, what it supports, and when we last checked it.</span><div class="meta"><span class="tag">references</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/README.md" target="_blank" rel="noopener">Knowledge base index</a><span class="summary">Reading order, labelling conventions, and how to contribute a page.</span><div class="meta"><span class="tag">meta</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== TEAM ===================== -->
+      <section class="page" id="team" data-title="Team — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Founders</span>
+          <h2>The four who started it.</h2>
+          <p class="lead">PAK-MESH is volunteer-run. These are the original founders; everything else is built by members offering time, rooftops and patience.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar" aria-hidden="true">OA</div>
+            <h3>Omair Aslam</h3>
+            <span class="role">Chair · Lead</span>
+            <p class="bio">Leads the community and wrote the LoRa guide the radio plan is built on.</p>
+            <div class="links"><a href="https://omairaslam.com/lora/" target="_blank" rel="noopener">LoRa guide ↗</a></div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" aria-hidden="true">AuH</div>
+            <h3>Anwaar ul Hassan</h3>
+            <span class="role">Vice Chair · Vice President</span>
+            <p class="bio">Founding member.</p>
+            <div class="links"></div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" aria-hidden="true">MAT</div>
+            <h3>Muhammad Abdullah Tariq</h3>
+            <span class="role">Founder</span>
+            <p class="bio">Maintains this site and the knowledge base.</p>
+            <div class="links"><a href="https://github.com/matx104" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+          <div class="team-card">
+            <div class="avatar" aria-hidden="true">AH</div>
+            <h3>Asad Haqqui</h3>
+            <span class="role">Founder</span>
+            <p class="bio">Founding member.</p>
+            <div class="links"></div>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:22px">How roles and decisions work: <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/governance.md" target="_blank" rel="noopener">docs/community/governance.md</a></p>
+      </section>
+
+      <!-- ===================== FAQ ===================== -->
+      <section class="page" id="faq" data-title="FAQ & troubleshooting — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions everyone asks.</h2>
+          <p class="lead">General questions first, troubleshooting at the end. Still stuck? <a href="#join">Ask us</a>.</p>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>Do I need a licence to transmit?</summary>
+            <div class="a"><p>Short-range devices inside PTA's band limits may be used without an individual licence, on a secondary, non-interference basis. But the framework also makes type approval a written condition, hobby boards are unlikely to hold it, and the framework doesn't say whether a private mesh needs anything more. We operate inside the limits, keep the network private and non-commercial, and recommend asking PTA in writing if you need certainty. <strong>This is not legal advice.</strong> See <a href="#radio">Radio plan</a>.</p></div>
+          </details>
+          <details>
+            <summary>How far does it reach in Karachi?</summary>
+            <div class="a"><p>Planning estimates from the chair's guide: roughly 0.3–1.5 km between two handhelds at street level, 1–2 km (sometimes 3) from a roof node to a handheld in dense blocks, and perhaps 3–10 km with one end on a high roof with a clear view. Each hop extends that further. Height matters far more than transmit power.</p></div>
+          </details>
+          <details>
+            <summary>Does it work without mobile coverage or internet?</summary>
+            <div class="a"><p>Yes — completely. The internet is only needed to install the app, flash firmware, or (optionally) to forward your node's position to the public map. Messages travel by radio only.</p></div>
+          </details>
+          <details>
+            <summary>Is it secure?</summary>
+            <div class="a"><p>The member channel is encrypted with a shared 256-bit key that only members hold. Direct messages are end-to-end encrypted to the recipient's node. But the default public channel is readable by anyone, and node IDs and presence are always visible. So: don't use your real name or address on the public channel, and share exact positions only on the member channel.</p></div>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <div class="a"><p>About Rs 6,250 for the common starter board (Heltec V3, December 2026), or roughly Rs 3,025 if you solder your own. Plus a USB cable and any power bank you already own. No subscriptions, no fees.</p></div>
+          </details>
+          <details>
+            <summary>Can I join with just my phone, no radio?</summary>
+            <div class="a"><p>You can join the community chat and follow along, but to talk over the mesh you need a node. The app is a remote control for a radio — without one there's nothing to control.</p></div>
+          </details>
+          <details>
+            <summary>Why don't I see PAK-MESH nodes on the map?</summary>
+            <div class="a"><p>The public map only shows nodes that forward their position over the internet (MQTT uplink). Many of ours deliberately don't, and encrypted channels never expose their traffic. A quiet map is not an empty mesh — check your Nodes list in the app instead.</p></div>
+          </details>
+          <details>
+            <summary>Does it work during load-shedding?</summary>
+            <div class="a"><p>Yes. A node runs for a long time on a power bank or a small solar panel, and your phone pairs over Bluetooth. Keep a charged power bank for the node and the phone, and test that the bank doesn't switch itself off at the node's low current draw.</p></div>
+          </details>
+          <details>
+            <summary>I have a 433 MHz board. Can I use it?</summary>
+            <div class="a"><p>No. 433 MHz hardware cannot tune to our 920–925 MHz band. Boards sold as 868/915 MHz can. See <a href="#hardware">Hardware</a>.</p></div>
+          </details>
+          <details>
+            <summary>Can I write in Urdu?</summary>
+            <div class="a"><p>Yes. Each Urdu letter takes two bytes, so a message holds about 100 Urdu characters instead of 200 Latin ones. Emoji take four bytes each.</p></div>
+          </details>
+          <details>
+            <summary>Is this the same as The Things Network Pakistan?</summary>
+            <div class="a"><p>No. TTN is LoRaWAN — sensors sending data to the internet through gateways. PAK-MESH is a Meshtastic text mesh between people. Both use LoRa radio, but they are separate systems and not interoperable.</p></div>
+          </details>
+          <details>
+            <summary>Is PAK-MESH official Meshtastic?</summary>
+            <div class="a"><p>No. We're an independent community that runs Meshtastic's open-source firmware. <em>Meshtastic</em> is a registered trademark of Meshtastic LLC, and we keep our own name primary so nobody mistakes us for an official chapter.</p></div>
+          </details>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><span class="eyebrow">Troubleshooting</span><h2>When it doesn't work</h2></div>
+          <div class="faq">
+            <details>
+              <summary>My node won't transmit and the region says UNSET</summary>
+              <div class="a"><p>New nodes don't transmit until a region is set. In the app's LoRa settings, set <strong>Region: TH</strong>. There's no "Pakistan" entry — TH is the region whose frequencies sit inside a PTA band.</p></div>
+            </details>
+            <details>
+              <summary>Two nodes in the same room can't hear each other</summary>
+              <div class="a"><p>Check, on both: same region (TH), same <strong>frequency slot</strong> (16), same preset (LongFast), and the member channel added with <strong>Replace</strong>. A different slot means a different frequency, and the app shows no error. Also check that neither node is still waiting on a region.</p></div>
+            </details>
+            <details>
+              <summary>My node went quiet after a lot of traffic</summary>
+              <div class="a"><p>Region TH enforces a 10% duty cycle — about six minutes of airtime an hour. It's the firmware protecting the band. Leave "Override Duty Cycle" off and wait; it resumes on its own.</p></div>
+            </details>
+            <details>
+              <summary>Bluetooth won't pair</summary>
+              <div class="a"><p>Use the PIN shown on the board's screen (123456 on boards without one). On the phone, forget the device in Bluetooth settings and pair again. A full erase in the flasher wipes old pairings.</p></div>
+            </details>
+            <details>
+              <summary>I flashed new firmware and my settings are gone</summary>
+              <div class="a"><p>Expected after a full erase — it resets keys, channels and pairings. Export your configuration from the app before upgrading, and re-scan the member channel afterwards. Stay on stable releases.</p></div>
+            </details>
+            <details>
+              <summary>Messages send but nobody acknowledges</summary>
+              <div class="a"><p>Either nobody is in range yet, or you're on the public channel, which most members don't watch. Check the Nodes list for anyone heard in the last hour, try from a window or roof, and ask in the member chat for a scheduled test.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== JOIN ===================== -->
+      <section class="page" id="join" data-title="Join PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">Join</span>
+          <h2>Get on the mesh.</h2>
+          <p class="lead">Fill this in and a volunteer will reply with the chat invites, the member-channel QR code and everything you need to get on the air. You don't need hardware yet — curiosity is enough.</p>
+        </div>
+
+        <div class="two-col--wide">
+          <div>
+            <h3>What happens next</h3>
+            <ol class="timeline">
+              <li class="done"><span class="marker">1</span><h3>You send the form</h3><p>Takes two minutes. We ask for your area so we can guess who might hear you.</p></li>
+              <li><span class="marker">2</span><h3>We reply</h3><p>A volunteer sends the member-chat invite, the member-channel QR code and a settings card. We're volunteers — usually within a few days.</p></li>
+              <li><span class="marker">3</span><h3>You get on the air</h3><p>Follow the <a href="#start">eight-step guide</a>. If you get stuck, someone will help — screenshare, voice note, or in person where possible.</p></li>
+              <li><span class="marker">4</span><h3>You're on the registry</h3><p>Your node (short name and coarse area only) joins <code>data/nodes.json</code>, and you're on the monthly check-in drill.</p></li>
+            </ol>
+
+            <h3 style="margin-top:36px">Other ways to reach us</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <div><b>Email</b><a id="contact-email" href="mailto:muhammad.atx@gmail.com">muhammad.atx@gmail.com</a><br><span>For anything the form doesn't cover.</span></div>
+              </li>
+              <li id="contact-reddit">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+                <div><b>Reddit</b><a id="contact-reddit-link" href="https://www.reddit.com/r/MeshtasticPK/" target="_blank" rel="noopener">r/MeshtasticPK</a><br><span>Pakistan-focused Meshtastic threads.</span></div>
+              </li>
+              <li id="contact-discord" class="is-hidden">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div><b>Discord</b><a id="contact-discord-link" target="_blank" rel="noopener">Join the server</a><br><span>Voice screenshares and quick help.</span></div>
+              </li>
+              <li id="contact-whatsapp" class="is-hidden">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div><b>WhatsApp</b><a id="contact-whatsapp-link" target="_blank" rel="noopener">Join the group</a><br><span>Day-to-day chatter.</span></div>
+              </li>
+              <li>
+                <span class="ico"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+                <div><b>GitHub</b><a href="https://github.com/matx104/PAK-MESH/issues" target="_blank" rel="noopener">Report a site problem or suggest a doc</a><br><span>Ideas, corrections, translation offers.</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card card--flat">
+            <form class="form" id="join-form" action="https://formsubmit.co/muhammad.atx@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+              <input type="hidden" name="_subject" value="New PAK-MESH join request">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <p class="honeypot" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+
+              <div class="field-row">
+                <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>
+                <div class="field"><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="hint">We reply here.</span></div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-city">City</label>
+                  <select id="f-city" name="city">
+                    <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Peshawar</option><option>Another city</option><option>Outside Pakistan</option>
+                  </select>
+                </div>
+                <div class="field"><label for="f-area">Area / neighbourhood</label><input id="f-area" name="area" type="text" placeholder="e.g. Clifton, Gulshan-e-Iqbal"><span class="hint">Coarse only — never your address.</span></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="f-whatsapp">WhatsApp number <span class="muted">(optional)</span></label><input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></div>
+                <div class="field">
+                  <label for="f-experience">Where are you with Meshtastic?</label>
+                  <select id="f-experience" name="experience">
+                    <option>Completely new</option><option>I own a node but haven't set it up</option><option>I have a working node</option><option>Experienced operator</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <span class="lbl">Hardware you have or plan to buy</span>
+                <div class="checks">
+                  <label><input type="checkbox" name="hardware" value="Heltec V3/V4"> Heltec V3/V4</label>
+                  <label><input type="checkbox" name="hardware" value="RAK"> RAK</label>
+                  <label><input type="checkbox" name="hardware" value="LilyGO"> LilyGO</label>
+                  <label><input type="checkbox" name="hardware" value="Seeed"> Seeed</label>
+                  <label><input type="checkbox" name="hardware" value="DIY / other"> DIY / other</label>
+                  <label><input type="checkbox" name="hardware" value="None yet"> None yet</label>
+                </div>
+              </div>
+              <div class="field">
+                <span class="lbl">Want to help out? <span class="muted">(optional)</span></span>
+                <div class="checks">
+                  <label><input type="checkbox" name="help" value="Host a rooftop relay"> Host a rooftop relay</label>
+                  <label><input type="checkbox" name="help" value="Documentation / translation"> Documentation / translation</label>
+                  <label><input type="checkbox" name="help" value="Outreach & onboarding"> Outreach &amp; onboarding</label>
+                  <label><input type="checkbox" name="help" value="Software & automation"> Software &amp; automation</label>
+                  <label><input type="checkbox" name="help" value="Testing & drills"> Testing &amp; drills</label>
+                </div>
+              </div>
+              <div class="field"><label for="f-message">Anything else? <span class="muted">(optional)</span></label><textarea id="f-message" name="message" placeholder="What do you want the mesh to do for you? What's your roof like?"></textarea></div>
+              <div class="field">
+                <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I understand PAK-MESH is a volunteer community, that this is not an emergency service, and that my details are used only to contact me about joining.</span></label>
+              </div>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+              <button class="btn btn--primary btn--block" type="submit" id="form-submit">Send join request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="small muted" style="margin:0">Submissions go through FormSubmit to the maintainers' email. Nothing is stored on this site.</p>
+            </form>
+
+            <div class="form-success is-hidden" id="form-success">
+              <div class="big"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+              <h3>Request sent</h3>
+              <p class="muted">Thanks — a volunteer will be in touch with the invites and your member-channel QR code. In the meantime, the <a href="#start">setup guide</a> and the <a href="#hardware">hardware page</a> are worth a read.</p>
+              <button class="btn btn--ghost" type="button" id="form-again">Send another request</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><img src="assets/logo.svg" alt="" width="30" height="30">PAK-MESH</div>
+          <p class="muted small">Pakistan's community LoRa mesh. Volunteer-run, based in Karachi, in a successful proof-of-concept phase and onboarding new nodes.</p>
+          <span class="pill pill--live"><span class="dot"></span> Live · 923.875 MHz</span>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#start">Start here</a></li>
+            <li><a href="#apps">Apps</a></li>
+            <li><a href="#hardware">Hardware</a></li>
+            <li><a href="#radio">Radio plan</a></li>
+            <li><a href="#map">Live map</a></li>
+            <li><a href="#kb">Knowledge base</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#join">Join</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/matx104/PAK-MESH" target="_blank" rel="noopener">GitHub repository</a></li>
+            <li><a href="https://www.reddit.com/r/MeshtasticPK/" target="_blank" rel="noopener">r/MeshtasticPK</a></li>
+            <li id="foot-discord" class="is-hidden"><a id="foot-discord-link" target="_blank" rel="noopener">Discord</a></li>
+            <li id="foot-whatsapp" class="is-hidden"><a id="foot-whatsapp-link" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://omairaslam.com/lora/" target="_blank" rel="noopener">LoRa guide for Karachi</a></li>
+            <li><a href="https://meshtastic.org/docs/" target="_blank" rel="noopener">Meshtastic documentation</a></li>
+            <li><a href="https://blog.meshatlas.org/networks/community-networks-in-asia/" target="_blank" rel="noopener">MeshAtlas directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a id="foot-email" href="mailto:muhammad.atx@gmail.com">muhammad.atx@gmail.com</a></li>
+            <li><a href="https://github.com/matx104/PAK-MESH/issues" target="_blank" rel="noopener">Report a problem</a></li>
+            <li><a href="#join">Join the mesh</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© <span id="year">2026</span> PAK-MESH contributors · MIT licence · <a href="https://github.com/matx104/PAK-MESH/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>. PAK-MESH is an independent community, not affiliated with Meshtastic LLC. <em>Meshtastic</em> is a registered trademark of Meshtastic LLC. Nothing on this site is legal advice; check current rules with PTA before transmitting.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

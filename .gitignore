@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Logs & temp
+*.log
+tmp/
+.temp/
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Local agent scratch notes (issues live on GitHub)
+.scratch/
+
+# Playwright / test artifacts
+test-results/
+playwright-report/

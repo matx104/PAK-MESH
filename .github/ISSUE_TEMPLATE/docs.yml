@@ -1,0 +1,46 @@
+name: Knowledge base correction
+description: A mistake in a guide or decision record, an outdated price, a source that moved, a claim without a label.
+title: "[Docs] "
+labels: ["docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every claim in `docs/` should carry a label — **verified**, **inferred** or **open** — and a source.
+        If it doesn't, or if it's wrong, tell us here. You can also fix it yourself with GitHub's web editor.
+  - type: dropdown
+    id: doc
+    attributes:
+      label: Which document?
+      options:
+        - docs/decisions/0001 (region TH)
+        - docs/decisions/0002 (LongFast)
+        - docs/decisions/0003 (channels)
+        - docs/decisions/0004 (brand)
+        - docs/decisions/0005 (site)
+        - docs/decisions/0006 (join flow)
+        - docs/guides/onboarding-runbook.md
+        - docs/guides/hardware-on-a-budget.md
+        - docs/guides/antennas-and-placement-in-karachi.md
+        - docs/guides/radio-rules-and-pta-notes.md
+        - docs/guides/etiquette-and-safety.md
+        - docs/guides/troubleshooting.md
+        - docs/community/*
+        - docs/sources.md
+        - README / CONTRIBUTING / another file
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim as it stands
+      description: Quote the sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say, and why?
+      description: Link the source if you have one.
+    validations:
+      required: true

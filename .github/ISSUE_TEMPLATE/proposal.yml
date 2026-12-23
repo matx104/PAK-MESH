@@ -1,0 +1,40 @@
+name: Proposal
+description: A new idea for the mesh, the site or the community. Radio-standard changes start here.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Changes to the **radio standard** (band, slot, preset, hop limit, channel scheme) need a decision record
+        in `docs/decisions/` and a migration plan — this issue is the first step, not the last.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What's wrong or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The proposal
+      description: What should change? Who does it affect?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: radio
+    attributes:
+      label: Does this change the community radio standard?
+      options:
+        - label: No — it's site, docs, process or outreach.
+        - label: Yes — I understand this needs an ADR and a migration note, and I'm happy to help write it.
+  - type: textarea
+    id: help
+    attributes:
+      label: How can you help?
+      description: "Write the ADR, test on your node, translate, host a relay…"
