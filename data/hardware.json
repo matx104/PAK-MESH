@@ -1,0 +1,11 @@
+[
+  {
+    "board": "Heltec V3.4 (Digilog, listed as \"ESP32 LoRa SX1276 868/915 MHz with OLED\")",
+    "radio": "SX1262",
+    "firmwareLine": "2.7.x stable",
+    "antenna": "stock rubber-duck (~2 dBi) at 20 dBm",
+    "result": "works",
+    "verifiedBy": "Chair's LoRa guide, December 2026",
+    "notes": "Two boards bought in December 2026 arrived as V3.4 with the newer SX1262 and both run Meshtastic. Flash as Heltec V3."
+  }
+]

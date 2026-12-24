@@ -1,0 +1,10 @@
+{
+  "stableLine": "2.7",
+  "stable": "2.7.26",
+  "stableDate": "2026-06-24",
+  "alpha": "2.8.3",
+  "alphaDate": "2026-11-30",
+  "checked": "2026-12-23",
+  "source": "https://github.com/meshtastic/firmware/releases",
+  "note": "Flash the newest release NOT marked alpha/prerelease. Keep the whole mesh on the same stable line."
+}

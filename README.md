@@ -2,7 +2,7 @@
 
 **Pakistan's community LoRa mesh. Based in Karachi. Live, volunteer-run, and open to new nodes.**
 
-🌐 Site: **https://matx104.github.io/PAK-MESH/**
+🌐 Site: **https://matx104.github.io/PAK-MESH/** (English / اردو, installs as an offline-capable web app)
 📻 Radio plan: region **TH** · 920–925 MHz · slot **16** (923.875 MHz) · **LongFast**
 
 PAK-MESH is a grassroots network of Meshtastic nodes — small, cheap LoRa radios that
@@ -21,25 +21,31 @@ cohort of node operators.
 
 1. **Read the 15-minute setup guide** on the site: <https://matx104.github.io/PAK-MESH/#start>
 2. **Install the app** on your phone: [Android](https://play.google.com/store/apps/details?id=com.geeksville.mesh) · [iPhone](https://apps.apple.com/app/id1586432531)
-3. **Ask to join**: <https://matx104.github.io/PAK-MESH/#join> — we reply with the chat
-   invites, the member-channel QR code and a settings card for your node.
+3. **Ask to join**: <https://matx104.github.io/PAK-MESH/#join> — we reply with the
+   member-channel QR code and a settings card for your node. The WhatsApp group is open:
+   <https://chat.whatsapp.com/IQjiNSfni8e1m86p2GLKcP>
 
 You do not need a radio to join the chat. You do need one (about Rs 3,000–6,500) to
 talk over the air. See `docs/guides/hardware-on-a-budget.md`.
+
+**Outage?** The [emergency protocol](https://matx104.github.io/PAK-MESH/#emergency) says
+what to send, when, and in what format. Read it once before you need it.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#join`…). |
-| `css/styles.css` | Design system. Dark by default, light toggle, mobile-first, no frameworks. |
+| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#emergency`, `#join`…), in English and Urdu. |
+| `css/styles.css` | Design system. Dark by default, light toggle, Urdu/RTL rules, mobile-first, no frameworks. |
 | `js/config.js` | **Edit this first.** Links, contact email, chat invites, map centre. |
-| `js/app.js` | Router, theme, copy buttons, setup-progress tracker, join form, node registry. |
-| `docs/` | The knowledge base: decisions (ADRs), guides, community process, sources. |
-| `data/nodes.json` | Public node registry (short name, role, area). Never exact home coordinates. |
-| `.github/` | Issue templates for join requests, help, node reports. |
+| `js/app.js` | Router, theme, language toggle, search, copy buttons, progress tracker, join form, news/events, registry, service worker registration. |
+| `sw.js`, `manifest.webmanifest` | Makes the site installable and the guide readable offline. |
+| `data/` | JSON the site reads: `news`, `events`, `firmware`, `nodes` (registry), `gallery`, `hardware` (tested). |
+| `docs/` | The knowledge base: 7 decision records, 7 guides, 9 community docs, sources. |
+| `scripts/` | `verify-site.js` (end-to-end checks), `check-links.py` (JSON/links/secrets), `build-assets.js`, `set-site-url.js`. |
+| `.github/` | CI workflow, issue templates (site, docs, proposal, hardware test), PR template. |
 
-No build step. No dependencies. No analytics. Push to `main` and GitHub Pages serves it.
+No build step. No dependencies to serve. No analytics. Push to `main` and GitHub Pages serves it.
 
 ## Community radio standard
 
@@ -59,36 +65,33 @@ Every node uses the same settings so everyone can hear everyone. Full reasoning:
 
 Why not `EU_868` or `US`? Short answer: PTA's licence-free table lists 920–925 MHz at
 200 mW ERP; 869.4 MHz is not in any listed band, and the US region overlaps Pakistan's
-900 MHz mobile band. Long answer: `docs/decisions/0001-use-region-th-920-925-mhz.md`.
+900 MHz mobile band. Long answer: ADR 0001.
 
 ## Knowledge base
 
-Start at [`docs/README.md`](docs/README.md). It indexes:
+Start at [`docs/README.md`](docs/README.md). Highlights:
 
-- **Decisions (ADRs)** — why we chose the band, preset, channel scheme, name, and platform.
-- **Guides** — setup runbook, radio rules and PTA notes, hardware on a budget, antennas
-  and placement in Karachi, etiquette and safety, troubleshooting.
-- **Community** — roadmap (PoC → pilot → city mesh), governance, node registry rules,
-  directory-listing checklist.
+- **Decisions** — why we chose the band, preset, channel scheme, name, platform and join
+  flow; a proposed MQTT-uplink policy.
+- **Guides** — emergency protocol, onboarding runbook, hardware on a budget, antennas in
+  Karachi, PTA notes with a ready-to-send letter, etiquette, troubleshooting.
+- **Community** — roadmap with exit criteria, governance, node registry, site data files,
+  Discord setup, outreach kit, directory checklist, custom-domain runbook.
 - **Sources** — every reference we relied on, what it supports, when we last checked it.
 
-Every claim in the knowledge base is labelled **verified**, **inferred** or **open**.
+Every claim is labelled **verified / inferred / open**.
 
-## Local preview
+## Checking your change
 
 ```bash
-python3 -m http.server 8080
-# open http://localhost:8080/
+python3 -m http.server 8080                      # preview at http://localhost:8080/
+python3 scripts/check-links.py                   # JSON, internal links, secret patterns
+npm install --no-save playwright && npx playwright install chromium
+node scripts/verify-site.js http://127.0.0.1:8080/ # every route, theme, language, search, form, offline
 ```
 
-Any static server works. Opening `index.html` via `file://` also works for reading, but
-the join form and the live map need `http(s)`.
-
-## Contributing
-
-Fix a typo with GitHub's web editor, or open a PR. Read [`CONTRIBUTING.md`](CONTRIBUTING.md)
-for the content rules (cite sources, mark inference, never publish channel keys or home
-coordinates). Behaviour expectations: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+GitHub Actions runs both checks on every pull request and on `main`, and a monthly
+external link check. Editing only markdown or JSON? The static check is enough.
 
 ## Founders
 

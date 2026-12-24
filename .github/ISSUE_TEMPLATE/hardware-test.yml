@@ -1,0 +1,51 @@
+name: Hardware test report
+description: What happened when you actually used a board, antenna or power setup on PAK-MESH in Karachi.
+title: "[Hardware] "
+labels: ["hardware", "test-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Field results go into `data/hardware.json` and the "Tested by members" table on the site.
+        No personal details, no exact locations.
+  - type: input
+    id: board
+    attributes:
+      label: Board (and where you bought it)
+      placeholder: "Heltec V3.4 from Digilog; Seeed XIAO nRF52840 + Wio-SX1262 from AliExpress…"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      placeholder: "2.7.26 stable"
+    validations:
+      required: true
+  - type: input
+    id: antenna
+    attributes:
+      label: Antenna and transmit power
+      placeholder: "stock ~2 dBi at 20 dBm"
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - works — flashed, joined the member channel, heard by other nodes
+        - partial — works with caveats (say which)
+        - fails — would not flash / would not transmit / could not hear or be heard
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Range observed (rough), battery life, gotchas, anything the next person should know.
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Coarse area (optional)
+      placeholder: "Clifton"

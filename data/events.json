@@ -1,0 +1,12 @@
+[
+  {
+    "id": "monthly-drill",
+    "title": "Monthly mesh drill",
+    "date": null,
+    "start": "20:00",
+    "end": "21:00",
+    "location": "Member channel (radio)",
+    "recurrence": "monthly",
+    "description": "One hour on air. Everyone sends one message on the member channel and acknowledges one. We log who took part and nudge who didn't. The date for each month is announced in the member chat."
+  }
+]

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/logo-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PAK-MESH">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -35,6 +39,8 @@
         var t = localStorage.getItem("pm-theme");
         if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         r.setAttribute("data-theme", t);
+        var l = localStorage.getItem("pm-lang");
+        if (l === "ur") r.setAttribute("data-lang", "ur");
       } catch (e) {}
     })();
   </script>
@@ -78,6 +84,12 @@
     <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></g></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
     <symbol id="i-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M6 10v4M10 10v4"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8.5a14 14 0 0 1 18 0M6.5 12a9 9 0 0 1 11 0M10 15.5a4 4 0 0 1 4 0"/><path d="M12 19h.01M4 4l16 16"/></g></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H4zM17 8h3v9a2 2 0 0 1-2 2H6"/><path d="M7 9h7M7 12h7M7 15h4"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
   </svg>
 
   <!-- ===================== HEADER ===================== -->
@@ -85,21 +97,26 @@
     <div class="wrap">
       <a class="brand" href="#home" data-route="home"><img src="assets/logo.svg" alt="" width="30" height="30">PAK-MESH <span class="sub">KHI</span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#start" data-route="start">Start here</a>
-        <a href="#apps" data-route="apps">Apps</a>
-        <a href="#hardware" data-route="hardware">Hardware</a>
-        <a href="#radio" data-route="radio">Radio plan</a>
-        <a href="#map" data-route="map">Map</a>
-        <a href="#kb" data-route="kb">Knowledge base</a>
-        <a href="#faq" data-route="faq">FAQ</a>
-        <a href="#about" data-route="about">About</a>
+        <a href="#start" data-route="start" data-en="Start" data-ur="شروع کریں">Start</a>
+        <a href="#radio" data-route="radio" data-en="Radio" data-ur="ریڈیو پلان">Radio</a>
+        <a href="#map" data-route="map" data-en="Map" data-ur="نقشہ">Map</a>
+        <a href="#news" data-route="news" data-en="News" data-ur="خبریں">News</a>
+        <a href="#kb" data-route="kb" data-en="Knowledge base" data-ur="نالج بیس">Knowledge base</a>
+        <a href="#faq" data-route="faq" data-en="FAQ" data-ur="عمومی سوالات">FAQ</a>
+        <a href="#about" data-route="about" data-en="About" data-ur="تعارف">About</a>
       </nav>
       <div class="head-actions">
+        <button class="icon-btn head-search" id="search-open" type="button" aria-label="Search (press /)" title="Search (press /)"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
           <svg class="ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-        <a class="btn btn--primary" href="#join" data-route="join"><span class="btn-long">Join the mesh</span><span class="btn-short">Join</span></a>
+        <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+        </div>
+        <a class="btn btn--ghost btn--emergency" href="#emergency" data-route="emergency"><svg aria-hidden="true"><use href="#i-alert"/></svg><span class="btn-long" data-en="Emergency" data-ur="ہنگامی">Emergency</span></a>
+        <a class="btn btn--primary" href="#join" data-route="join"><span class="btn-long" data-en="Join the mesh" data-ur="شامل ہوں">Join the mesh</span><span class="btn-short" data-en="Join" data-ur="شامل ہوں">Join</span></a>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="ico-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -108,39 +125,57 @@
     </div>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-    <a href="#start" data-route="start">Start here</a>
-    <a href="#apps" data-route="apps">Apps</a>
-    <a href="#hardware" data-route="hardware">Hardware</a>
-    <a href="#radio" data-route="radio">Radio plan</a>
-    <a href="#map" data-route="map">Map</a>
-    <a href="#kb" data-route="kb">Knowledge base</a>
-    <a href="#faq" data-route="faq">FAQ</a>
-    <a href="#about" data-route="about">About</a>
-    <a href="#team" data-route="team">Team</a>
-    <a class="btn btn--primary" href="#join" data-route="join">Join the mesh</a>
+    <button class="mobile-search" id="mobile-search" type="button"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-en="Search" data-ur="تلاش">Search</span></button>
+    <a href="#start" data-route="start" data-en="Start here" data-ur="شروع کریں">Start here</a>
+    <a href="#apps" data-route="apps" data-en="Apps" data-ur="ایپس">Apps</a>
+    <a href="#hardware" data-route="hardware" data-en="Hardware" data-ur="ہارڈویئر">Hardware</a>
+    <a href="#radio" data-route="radio" data-en="Radio plan" data-ur="ریڈیو پلان">Radio plan</a>
+    <a href="#map" data-route="map" data-en="Map" data-ur="نقشہ">Map</a>
+    <a href="#news" data-route="news" data-en="News" data-ur="خبریں">News</a>
+    <a href="#emergency" data-route="emergency" data-en="Emergency protocol" data-ur="ہنگامی طریقہ کار">Emergency protocol</a>
+    <a href="#kb" data-route="kb" data-en="Knowledge base" data-ur="نالج بیس">Knowledge base</a>
+    <a href="#faq" data-route="faq" data-en="FAQ" data-ur="عمومی سوالات">FAQ</a>
+    <a href="#about" data-route="about" data-en="About" data-ur="تعارف">About</a>
+    <a href="#team" data-route="team" data-en="Team" data-ur="ٹیم">Team</a>
+    <div class="lang-toggle mobile-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+    </div>
+    <a class="btn btn--primary" href="#join" data-route="join" data-en="Join the mesh" data-ur="شامل ہوں">Join the mesh</a>
   </nav>
+
+  <!-- Search -->
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <h2 id="search-title" class="sr-only">Search</h2>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site and the knowledge base…" aria-controls="search-results" aria-label="Search">
+    <div id="search-results" role="listbox" aria-label="Results"></div>
+    <p class="search-help" data-en="Press / to search · ↑ ↓ to move · Enter to open · Esc to close" data-ur="تلاش کے لیے / دبائیں · ↑ ↓ حرکت · Enter کھولیں · Esc بند کریں">Press / to search · ↑ ↓ to move · Enter to open · Esc to close</p>
+  </dialog>
+
+  <div class="toast toast--warn" id="offline-toast" role="status" hidden><svg aria-hidden="true" style="width:18px;height:18px"><use href="#i-offline"/></svg><span data-en="You're offline. The guide still works — the live map and the join form don't." data-ur="آپ آف لائن ہیں۔ گائیڈ پھر بھی چلتی ہے — لائیو نقشہ اور فارم نہیں چلتے۔">You're offline. The guide still works — the live map and the join form don't.</span></div>
 
   <main id="main">
     <div class="wrap">
 
       <!-- ===================== HOME ===================== -->
-      <section class="page" id="home" data-title="PAK-MESH — Pakistan's community LoRa mesh · Karachi">
+      <section class="page" id="home" data-title="PAK-MESH — Pakistan's community LoRa mesh · Karachi" data-translated="yes">
         <div class="hero">
           <div class="hero-grid">
             <div>
-              <span class="pill pill--live"><span class="dot"></span> Proof of concept · live in Karachi</span>
-              <h1>Text messages that <span class="accent">don't need a network.</span></h1>
-              <p class="lead">PAK-MESH is a volunteer-run radio mesh. Small LoRa devices pass short text messages hop by hop across Karachi — no mobile coverage, no internet, no account. When the grid or the mobile network goes down, the mesh keeps talking.</p>
+              <span class="pill pill--live"><span class="dot"></span> <span class="i18n" lang="en">Proof of concept · live in Karachi</span><span class="i18n" lang="ur" dir="rtl">ثبوتِ تصور · کراچی میں فعال</span></span>
+              <h1><span class="i18n" lang="en">Text messages that <span class="accent">don't need a network.</span></span><span class="i18n" lang="ur" dir="rtl">ایسے ٹیکسٹ پیغامات جنہیں <span class="accent">کسی نیٹ ورک کی ضرورت نہیں۔</span></span></h1>
+              <p class="lead i18n" lang="en">PAK-MESH is a volunteer-run radio mesh. Small LoRa devices pass short text messages hop by hop across Karachi — no mobile coverage, no internet, no account. When the grid or the mobile network goes down, the mesh keeps talking.</p>
+              <p class="lead i18n" lang="ur" dir="rtl">PAK-MESH رضاکاروں کا چلایا ہوا ریڈیو میش ہے۔ چھوٹے LoRa آلے مختصر ٹیکسٹ پیغامات کراچی بھر میں ایک نوڈ سے دوسرے نوڈ تک پہنچاتے ہیں — نہ موبائل نیٹ ورک، نہ انٹرنیٹ، نہ کوئی اکاؤنٹ۔ جب بجلی یا موبائل نیٹ ورک بند ہو جائے تو میش پھر بھی چلتا رہتا ہے۔</p>
               <div class="hero-actions">
-                <a class="btn btn--primary" href="#start">Start here — 15-minute setup <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--ghost" href="#join">Ask to join</a>
+                <a class="btn btn--primary" href="#start"><span class="i18n" lang="en">Start here — 15-minute setup</span><span class="i18n" lang="ur" dir="rtl">یہاں سے شروع کریں — ۱۵ منٹ کی سیٹ اپ</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="#join"><span class="i18n" lang="en">Ask to join</span><span class="i18n" lang="ur" dir="rtl">شامل ہونے کی درخواست</span></a>
               </div>
-              <p class="hero-note">New to all this? <a href="#about">What is PAK-MESH?</a> &nbsp;·&nbsp; Have a board already? <a href="#radio">Jump to the radio plan</a>.</p>
+              <p class="hero-note"><span class="i18n" lang="en">New to all this? <a href="#about">What is PAK-MESH?</a> &nbsp;·&nbsp; Have a board already? <a href="#radio">Jump to the radio plan</a>.</span><span class="i18n" lang="ur" dir="rtl">نئے ہیں؟ <a href="#about">PAK-MESH کیا ہے؟</a> &nbsp;·&nbsp; پہلے سے بورڈ ہے؟ <a href="#radio">ریڈیو پلان دیکھیں</a>۔</span></p>
               <div class="stat-row">
-                <div class="stat"><b>920–925 MHz</b><span>Region TH</span></div>
-                <div class="stat"><b>3 hops</b><span>Default reach</span></div>
-                <div class="stat"><b>≈200 bytes</b><span>Per message</span></div>
-                <div class="stat"><b>Rs 3,000+</b><span>To get on air</span></div>
+                <div class="stat"><b>920–925 MHz</b><span data-en="Region TH" data-ur="علاقہ TH">Region TH</span></div>
+                <div class="stat"><b data-en="3 hops" data-ur="۳ ہاپس">3 hops</b><span data-en="Default reach" data-ur="پہلے سے طے شدہ رینج">Default reach</span></div>
+                <div class="stat"><b data-en="≈200 bytes" data-ur="تقریباً 200 بائٹس">≈200 bytes</b><span data-en="Per message" data-ur="ہر پیغام">Per message</span></div>
+                <div class="stat"><b data-en="Rs 3,000+" data-ur="۳٬۰۰۰ روپے سے">Rs 3,000+</b><span data-en="To get on air" data-ur="آن ایئر ہونے کی لاگت">To get on air</span></div>
               </div>
             </div>
             <div class="hero-visual" aria-hidden="true">
@@ -194,67 +229,84 @@
           </div>
         </div>
 
+        <div class="section section--tight">
+          <div class="grid grid--2">
+            <a class="card card--link card--alert" href="#emergency">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
+              <h3><span class="i18n" lang="en">Power's out? Read this first.</span><span class="i18n" lang="ur" dir="rtl">بجلی چلی گئی؟ پہلے یہ پڑھیں۔</span></h3>
+              <p><span class="i18n" lang="en">The emergency protocol: when to transmit, what format to use, who coordinates. Works offline once the site is installed.</span><span class="i18n" lang="ur" dir="rtl">ہنگامی طریقہ کار: کب بھیجیں، کون سا فارمیٹ، کون رابطہ کرے۔ سائٹ انسٹال ہونے کے بعد آف لائن بھی چلتا ہے۔</span></p>
+            </a>
+            <a class="card card--link" href="#news">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-news"/></svg></span>
+              <h3><span class="i18n" lang="en">News and the next drill</span><span class="i18n" lang="ur" dir="rtl">خبریں اور اگلی مشق</span></h3>
+              <p><span class="i18n" lang="en">Firmware updates, relay announcements and the monthly drill — with a calendar download.</span><span class="i18n" lang="ur" dir="rtl">فرم ویئر اپ ڈیٹس، ریلے کی اطلاع اور ماہانہ مشق — کیلنڈر ڈاؤن لوڈ کے ساتھ۔</span></p>
+            </a>
+          </div>
+        </div>
+
         <div class="section">
           <div class="section-head">
-            <span class="eyebrow">What it is</span>
-            <h2>A network you and your neighbours own.</h2>
+            <span class="eyebrow" data-en="What it is" data-ur="یہ کیا ہے">What it is</span>
+            <h2 data-en="A network you and your neighbours own." data-ur="ایک نیٹ ورک جو آپ اور آپ کے پڑوسی اپناتے ہیں۔">A network you and your neighbours own.</h2>
           </div>
           <div class="grid grid--3">
             <div class="card">
               <span class="ico"><svg aria-hidden="true"><use href="#i-wave"/></svg></span>
-              <h3>Off-grid by design</h3>
-              <p>Messages travel as radio packets, relayed by every node that hears them. No towers, no SIM, no ISP. Works through load-shedding on a power bank.</p>
+              <h3 data-en="Off-grid by design" data-ur="بنیادی طور پر آف گرڈ">Off-grid by design</h3>
+              <p><span class="i18n" lang="en">Messages travel as radio packets, relayed by every node that hears them. No towers, no SIM, no ISP. Works through load-shedding on a power bank.</span><span class="i18n" lang="ur" dir="rtl">پیغامات ریڈیو پیکٹ کی صورت میں سفر کرتے ہیں؛ ہر نوڈ جو انہیں سنتا ہے آگے بھیجتا ہے۔ نہ ٹاور، نہ SIM، نہ ISP۔ لوڈشیڈنگ میں پاور بینک پر چلتا ہے۔</span></p>
             </div>
             <div class="card">
               <span class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-              <h3>Community-run</h3>
-              <p>Founded and operated by volunteers in Karachi. Every rooftop relay is someone's contribution. The more nodes, the further the mesh reaches.</p>
+              <h3 data-en="Community-run" data-ur="کمیونٹی کا چلایا ہوا">Community-run</h3>
+              <p><span class="i18n" lang="en">Founded and operated by volunteers in Karachi. Every rooftop relay is someone's contribution. The more nodes, the further the mesh reaches.</span><span class="i18n" lang="ur" dir="rtl">کراچی کے رضاکاروں نے بنایا اور چلایا ہے۔ ہر چھت والا ریلے کسی کا حصہ ہے۔ جتنے زیادہ نوڈز، اتنے دور میش۔</span></p>
             </div>
             <div class="card">
               <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-              <h3>Private where it matters</h3>
-              <p>The member channel is encrypted end to end. Direct messages are readable only by the recipient. Node names on the public channel are not — so we never use real names there.</p>
+              <h3 data-en="Private where it matters" data-ur="جہاں ضروری ہے، نجی">Private where it matters</h3>
+              <p><span class="i18n" lang="en">The member channel is encrypted end to end. Direct messages are readable only by the recipient. Node names on the public channel are not — so we never use real names there.</span><span class="i18n" lang="ur" dir="rtl">ممبر چینل ازخود خفیہ ہے۔ ذاتی پیغامات صرف وصول کنندہ پڑھ سکتا ہے۔ عمومی چینل پر نوڈ کے نام خفیہ نہیں — اس لیے وہاں کبھی اصلی نام نہیں استعمال کرتے۔</span></p>
             </div>
           </div>
         </div>
 
         <div class="section">
           <div class="section-head">
-            <span class="eyebrow">How a message travels</span>
-            <h2>Your phone → your node → the mesh</h2>
-            <p class="sub">Each message is repeated by nodes that hear it, up to the hop limit (3 by default). It's called managed flooding, and it's why a message can travel well beyond one radio's range.</p>
+            <span class="eyebrow" data-en="How a message travels" data-ur="پیغام کیسے سفر کرتا ہے">How a message travels</span>
+            <h2 data-en="Your phone → your node → the mesh" data-ur="آپ کا فون ← آپ کا نوڈ ← میش">Your phone → your node → the mesh</h2>
+            <p class="sub i18n" lang="en">Each message is repeated by nodes that hear it, up to the hop limit (3 by default). It's called managed flooding, and it's why a message can travel well beyond one radio's range.</p>
+            <p class="sub i18n" lang="ur" dir="rtl">ہر پیغام کو سننے والے نوڈز آگے دہرتے ہیں، ہاپ حد تک (پہلے سے ۳)۔ اسے managed flooding کہتے ہیں، اسی لیے پیغام ایک ریڈیو کی رینج سے کہیں آگے جا سکتا ہے۔</p>
           </div>
           <div class="flow">
-            <div class="flow-step"><h3>Your phone</h3><p>Pairs with your node over Bluetooth. The Meshtastic app is where you type, configure and see the network.</p></div>
-            <div class="flow-step"><h3>Your node</h3><p>A small LoRa radio, about the size of a matchbox, that sends your message out on 923.875 MHz.</p></div>
-            <div class="flow-step"><h3>The mesh</h3><p>Every node that hears a packet repeats it, up to three relays deep. Rooftop nodes reach further and stitch neighbourhoods together.</p></div>
+            <div class="flow-step"><h3 data-en="Your phone" data-ur="آپ کا فون">Your phone</h3><p><span class="i18n" lang="en">Pairs with your node over Bluetooth. The Meshtastic app is where you type, configure and see the network.</span><span class="i18n" lang="ur" dir="rtl">Bluetooth کے ذریعے آپ کے نوڈ سے جڑتا ہے۔ Meshtastic ایپ میں آپ لکھتے، سیٹنگز کرتے اور نیٹ ورک دیکھتے ہیں۔</span></p></div>
+            <div class="flow-step"><h3 data-en="Your node" data-ur="آپ کا نوڈ">Your node</h3><p><span class="i18n" lang="en">A small LoRa radio, about the size of a matchbox, that sends your message out on 923.875 MHz.</span><span class="i18n" lang="ur" dir="rtl">ایک چھوٹا LoRa ریڈیو، مچیس کی ڈبی کے برابر، جو آپ کا پیغام 923.875 MHz پر بھیجتا ہے۔</span></p></div>
+            <div class="flow-step"><h3 data-en="The mesh" data-ur="میش">The mesh</h3><p><span class="i18n" lang="en">Every node that hears a packet repeats it, up to three relays deep. Rooftop nodes reach further and stitch neighbourhoods together.</span><span class="i18n" lang="ur" dir="rtl">ہر نوڈ جو پیکٹ سنتا ہے اسے دہرتا ہے، تین ریلے تک۔ چھت والے نوڈز مزید دور تک جاتے ہیں اور محلے جوڑتے ہیں۔</span></p></div>
           </div>
-          <p class="small muted" style="margin-top:16px">Want the plain-language physics? Read <a href="https://omairaslam.com/lora/how-it-works.html" target="_blank" rel="noopener">How LoRa works, explained simply</a> — a 2-minute guide by our chair, Omair Aslam.</p>
+          <p class="small muted" style="margin-top:16px"><span class="i18n" lang="en">Want the plain-language physics? Read <a href="https://omairaslam.com/lora/how-it-works.html" target="_blank" rel="noopener">How LoRa works, explained simply</a> — a 2-minute guide by our chair, Omair Aslam.</span><span class="i18n" lang="ur" dir="rtl">سادہ زبان میں اصول جاننا ہے؟ <a href="https://omairaslam.com/lora/how-it-works.html" target="_blank" rel="noopener">How LoRa works, explained simply</a> پڑھیں — ہمارے چیئر مین عمیر اسلم کی دو منٹ کی گائیڈ۔</span></p>
         </div>
 
         <div class="section">
           <div class="section-head">
-            <span class="eyebrow">Live map</span>
-            <h2>Who's on the air?</h2>
-            <p class="sub">Reported nodes from public MQTT feeds. Most PAK-MESH nodes do <em>not</em> uplink their positions, so a quiet map is not an empty mesh. <a href="#map">About the map</a></p>
+            <span class="eyebrow" data-en="Live map" data-ur="لائیو نقشہ">Live map</span>
+            <h2 data-en="Who's on the air?" data-ur="ہوا پر کون ہے؟">Who's on the air?</h2>
+            <p class="sub i18n" lang="en">Reported nodes from public MQTT feeds. Most PAK-MESH nodes do <em>not</em> uplink their positions, so a quiet map is not an empty mesh. <a href="#map">About the map</a></p>
+            <p class="sub i18n" lang="ur" dir="rtl">یہ عمومی MQTT فیڈز سے رپورٹ ہونے والے نوڈز ہیں۔ PAK-MESH کے زیادہ تر نوڈز اپنی پوزیشن نہیں بھیجتے، اس لیے خاموش نقشہ خالی میش نہیں۔ <a href="#map">نقشے کے بارے میں</a></p>
           </div>
           <div class="map-frame">
             <iframe title="Live Meshtastic node map centred on Karachi (MeshMap.live)" src="https://meshmap.live/embed/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=10&amp;theme=dark" loading="lazy" allow="geolocation; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
-          <div class="map-caption"><span>Map data: MeshMap.live · reported nodes show presence, not coverage.</span><a href="https://meshmap.live/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=10" target="_blank" rel="noopener">Open full map ↗</a></div>
+          <div class="map-caption"><span data-en="Map data: MeshMap.live · reported nodes show presence, not coverage." data-ur="نقشہ: MeshMap.live · رپورٹ ہونے والے نوڈز موجودگی دکھاتے ہیں، کوریج نہیں۔">Map data: MeshMap.live · reported nodes show presence, not coverage.</span><a href="https://meshmap.live/?network=meshtastic&amp;lat=24.8607&amp;lon=67.0011&amp;zoom=10" target="_blank" rel="noopener" data-en="Open full map ↗" data-ur="مکمل نقشہ کھولیں ↗">Open full map ↗</a></div>
         </div>
 
         <div class="section">
           <div class="cta-band">
             <div>
-              <span class="eyebrow">Where do you want to start?</span>
-              <h2>Three ways onto the mesh</h2>
-              <p>Pick the one that sounds like you. Each takes under 20 minutes to read.</p>
+              <span class="eyebrow" data-en="Where do you want to start?" data-ur="کہاں سے شروع کریں؟">Where do you want to start?</span>
+              <h2 data-en="Three ways onto the mesh" data-ur="میش میں آنے کے تین راستے">Three ways onto the mesh</h2>
+              <p data-en="Pick the one that sounds like you. Each takes under 20 minutes to read." data-ur="جو آپ کو موزوں لگے وہ چنیں۔ پڑھنے میں 20 منٹ سے کم۔">Pick the one that sounds like you. Each takes under 20 minutes to read.</p>
             </div>
             <div class="actions">
-              <a class="btn btn--primary" href="#start">I'm new — set up my first node</a>
-              <a class="btn btn--ghost" href="#radio">I have a radio — give me the settings</a>
-              <a class="btn btn--ghost" href="#join">I want to help — count me in</a>
+              <a class="btn btn--primary" href="#start" data-en="I'm new — set up my first node" data-ur="میں نیا ہوں — اپنا پہلا نوڈ سیٹ کروں">I'm new — set up my first node</a>
+              <a class="btn btn--ghost" href="#radio" data-en="I have a radio — give me the settings" data-ur="ریڈیو ہے — سیٹنگز بتائیں">I have a radio — give me the settings</a>
+              <a class="btn btn--ghost" href="#join" data-en="I want to help — count me in" data-ur="مدد کرنا چاہتا ہوں — شامل کریں">I want to help — count me in</a>
             </div>
           </div>
         </div>
@@ -283,7 +335,7 @@
             <h3>What PAK-MESH is not</h3>
             <ul>
               <li><strong>Not the internet.</strong> No photos, video or browsing. LoRa trades speed for range.</li>
-              <li><strong>Not an emergency service.</strong> Call 15 (police), 1122 (rescue) or 115 (Edhi) first. The mesh is a supplement, not a substitute.</li>
+              <li><strong>Not an emergency service.</strong> Call 15 (police), 1122 (rescue) or 115 (Edhi) first. The mesh is a supplement, not a substitute — see the <a href="#emergency">emergency protocol</a>.</li>
               <li><strong>Not a commercial network</strong> and not affiliated with Meshtastic LLC. <em>Meshtastic</em> is their registered trademark; we're an independent community that runs their open-source firmware.</li>
               <li><strong>Not guaranteed delivery.</strong> Messages are best-effort. If it matters, ask for a reply.</li>
             </ul>
@@ -326,113 +378,122 @@
       </section>
 
       <!-- ===================== START (onboarding) ===================== -->
-      <section class="page" id="start" data-title="Start here — 15-minute setup — PAK-MESH">
+      <section class="page" id="start" data-title="Start here — 15-minute setup — PAK-MESH" data-translated="yes">
         <div class="section-head" style="margin-top:8px">
-          <span class="eyebrow">Start here</span>
-          <h2>Your first node, in eight steps.</h2>
-          <p class="lead">About 15 minutes once the hardware is in hand, and roughly Rs 6,250 for the common starter board. Tick each step as you go — your progress is saved on this device.</p>
+          <span class="eyebrow" data-en="Start here" data-ur="یہاں سے شروع کریں">Start here</span>
+          <h2><span class="i18n" lang="en">Your first node, in eight steps.</span><span class="i18n" lang="ur" dir="rtl">آپ کا پہلا نوڈ، آٹھ مراحل میں۔</span></h2>
+          <p class="lead i18n" lang="en">About 15 minutes once the hardware is in hand, and roughly Rs 6,250 for the common starter board. Tick each step as you go — your progress is saved on this device.</p>
+          <p class="lead i18n" lang="ur" dir="rtl">ہارڈویئر ہاتھ میں آتے ہی تقریباً ۱۵ منٹ لگتے ہیں، اور عام اسٹارٹر بورڈ کی قیمت تقریباً ۶٬۲۵۰ روپے ہے۔ ہر مرحلہ مکمل کر کے ٹِک کریں — آپ کی پیش رفت اسی ڈیوائس پر محفوظ رہتی ہے۔</p>
+          <p class="i18n review-note" lang="ur" dir="rtl">اردو ترجمہ زیرِ جائزہ ہے — بہتری کی تجویز ہو تو <a href="https://github.com/matx104/PAK-MESH/issues/new?template=docs.yml" target="_blank" rel="noopener">بتائیں</a>۔</p>
+        </div>
+
+        <div class="callout callout--info fw-badge" id="firmware-badge">
+          <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-bolt"/></svg> <span data-en="Firmware" data-ur="فرم ویئر">Firmware</span></div>
+          <p class="fw-text"><span class="i18n" lang="en">Flash the newest release marked <strong>stable</strong> (2.7.26 when this page was written, June 2026). Do not put a mesh node on an alpha.</span><span class="i18n" lang="ur" dir="rtl">نیا ترین <strong>stable</strong> ریلیز فلش کریں (اس صفحے کے لکھے جانے پر 2.7.26، جون 2026)۔ میش کے نوڈ پر alpha کبھی نہ ڈالیں۔</span></p>
+          <p class="small muted" style="margin:0"><a href="https://github.com/meshtastic/firmware/releases" target="_blank" rel="noopener" data-en="Release list on GitHub ↗" data-ur="GitHub پر ریلیز کی فہرست ↗">Release list on GitHub ↗</a></p>
         </div>
 
         <div class="progress no-print" id="progress" aria-live="polite">
           <div class="progress-top">
             <span id="progress-label">0 of 8 steps done</span>
-            <span class="muted small">Saved on this device <button class="btn btn--small btn--ghost progress-actions" type="button" id="progress-reset">Reset</button></span>
+            <span class="muted small"><span data-en="Saved on this device" data-ur="اسی ڈیوائس پر محفوظ">Saved on this device</span> <button class="btn btn--small btn--ghost progress-actions" type="button" id="progress-reset" data-en="Reset" data-ur="ری سیٹ">Reset</button></span>
           </div>
           <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Setup progress"><span id="progress-fill"></span></div>
         </div>
 
         <ol class="steps" id="steps">
           <li class="step" data-step="radio">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Get a radio</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Get a radio</span><span class="i18n" lang="ur" dir="rtl">ریڈیو حاصل کریں</span></h3>
             <div class="step-body">
-              <p>You need a supported LoRa board in the <strong>868/915 MHz</strong> variant. In Pakistan the usual starter is a <strong>Heltec V3</strong> (≈ Rs 6,250 at Digilog, December 2026). A DIY ESP32 + RFM95 node costs about Rs 3,025 if you can solder.</p>
-              <p><strong>Never buy 433 MHz</strong> boards or modules (Ra-01, Ra-02): they cannot reach our band. <a href="#hardware">Full hardware guide →</a></p>
+              <p class="i18n" lang="en">You need a supported LoRa board in the <strong>868/915 MHz</strong> variant. In Pakistan the usual starter is a <strong>Heltec V3</strong> (≈ Rs 6,250 at Digilog, December 2026). A DIY ESP32 + RFM95 node costs about Rs 3,025 if you can solder.</p>
+              <p class="i18n" lang="ur" dir="rtl">آپ کو <strong>868/915 MHz</strong> والے سپورٹڈ LoRa بورڈ کی ضرورت ہے۔ پاکستان میں عام اسٹارٹر <strong>Heltec V3</strong> ہے (دسمبر 2026 میں Digilog پر تقریباً ۶٬۲۵۰ روپے)۔ اگر soldering آتی ہے تو ESP32 + RFM95 سے بنایا گیا نوڈ تقریباً ۳٬۰۲۵ روپے میں بنتا ہے۔</p>
+              <p><span class="i18n" lang="en"><strong>Never buy 433 MHz</strong> boards or modules (Ra-01, Ra-02): they cannot reach our band. <a href="#hardware">Full hardware guide →</a></span><span class="i18n" lang="ur" dir="rtl"><strong>433 MHz</strong> بورڈ یا ماڈیول (Ra-01، Ra-02) کبھی نہ لیں: یہ ہمارے بینڈ تک نہیں پہنچ سکتے۔ <a href="#hardware">مکمل ہارڈویئر گائیڈ →</a></span></p>
             </div>
           </li>
           <li class="step" data-step="app">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Install the Meshtastic app</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Install the Meshtastic app</span><span class="i18n" lang="ur" dir="rtl">Meshtastic ایپ انسٹال کریں</span></h3>
             <div class="step-body">
-              <p>Android or iPhone — the official app is free. It pairs with your node over Bluetooth and is where you configure everything and chat.</p>
-              <p><a href="https://play.google.com/store/apps/details?id=com.geeksville.mesh" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/app/id1586432531" target="_blank" rel="noopener">App Store</a> · <a href="#apps">QR codes and the web client</a></p>
+              <p><span class="i18n" lang="en">Android or iPhone — the official app is free. It pairs with your node over Bluetooth and is where you configure everything and chat.</span><span class="i18n" lang="ur" dir="rtl">Android یا iPhone — سرکاری ایپ مفت ہے۔ یہ Bluetooth کے ذریعے آپ کے نوڈ سے جڑتی ہے؛ سیٹنگز اور چیٹ سب یہیں ہوتی ہے۔</span></p>
+              <p><a href="https://play.google.com/store/apps/details?id=com.geeksville.mesh" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/app/id1586432531" target="_blank" rel="noopener">App Store</a> · <a href="#apps" data-en="QR codes and the web client" data-ur="QR کوڈز اور ویب کلائنٹ">QR codes and the web client</a></p>
             </div>
           </li>
           <li class="step" data-step="flash">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Flash the firmware</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Flash the firmware</span><span class="i18n" lang="ur" dir="rtl">فرم ویئر فلش کریں</span></h3>
             <div class="step-body">
-              <p>On a computer with Chrome or Edge, open <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a>, plug the board in by USB, pick your board model and the <strong>newest release marked stable</strong> (not an alpha), and flash. Choose <strong>full erase</strong> if the board arrived with firmware on it.</p>
-              <p>Fit the antenna <em>before</em> connecting power. If you attach a lithium cell, check its red/black wires match the +/− marks on the board — a reversed cell destroys it.</p>
+              <p><span class="i18n" lang="en">On a computer with Chrome or Edge, open <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a>, plug the board in by USB, pick your board model and the <strong>newest release marked stable</strong> (not an alpha), and flash. Choose <strong>full erase</strong> if the board arrived with firmware on it.</span><span class="i18n" lang="ur" dir="rtl">Chrome یا Edge والے کمپیوٹر پر <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a> کھولیں، بورڈ USB سے لگائیں، بورڈ ماڈل اور <strong>نیا ترین stable ریلیز</strong> چنیں (alpha نہیں)، اور فلش کریں۔ اگر بورڈ پر پہلے سے فرم ویئر آیا ہے تو <strong>full erase</strong> چنیں۔</span></p>
+              <p><span class="i18n" lang="en">Fit the antenna <em>before</em> connecting power. If you attach a lithium cell, check its red/black wires match the +/− marks on the board — a reversed cell destroys it.</span><span class="i18n" lang="ur" dir="rtl">بجلی لگانے سے <em>پہلے</em> اینٹینا لگائیں۔ lithium سیل لگا رہے ہوں تو پہلے دیکھیں کہ اس کے سرخ/کالے تار بورڈ کے +/− نشان سے ملتے ہیں — الٹا سیل بورڈ خراب کر دیتا ہے۔</span></p>
             </div>
           </li>
           <li class="step" data-step="settings">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Pair, then set the radio</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Pair, then set the radio</span><span class="i18n" lang="ur" dir="rtl">جوڑیں، پھر ریڈیو سیٹ کریں</span></h3>
             <div class="step-body">
-              <p>Open the app, connect to your node (PIN on the screen; <code>123456</code> on boards without one) and follow the guided setup. Then make sure every value below matches — <strong>every node on PAK-MESH uses exactly these</strong>.</p>
+              <p><span class="i18n" lang="en">Open the app, connect to your node (PIN on the screen; <code>123456</code> on boards without one) and follow the guided setup. Then make sure every value below matches — <strong>every node on PAK-MESH uses exactly these</strong>.</span><span class="i18n" lang="ur" dir="rtl">ایپ کھولیں، نوڈ سے جڑیں (اسکرین والے بورڈ پر PIN دکھتا ہے؛ بغیر اسکرین والے پر <code>123456</code>) اور گائیڈڈ سیٹ اپ چلائیں۔ پھر نیچے دی گئی ہر ویلیو یکساں کریں — <strong>PAK-MESH کا ہر نوڈ بالکل یہی سیٹنگز استعمال کرتا ہے</strong>۔</span></p>
               <div class="spec" style="margin-top:12px">
-                <div class="setting"><span class="setting-label"><b>Region</b><small>Meshtastic has no "Pakistan" entry</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-                <div class="setting"><span class="setting-label"><b>Frequency slot</b><small>Set by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-                <div class="setting"><span class="setting-label"><b>Modem preset</b><small>250 kHz / SF11</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-                <div class="setting"><span class="setting-label"><b>Transmit power</b><small>With the stock antenna; see the <a href="#radio">power table</a></small></span><span class="setting-value">20 dBm <button class="copy-btn" type="button" data-copy="20" aria-label="Copy power 20 dBm"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-                <div class="setting"><span class="setting-label"><b>Device role</b><small>Rooftop relays use CLIENT_BASE</small></span><span class="setting-value">CLIENT <button class="copy-btn" type="button" data-copy="CLIENT" aria-label="Copy role CLIENT"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-                <div class="setting"><span class="setting-label"><b>Override duty cycle</b><small>Keep off — TH limits airtime to 10% an hour</small></span><span class="setting-value">OFF</span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Region" data-ur="علاقہ">Region</b><small data-en='Meshtastic has no "Pakistan" entry' data-ur="Meshtastic میں “پاکستان” کا کوئی اندراج نہیں">Meshtastic has no "Pakistan" entry</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Frequency slot" data-ur="فریکوئنسی سلاٹ">Frequency slot</b><small data-en="Set by hand on every node" data-ur="ہر نوڈ پر ہاتھ سے سیٹ کریں">Set by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Modem preset" data-ur="موڈیم پریسیٹ">Modem preset</b><small>250 kHz / SF11</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Transmit power" data-ur="ٹرانسمٹ پاور">Transmit power</b><small data-en="With the stock antenna; see the power table" data-ur="اسٹاک اینٹینا کے ساتھ؛ پاور ٹیبل دیکھیں">With the stock antenna; see the <a href="#radio">power table</a></small></span><span class="setting-value">20 dBm <button class="copy-btn" type="button" data-copy="20" aria-label="Copy power 20 dBm"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Device role" data-ur="ڈیوائس کا کردار">Device role</b><small data-en="Rooftop relays use CLIENT_BASE" data-ur="چھت والے ریلے CLIENT_BASE استعمال کرتے ہیں">Rooftop relays use CLIENT_BASE</small></span><span class="setting-value">CLIENT <button class="copy-btn" type="button" data-copy="CLIENT" aria-label="Copy role CLIENT"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+                <div class="setting"><span class="setting-label"><b data-en="Override duty cycle" data-ur="ڈیوٹی سائیکل اووررائیڈ">Override duty cycle</b><small data-en="Keep off — TH limits airtime to 10% an hour" data-ur="بند رکھیں — TH ہوا کا وقت گھنٹے میں 10% تک رکھتا ہے">Keep off — TH limits airtime to 10% an hour</small></span><span class="setting-value">OFF</span></div>
               </div>
-              <p class="small muted" style="margin-top:12px">A power value of <code>0</code> means "maximum the firmware allows", not zero. Type a real number. Why these values: <a href="#radio">Radio plan</a>.</p>
+              <p class="small muted" style="margin-top:12px"><span class="i18n" lang="en">A power value of <code>0</code> means "maximum the firmware allows", not zero. Type a real number. Why these values: <a href="#radio">Radio plan</a>.</span><span class="i18n" lang="ur" dir="rtl">پاور <code>0</code> کا مطلب "فرم ویئر کی زیادہ سے زیادہ حد" ہے، صفر نہیں۔ اصل نمبر لکھیں۔ یہ ویلیوز کیوں: <a href="#radio">ریڈیو پلان</a>۔</span></p>
             </div>
           </li>
           <li class="step" data-step="name">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Name your node</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Name your node</span><span class="i18n" lang="ur" dir="rtl">نوڈ کا نام رکھیں</span></h3>
             <div class="step-body">
-              <p>Give it a long name and a short name (4 characters). Node names are broadcast on your primary channel — <strong>never your real name, phone number or address</strong>. A good pattern is <code>KHI-&lt;area&gt;-&lt;number&gt;</code>, e.g. <code>KHI-Clifton-03</code> with the short name <code>CLF3</code>.</p>
+              <p><span class="i18n" lang="en">Give it a long name and a short name (4 characters). Node names are broadcast on your primary channel — <strong>never your real name, phone number or address</strong>. A good pattern is <code>KHI-&lt;area&gt;-&lt;number&gt;</code>, e.g. <code>KHI-Clifton-03</code> with the short name <code>CLF3</code>.</span><span class="i18n" lang="ur" dir="rtl">ایک طویل نام اور ایک مختصر نام (4 حروف) رکھیں۔ نوڈ کے نام primary چینل پر نشریات ہوتے ہیں — <strong>اپنا اصلی نام، فون نمبر یا پتہ کبھی نہ لکھیں</strong>۔ اچھا نمونہ <code>KHI-&lt;area&gt;-&lt;number&gt;</code>، مثلاً <code>KHI-Clifton-03</code> اور مختصر نام <code>CLF3</code>۔</span></p>
             </div>
           </li>
           <li class="step" data-step="channels">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Add the channels</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Add the channels</span><span class="i18n" lang="ur" dir="rtl">چینلز شامل کریں</span></h3>
             <div class="step-body">
-              <p>When you join, we send you a <strong>QR code for the member channel</strong>. Scan it in the app and choose <strong>Replace</strong>, not Add. That makes it your primary channel, so node info, position and telemetry stay under the member key. Optionally add the default public <code>LongFast</code> channel second, for reaching non-members.</p>
-              <p>We never publish the member key. Typing the channel name by hand does <em>not</em> reproduce it — you need the QR code or the share link.</p>
+              <p><span class="i18n" lang="en">When you join, we send you a <strong>QR code for the member channel</strong>. Scan it in the app and choose <strong>Replace</strong>, not Add. That makes it your primary channel, so node info, position and telemetry stay under the member key. Optionally add the default public <code>LongFast</code> channel second, for reaching non-members.</span><span class="i18n" lang="ur" dir="rtl">شامل ہونے پر ہم آپ کو <strong>ممبر چینل کا QR کوڈ</strong> بھیجتے ہیں۔ اسے ایپ میں اسکین کریں اور Add کے بجائے <strong>Replace</strong> چنیں۔ اس سے یہ آپ کا primary چینل بن جاتا ہے اور نوڈ کی معلومات، پوزیشن اور ٹیلی میٹری ممبر کلید کے تحت رہتی ہیں۔ چاہیں تو عمومی <code>LongFast</code> چینل دوسرے نمبر پر شامل کریں۔</span></p>
+              <p><span class="i18n" lang="en">We never publish the member key. Typing the channel name by hand does <em>not</em> reproduce it — you need the QR code or the share link.</span><span class="i18n" lang="ur" dir="rtl">ہم ممبر کلید کبھی شائع نہیں کرتے۔ صرف نام لکھنے سے کلید پیدا نہیں ہوتی — QR کوڈ یا شیئر لنک ضروری ہے۔</span></p>
             </div>
           </li>
           <li class="step" data-step="test">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Test it</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Test it</span><span class="i18n" lang="ur" dir="rtl">ٹیسٹ کریں</span></h3>
             <div class="step-body">
-              <p>Send a message across the room, then walk to the end of your street with the node while someone watches at home. Check the Nodes list: neighbours appear as they're heard. If a message shows as "acknowledged", a neighbour relayed it — that's the mesh working.</p>
+              <p><span class="i18n" lang="en">Send a message across the room, then walk to the end of your street with the node while someone watches at home. Check the Nodes list: neighbours appear as they're heard. If a message shows as "acknowledged", a neighbour relayed it — that's the mesh working.</span><span class="i18n" lang="ur" dir="rtl">پہلے کمرے میں پیغام بھیجیں، پھر نوڈ لے کر گلی کے آخر تک چلیں جب کوئی گھر پر دیکھ رہا ہو۔ Nodes فہرست میں پڑوسی جیسے جیسے سنائی دیتے ہیں نظر آتے ہیں۔ اگر پیغام پر "acknowledged" لکھ آئے تو کسی پڑوسی نے اسے آگے بھیجا ہے — میش چل رہا ہے۔</span></p>
             </div>
           </li>
           <li class="step" data-step="register">
-            <label class="check"><input type="checkbox"> Done</label>
-            <h3>Register your node and say hello</h3>
+            <label class="check"><input type="checkbox"> <span data-en="Done" data-ur="ہو گیا">Done</span></label>
+            <h3><span class="i18n" lang="en">Register your node and say hello</span><span class="i18n" lang="ur" dir="rtl">نوڈ رجسٹر کریں اور سلام کریں</span></h3>
             <div class="step-body">
-              <p>Add your node (short name, role, area — never your exact location) to <code>data/nodes.json</code>, or ask us to do it. Then introduce yourself in the member chat. Read <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">etiquette and safety</a> — it's two minutes and saves everyone grief.</p>
+              <p><span class="i18n" lang="en">Add your node (short name, role, area — never your exact location) to <code>data/nodes.json</code>, or ask us to do it. Then introduce yourself in the member chat. Read <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">etiquette and safety</a> — it's two minutes and saves everyone grief.</span><span class="i18n" lang="ur" dir="rtl">اپنا نوڈ (مختصر نام، کردار، علاقہ — کبھی درست مقام نہیں) <code>data/nodes.json</code> میں شامل کریں، یا ہمیں کرنے کہیں۔ پھر ممبر چیٹ میں اپنا تعارف کروائیں۔ <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">آداب اور حفاظت</a> پڑھیں — دو منٹ کا پڑھنا سب کا دکھ کم کرتا ہے۔</span></p>
             </div>
           </li>
         </ol>
 
         <div class="section">
           <div class="print-card">
-            <h3>Setup card <button class="btn btn--small btn--ghost no-print" type="button" data-print><svg aria-hidden="true"><use href="#i-print"/></svg> Print this card</button></h3>
+            <h3><span data-en="Setup card" data-ur="سیٹ اپ کارڈ">Setup card</span> <button class="btn btn--small btn--ghost no-print" type="button" data-print><svg aria-hidden="true"><use href="#i-print"/></svg> <span data-en="Print this card" data-ur="یہ کارڈ پرنٹ کریں">Print this card</span></button></h3>
             <table>
-              <tr><th scope="row">Region</th><td><span class="mono">TH</span> — 920–925 MHz</td></tr>
-              <tr><th scope="row">Frequency</th><td>Slot <span class="mono">16</span> → <span class="mono">923.875 MHz</span></td></tr>
-              <tr><th scope="row">Preset</th><td><span class="mono">LongFast</span> (250 kHz / SF11)</td></tr>
-              <tr><th scope="row">Power</th><td><span class="mono">20 dBm</span> with stock antenna · <span class="mono">16 dBm</span> with 8 dBi · <span class="mono">13 dBm</span> with 11 dBi</td></tr>
-              <tr><th scope="row">Role</th><td><span class="mono">CLIENT</span> · relays <span class="mono">CLIENT_BASE</span></td></tr>
-              <tr><th scope="row">Hop limit</th><td><span class="mono">3</span> (default)</td></tr>
-              <tr><th scope="row">Duty cycle</th><td>Override: <span class="mono">OFF</span></td></tr>
-              <tr><th scope="row">Channels</th><td>Primary: member channel (QR from us) · Secondary: public <span class="mono">LongFast</span></td></tr>
+              <tr><th scope="row" data-en="Region" data-ur="علاقہ">Region</th><td><span class="mono">TH</span> — 920–925 MHz</td></tr>
+              <tr><th scope="row" data-en="Frequency" data-ur="فریکوئنسی">Frequency</th><td><span data-en="Slot" data-ur="سلاٹ">Slot</span> <span class="mono">16</span> → <span class="mono">923.875 MHz</span></td></tr>
+              <tr><th scope="row" data-en="Preset" data-ur="پریسیٹ">Preset</th><td><span class="mono">LongFast</span> (250 kHz / SF11)</td></tr>
+              <tr><th scope="row" data-en="Power" data-ur="پاور">Power</th><td><span class="mono">20 dBm</span> <span data-en="stock antenna" data-ur="اسٹاک اینٹینا">stock antenna</span> · <span class="mono">16 dBm</span> @ 8 dBi · <span class="mono">13 dBm</span> @ 11 dBi</td></tr>
+              <tr><th scope="row" data-en="Role" data-ur="کردار">Role</th><td><span class="mono">CLIENT</span> · <span data-en="relays" data-ur="ریلے">relays</span> <span class="mono">CLIENT_BASE</span></td></tr>
+              <tr><th scope="row" data-en="Hop limit" data-ur="ہاپ حد">Hop limit</th><td><span class="mono">3</span> (<span data-en="default" data-ur="پہلے سے طے شدہ">default</span>)</td></tr>
+              <tr><th scope="row" data-en="Duty cycle" data-ur="ڈیوٹی سائیکل">Duty cycle</th><td><span data-en="Override" data-ur="اووررائیڈ">Override</span>: <span class="mono">OFF</span></td></tr>
+              <tr><th scope="row" data-en="Channels" data-ur="چینلز">Channels</th><td><span data-en="Primary: member channel (QR from us) · Secondary: public" data-ur="پہلا: ممبر چینل (QR ہم بھیجیں گے) · دوسرا: عمومی">Primary: member channel (QR from us) · Secondary: public</span> <span class="mono">LongFast</span></td></tr>
             </table>
           </div>
         </div>
 
         <div class="section">
           <div class="cta-band">
-            <div><span class="eyebrow">Stuck?</span><h2>Someone has seen it before.</h2><p>Pairing failures, "UNSET" region, a node that goes quiet — all common, all fixable.</p></div>
-            <div class="actions"><a class="btn btn--primary" href="#faq">Troubleshooting &amp; FAQ</a><a class="btn btn--ghost" href="#join">Ask us directly</a></div>
+            <div><span class="eyebrow" data-en="Stuck?" data-ur="پھنس گئے؟">Stuck?</span><h2 data-en="Someone has seen it before." data-ur="یہ مسئلہ کسی نے پہلے بھی دیکھا ہے۔">Someone has seen it before.</h2><p data-en="Pairing failures, &quot;UNSET&quot; region, a node that goes quiet — all common, all fixable." data-ur="جوڑنے میں ناکامی، UNSET علاقہ، خاموش ہوا نوڈ — سب عام ہیں، سب ٹھیک ہو جاتے ہیں۔">Pairing failures, "UNSET" region, a node that goes quiet — all common, all fixable.</p></div>
+            <div class="actions"><a class="btn btn--primary" href="#faq" data-en="Troubleshooting &amp; FAQ" data-ur="ٹربل شوٹنگ اور عمومی سوالات">Troubleshooting &amp; FAQ</a><a class="btn btn--ghost" href="#join" data-en="Ask us directly" data-ur="براہِ راست پوچھیں">Ask us directly</a></div>
           </div>
         </div>
       </section>
@@ -467,8 +528,8 @@
         </div>
 
         <div class="section">
-          <div class="section-head"><span class="eyebrow">Also useful</span><h2>Web client and flasher</h2></div>
-          <div class="grid grid--2">
+          <div class="section-head"><span class="eyebrow">Also useful</span><h2>Web client, flasher — and this guide on your phone</h2></div>
+          <div class="grid grid--3">
             <div class="card">
               <span class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
               <h3>Web client</h3>
@@ -480,6 +541,11 @@
               <h3>Web flasher</h3>
               <p>Installs and updates firmware from the browser. Always pick the newest release marked <strong>stable</strong>; alphas change the storage format and can strand your node.</p>
               <p style="margin-top:12px"><a class="btn btn--ghost btn--small" href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher.meshtastic.org</a></p>
+            </div>
+            <div class="card">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+              <h3>Install this guide</h3>
+              <p>This site is a web app. On your phone: browser menu → <strong>Add to Home screen</strong>. Once opened, the setup guide and the emergency protocol work <strong>offline</strong> — no signal needed.</p>
             </div>
           </div>
         </div>
@@ -498,7 +564,7 @@
             </div>
             <div>
               <h3>Keep firmware and app in step</h3>
-              <p>The app and the node's firmware are versioned together. Keep the whole mesh on the same <strong>stable</strong> line — mixing alphas is a common cause of "my node stopped talking". When a new stable lands, we post it in the member chat with a one-line changelog.</p>
+              <p>The app and the node's firmware are versioned together. Keep the whole mesh on the same <strong>stable</strong> line — mixing alphas is a common cause of "my node stopped talking". When a new stable lands, we post it in the member chat and on the <a href="#news">news page</a> with a one-line changelog.</p>
               <div class="callout callout--info">
                 <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-info"/></svg> Reading this on a laptop?</div>
                 <p>Scan this with your phone to open the guide there, then follow along while you flash.</p>
@@ -564,6 +630,23 @@
               </ul>
             </div>
           </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">Tested by members</span>
+            <h2>What actually works here</h2>
+            <p class="sub">Field results from PAK-MESH members and the chair's guide — separate from the list above, which is what the project supports. <a href="https://github.com/matx104/PAK-MESH/issues/new?template=hardware-test.yml" target="_blank" rel="noopener">Submit a test report</a> and it will be added.</p>
+          </div>
+          <div class="table-wrap no-js-hide">
+            <table>
+              <thead><tr><th>Board</th><th>Radio</th><th>Firmware</th><th>Antenna</th><th>Result</th><th>Notes</th></tr></thead>
+              <tbody id="hardware-body">
+                <tr><td>Heltec V3.4</td><td>SX1262</td><td>2.7.x stable</td><td>stock, 20 dBm</td><td class="tbl-ok">works</td><td>Chair's guide, Dec 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">The live table is loaded from <code>data/hardware.json</code>.</p>
         </div>
 
         <div class="section">
@@ -686,6 +769,169 @@
         </div>
       </section>
 
+      <!-- ===================== EMERGENCY ===================== -->
+      <section class="page" id="emergency" data-title="Emergency protocol — PAK-MESH" data-translated="yes">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow" data-en="Emergency protocol" data-ur="ہنگامی طریقہ کار">Emergency protocol</span>
+          <h2><span class="i18n" lang="en">When nothing else works.</span><span class="i18n" lang="ur" dir="rtl">جب کچھ بھی نہ چل رہا ہو۔</span></h2>
+          <p class="lead i18n" lang="en">When the grid or the mobile network fails: what to send, when to send it, and who coordinates. Read it once now — during an outage there's no time to read anything.</p>
+          <p class="lead i18n" lang="ur" dir="rtl">جب بجلی یا موبائل نیٹ ورک فیل ہو جائے: کیا بھیجیں، کب بھیجیں، اور کون رابطہ کرے۔ ابھی ایک بار پڑھ لیں — بندشی کے وقت پڑھنے کا موقع نہیں ہوگا۔</p>
+        </div>
+
+        <div class="callout callout--danger">
+          <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-alert"/></svg> <span data-en="Not an emergency service" data-ur="یہ ایمرجنسی سروس نہیں ہے">Not an emergency service</span></div>
+          <p><span class="i18n" lang="en">If you can reach <strong>15</strong> (police), <strong>1122</strong> (rescue) or <strong>115</strong> (Edhi), call them first. The mesh is for when nothing else works — and for neighbours helping neighbours.</span><span class="i18n" lang="ur" dir="rtl">اگر <strong>15</strong> (پولیس)، <strong>1122</strong> (ریسکیو) یا <strong>115</strong> (ایدھی) تک رسائی ہو تو پہلے وہی کال کریں۔ میش اس کے لیے ہے جب کچھ بھی نہ چل رہا ہو — اور پڑوسیوں کے پڑوسی کی مدد کے لیے۔</span></p>
+        </div>
+
+        <div class="section">
+          <div class="two-col">
+            <div>
+              <h3><span class="i18n" lang="en">Why a protocol at all</span><span class="i18n" lang="ur" dir="rtl">ہمیں طریقہ کار کیوں چاہیے</span></h3>
+              <p><span class="i18n" lang="en">The mesh has two hard limits that bite exactly when everyone wants to talk:</span><span class="i18n" lang="ur" dir="rtl">میش کی دو سخت حدیں ہیں جو ٹھیک اسی وقت اثر کرتی ہیں جب سب بات کرنا چاہتے ہیں:</span></p>
+              <ol>
+                <li><span class="i18n" lang="en"><strong>Duty cycle.</strong> Region TH stops a node after 10 % airtime per hour — about six minutes of transmitting. A flood of chatter can silence a node for the rest of the hour, including when it matters.</span><span class="i18n" lang="ur" dir="rtl"><strong>ڈیوٹی سائیکل۔</strong> TH علاقہ ایک نوڈ کو گھنٹے میں 10% ہوا کے وقت کے بعد روک دیتا ہے — یعنی تقریباً چھ منٹ کی ترسیل۔ باتیں کرنے کی بھیڑ کسی نوڈ کو باقی گھٹے کے لیے خاموش کر سکتی ہے، اس وقت بھی جب ضروری ہو۔</span></li>
+                <li><span class="i18n" lang="en"><strong>Slow air.</strong> LongFast carries about 1 kbit/s. Every message is repeated by every node up to three hops. Two hundred people "just checking in" at once is a jam, not a check-in.</span><span class="i18n" lang="ur" dir="rtl"><strong>سست ہوا۔</strong> LongFast تقریباً 1 kbit/s لے جاتا ہے۔ ہر پیغام ہر نوڈ تین ہاپ تک دہراتا ہے۔ دو سو لوگ ایک ساتھ "صرف چیک اِن" کرنے لگیں تو یہ چیک اِن نہیں، جام ہے۔</span></li>
+              </ol>
+              <p><span class="i18n" lang="en">So the protocol is mostly about <strong>when not to send</strong>.</span><span class="i18n" lang="ur" dir="rtl">اس لیے طریقہ کار زیادہ تر اس بارے میں ہے کہ <strong>کب نہ بھیجیں</strong>۔</span></p>
+            </div>
+            <div>
+              <div class="print-card">
+                <h3><span data-en="Keep this by the node" data-ur="نوڈ کے پاس رکھیں">Keep this by the node</span> <button class="btn btn--small btn--ghost no-print" type="button" data-print><svg aria-hidden="true"><use href="#i-print"/></svg> <span data-en="Print" data-ur="پرنٹ">Print</span></button></h3>
+                <table class="fillin">
+                  <tr><th scope="row" data-en="My short name" data-ur="میرا مختصر نام">My short name</th><td class="rule"></td></tr>
+                  <tr><th scope="row" data-en="My area" data-ur="میرا علاقہ">My area</th><td class="rule"></td></tr>
+                  <tr><th scope="row" data-en="My slot (first letter of short name)" data-ur="میرا سلٹ (مختصر نام کا پہلا حرف)">My slot</th><td class="rule"></td></tr>
+                  <tr><th scope="row" data-en="My coordinator" data-ur="میرا کوآرڈینیٹر">My coordinator</th><td class="rule"></td></tr>
+                  <tr><th scope="row" data-en="Household check-in" data-ur="گھر والوں کا چیک اِن">Household check-in</th><td class="rule"></td></tr>
+                </table>
+                <p class="small muted" style="margin:12px 0 0"><span class="i18n" lang="en">Check-in: <code>CHK &lt;SHORT&gt; &lt;AREA&gt; OK</code> or <code>… NEED &lt;thing&gt;</code>. Send once, in your slot, on the member channel.</span><span class="i18n" lang="ur" dir="rtl">چیک اِن: <code>CHK &lt;SHORT&gt; &lt;AREA&gt; OK</code> یا <code>… NEED &lt;thing&gt;</code>۔ ایک بار، اپنے سلٹ میں، ممبر چینل پر بھیجیں۔</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3><span class="i18n" lang="en">Message formats — keep them Latin and short</span><span class="i18n" lang="ur" dir="rtl">پیغام کے فارمیٹ — مختصر اور انگریزی حروف میں رکھیں</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th data-en="Purpose" data-ur="مقصد">Purpose</th><th>Format</th><th data-en="Example" data-ur="مثال">Example</th></tr></thead>
+              <tbody>
+                <tr><td data-en="Check in" data-ur="چیک اِن">Check in</td><td><span class="mono">CHK &lt;SHORT&gt; &lt;AREA&gt; OK</span> / <span class="mono">… NEED &lt;thing&gt;</span></td><td><span class="mono">CHK CLF3 CLIFTON NEED WATER</span></td></tr>
+                <tr><td data-en="Power status" data-ur="بجلی کی حالت">Power status</td><td><span class="mono">PWR &lt;AREA&gt; ON|OFF &lt;HH:MM&gt;</span></td><td><span class="mono">PWR GULSHAN OFF 1840</span></td></tr>
+                <tr><td data-en="Mobile network" data-ur="موبائل نیٹ ورک">Mobile network</td><td><span class="mono">NET &lt;AREA&gt; UP|DOWN</span></td><td><span class="mono">NET CLIFTON DOWN</span></td></tr>
+                <tr><td data-en="Roads / flooding" data-ur="سڑکیں / سیلاب">Roads</td><td><span class="mono">ROAD &lt;NAME&gt; BLOCKED|CLEAR</span></td><td><span class="mono">ROAD SHAHRAH-E-FAISAL BLOCKED</span></td></tr>
+                <tr><td data-en="Relay health (relay owners)" data-ur="ریلے کی حالت (ریلے مالکان)">Relay health</td><td><span class="mono">RELAY &lt;NAME&gt; UP|DOWN</span></td><td><span class="mono">RELAY KHI-CLF-01 DOWN</span></td></tr>
+                <tr><td data-en="Broadcast info (coordinators)" data-ur="عمومی اطلاع (کوآرڈینیٹر)">Broadcast</td><td><span class="mono">INFO &lt;text&gt;</span></td><td><span class="mono">INFO WATER TANKER AT MASJID X 1900</span></td></tr>
+                <tr><td data-en="Area summary (coordinators)" data-ur="علاقے کا خلاصہ (کوآرڈینیٹر)">Summary</td><td><span class="mono">SUM &lt;AREA&gt; &lt;n&gt;/&lt;m&gt; OK &lt;k&gt; NEED</span></td><td><span class="mono">SUM CLIFTON 6/8 OK 2 NEED</span></td></tr>
+                <tr><td data-en="Missed check-in (coordinators)" data-ur="چھوٹا ہوا چیک اِن (کوآرڈینیٹر)">Missed</td><td><span class="mono">MISS &lt;SHORT&gt; &lt;AREA&gt;</span></td><td><span class="mono">MISS CLF3 CLIFTON</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="two-col" style="margin-top:22px">
+            <div>
+              <h4 data-en="Traffic priority, highest first" data-ur="ترجیح — سب سے اہم پہلے">Traffic priority, highest first</h4>
+              <ol>
+                <li><span class="i18n" lang="en">Distress / medical</span><span class="i18n" lang="ur" dir="rtl">جان کا خطرہ / طبی امداد</span></li>
+                <li><span class="i18n" lang="en">Safety check-ins</span><span class="i18n" lang="ur" dir="rtl">حفاظتی چیک اِن</span></li>
+                <li><span class="i18n" lang="en">Infrastructure status</span><span class="i18n" lang="ur" dir="rtl">بنیادی سہولیات کی حالت</span></li>
+                <li><span class="i18n" lang="en">Personal chat — keep it off the channel during an incident</span><span class="i18n" lang="ur" dir="rtl">ذاتی بات چیت — ہنگامی صورت میں چینل سے دور رکھیں</span></li>
+              </ol>
+            </div>
+            <div>
+              <h4 data-en="Rules for content" data-ur="مواد کے اصول">Rules for content</h4>
+              <ul>
+                <li><span class="i18n" lang="en">No names of injured or missing people, no addresses, no phone numbers on the public channel.</span><span class="i18n" lang="ur" dir="rtl">زخمی یا لاپتہ افراد کے نام، پتے، فون نمبر عمومی چینل پر نہیں۔</span></li>
+                <li><span class="i18n" lang="en">Mark anything you haven't seen yourself <code>UNCONFIRMED</code>. Rumours cost airtime and trust.</span><span class="i18n" lang="ur" dir="rtl">جو کچھ آپ نے خود نہیں دیکھا اس پر <code>UNCONFIRMED</code> لکھیں۔ افواہے ہوا کا وقت اور اعتماد دونوں خرچ کرتی ہیں۔</span></li>
+                <li><span class="i18n" lang="en">Urdu is welcome, but each letter costs two bytes (≈100 characters per message). Short Latin codes stretch the air.</span><span class="i18n" lang="ur" dir="rtl">اردو میں لکھ سکتے ہیں، مگر ہر حرف دو بائٹس لیتا ہے (تقریباً 100 حروف فی پیغام)۔ مختصر انگریزی کوڈز ہوا کو کھینچتی ہیں۔</span></li>
+                <li><span class="i18n" lang="en">Need an acknowledgement? Ask for one. Important messages: send twice, about ten minutes apart.</span><span class="i18n" lang="ur" dir="rtl">تسلیم چاہیے؟ مانگیں۔ اہم پیغام: دو بار بھیجیں، تقریباً دس منٹ کے وقفے سے۔</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3><span class="i18n" lang="en">The hour: scheduled check-ins</span><span class="i18n" lang="ur" dir="rtl">گھٹے کا منصوبہ — مقررہ چیک اِن</span></h3>
+          <p><span class="i18n" lang="en">Find your slot by the <strong>first letter of your node's short name</strong>.</span><span class="i18n" lang="ur" dir="rtl">اپنے نوڈ کے <strong>مختصر نام کے پہلے حرف</strong> سے اپنا سلٹ تلاش کریں۔</span></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th data-en="Minutes past the hour" data-ur="گھٹے کے منٹ">Minutes past the hour</th><th data-en="Who transmits" data-ur="کون بھیجتا ہے">Who transmits</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">:00 – :10</td><td data-en="Short names starting A – F" data-ur="مختصر نام A – F سے شروع">Short names starting A – F</td></tr>
+                <tr><td class="mono">:10 – :20</td><td>G – M</td></tr>
+                <tr><td class="mono">:20 – :30</td><td>N – S</td></tr>
+                <tr><td class="mono">:30 – :40</td><td>T – Z</td></tr>
+                <tr><td class="mono">:40 – :60</td><td><strong data-en="Coordinators only" data-ur="صرف کوآرڈینیٹر">Coordinators only</strong> — <span data-en="summaries, replies, INFO. Everyone else listens." data-ur="خلاصے، جوابات، INFO۔ باقی سب سنتے ہیں۔">summaries, replies, INFO. Everyone else listens.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul style="margin-top:16px">
+            <li><span class="i18n" lang="en">Send your <code>CHK</code> once inside your slot. If nothing changed since last hour, you may stay silent.</span><span class="i18n" lang="ur" dir="rtl">اپنے سلٹ میں ایک بار <code>CHK</code> بھیجیں۔ پچھلے گھٹے سے کچھ نہ بدلا ہو تو خاموش رہ سکتے ہیں۔</span></li>
+            <li><span class="i18n" lang="en">Relay owners (<code>CLIENT_BASE</code>) send <code>RELAY</code> status at :40 and otherwise stay off the air — their airtime is the mesh's.</span><span class="i18n" lang="ur" dir="rtl">ریلے مالکان (<code>CLIENT_BASE</code>) :40 پر <code>RELAY</code> حالت بھیجتے ہیں اور باقی وقت ہوا سے دور رہتے ہیں — ان کا ہوا کا وقت پورے میش کا ہے۔</span></li>
+            <li><span class="i18n" lang="en">Coordinators post <code>SUM</code> at :45 and <code>INFO</code> as needed.</span><span class="i18n" lang="ur" dir="rtl">کوآرڈینیٹر :45 پر <code>SUM</code> اور ضرورت پر <code>INFO</code> بھیجتے ہیں۔</span></li>
+            <li><span class="i18n" lang="en"><strong>Missed check-in.</strong> After two missed slots, the coordinator posts <code>MISS &lt;SHORT&gt; &lt;AREA&gt;</code> and tries other means: phone if the mobile network is back, or a visit by a nearby member <strong>if it is safe</strong>. Nobody drives through flood water for a missed radio check-in.</span><span class="i18n" lang="ur" dir="rtl"><strong>چھوٹا ہوا چیک اِن۔</strong> دو سلٹ مس ہونے پر کوآرڈینیٹر <code>MISS &lt;SHORT&gt; &lt;AREA&gt;</code> بھیجتا ہے اور دوسرے ذرائع آزماتا ہے: موبائل نیٹ ورک واپس آیا ہو تو فون، یا قریب کا ممبر محفوظ ہو تو ملاقات۔ کسی ریڈیو چیک اِن کے لیے کوئی سیلاب کے پانی میں نہیں گاڑی چلاتا۔</span></li>
+          </ul>
+        </div>
+
+        <div class="section two-col">
+          <div>
+            <h3 data-en="Before an incident" data-ur="حادثے سے پہلے">Before an incident</h3>
+            <ul class="checklist">
+              <li><span class="i18n" lang="en">Power bank charged (for node <em>and</em> phone), tested with the board attached.</span><span class="i18n" lang="ur" dir="rtl">پاور بینک چارجڈ (نوڈ <em>اور</em> فون دونوں کے لیے)، بورڈ لگا کر ٹیسٹ کیا ہوا۔</span></li>
+              <li><span class="i18n" lang="en">Node configured (TH · slot 16 · LongFast) with the member channel as primary.</span><span class="i18n" lang="ur" dir="rtl">نوڈ سیٹ ہے (TH · سلاٹ 16 · LongFast) اور ممبر چینل primary ہے۔</span></li>
+              <li><span class="i18n" lang="en">Printed card next to the node: settings, the formats, your slot letter, your coordinator.</span><span class="i18n" lang="ur" dir="rtl">نوڈ کے پاس پرنٹڈ کارڈ: سیٹنگز، فارمیٹ، آپ کا سلٹ، آپ کا کوآرڈینیٹر۔</span></li>
+              <li><span class="i18n" lang="en">Household plan agreed: who messages whom, in which slot, what "OK" means.</span><span class="i18n" lang="ur" dir="rtl">گھر کا منصوبہ طے: کسے پیغام دیں، کس سلٹ میں، "OK" کا کیا مطلب ہے۔</span></li>
+              <li><span class="i18n" lang="en">Relay owners: UPS or solar tested during a real load-shedding slot; antenna weatherproofed; someone has physical access.</span><span class="i18n" lang="ur" dir="rtl">ریلے مالکان: UPS یا سولر اصل لوڈشیڈنگ میں ٹیسٹ کیا ہوا؛ اینٹینا موسم سے محفوظ؛ کسی کے پاس رسائی ہو۔</span></li>
+              <li><span class="i18n" lang="en">Take part in the monthly drill — it is the rehearsal for this page.</span><span class="i18n" lang="ur" dir="rtl">ماہانہ مشق میں شریک ہوں — یہ اسی صفحے کی ریہرسل ہے۔</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-en="Special situations" data-ur="خاص صورتیں">Special situations</h3>
+            <ul>
+              <li><span class="i18n" lang="en"><strong>A node hits the duty-cycle limit.</strong> It goes quiet until the next hour. Nothing is broken. Send less.</span><span class="i18n" lang="ur" dir="rtl"><strong>نوڈ ڈیوٹی سائیکل حد تک پہنچ گیا۔</strong> اگلے گھٹے تک خاموش رہے گا۔ کچھ خراب نہیں ہوا۔ کم بھیجیں۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Someone has a node but not the member channel.</strong> Coordinators may post <code>INFO</code> on the public <code>LongFast</code> channel too, briefly.</span><span class="i18n" lang="ur" dir="rtl"><strong>نوڈ ہے مگر ممبر چینل نہیں۔</strong> کوآرڈینیٹر مختصر طور پر عمومی <code>LongFast</code> چینل پر بھی <code>INFO</code> دے سکتے ہیں۔</span></li>
+              <li><span class="i18n" lang="en"><strong>A relay is down.</strong> Handhelds fall back to one-hop neighbours. Move to a window facing the next-nearest relay.</span><span class="i18n" lang="ur" dir="rtl"><strong>ریلے بند ہے۔</strong> ہینڈ ہیلڈز ایک ہاپ کے پڑوسیوں پر چلے جاتے ہیں۔ اگلے قریبی ریلے کی طرف کھڑکی میں جائیں۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Phone battery dead but node alive.</strong> Nothing to do without the app unless you have a device with buttons (Canned Message module). Keep the phone charged first.</span><span class="i18n" lang="ur" dir="rtl"><strong>فون کی بیٹری خالی، نوڈ زندہ۔</strong> بٹنوں والا آلہ نہ ہو تو ایپ کے بغیر کچھ نہیں ہو سکتا (Canned Message ماڈیول)۔ پہلے فون چارج رکھیں۔</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="cta-band">
+            <div>
+              <span class="eyebrow" data-en="After an incident" data-ur="حادثے کے بعد">After an incident</span>
+              <h2 data-en="Log it. Then do it better." data-ur="لکھیں۔ پھر بہتر کریں۔">Log it. Then do it better.</h2>
+              <p><span class="i18n" lang="en">Post a short log in the member chat: who took part, which check-ins arrived and when, what failed. The maintainers fold lessons into this page and the next drill.</span><span class="i18n" lang="ur" dir="rtl">ممبر چیٹ میں مختصر لاگ لکھیں: کون شریک تھا، کون سے چیک اِن کب پہنچے، کیا ناکام ہوا۔ رضاکار یہ سب اس صفحے اور اگلی مشق میں شامل کرتے ہیں۔</span></p>
+            </div>
+            <div class="actions"><a class="btn btn--ghost" href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/emergency-protocol.md" target="_blank" rel="noopener" data-en="Full protocol (markdown)" data-ur="مکمل طریقہ کار (markdown)">Full protocol (markdown)</a><a class="btn btn--primary" href="#news" data-en="Next drill" data-ur="اگلی مشق">Next drill</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NEWS ===================== -->
+      <section class="page" id="news" data-title="News — PAK-MESH">
+        <div class="section-head" style="margin-top:8px">
+          <span class="eyebrow">News</span>
+          <h2>What's new on the mesh.</h2>
+          <p class="lead">Firmware updates, relay announcements, key-rotation dates and the monthly drill. Maintainers edit two small files — <code>data/news.json</code> and <code>data/events.json</code> — and this page updates.</p>
+        </div>
+        <div class="two-col--wide">
+          <div>
+            <h3>Updates</h3>
+            <div class="news-list" id="news-list"></div>
+            <noscript><p class="muted">JavaScript is off, so the live list can't be shown. Read it at <a href="https://github.com/matx104/PAK-MESH/blob/main/data/news.json">data/news.json</a>.</p></noscript>
+          </div>
+          <div>
+            <h3>Upcoming</h3>
+            <div id="events-list"></div>
+            <noscript><p class="muted">Read <a href="https://github.com/matx104/PAK-MESH/blob/main/data/events.json">data/events.json</a>.</p></noscript>
+            <div class="callout callout--info">
+              <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-info"/></svg> Adding an item</div>
+              <p>Edit the JSON, commit, done. Schemas and rules: <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/site-data-files.md" target="_blank" rel="noopener">Site data files</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== KNOWLEDGE BASE ===================== -->
       <section class="page" id="kb" data-title="Knowledge base — PAK-MESH">
         <div class="section-head" style="margin-top:8px">
@@ -707,19 +953,21 @@
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0003-channel-scheme-member-primary-public-secondary.md" target="_blank" rel="noopener">0003 · Channel scheme: member channel primary, public channel secondary</a><span class="summary">Why your primary channel should be the encrypted one, why we never publish its key, and what goes out on the public channel.</span><div class="meta"><span class="tag tag--verified">verified</span><span class="tag">privacy</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0004-brand-pak-mesh-not-meshtastic-pakistan.md" target="_blank" rel="noopener">0004 · The name is PAK-MESH, not "Meshtastic Pakistan"</a><span class="summary">Trademark rules, why community groups must not imply official sponsorship, and the branding we use everywhere.</span><div class="meta"><span class="tag tag--verified">verified</span><span class="tag">brand</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0005-static-site-on-github-pages.md" target="_blank" rel="noopener">0005 · A static single-page site on GitHub Pages</a><span class="summary">No build step, no trackers, one index.html with hash-routed sections, and a no-signup form backend. Trade-offs included.</span><div class="meta"><span class="tag">site</span></div></li>
-            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0006-vetted-join-flow.md" target="_blank" rel="noopener">0006 · A vetted join flow</a><span class="summary">Why newcomers fill a form instead of grabbing an open invite, and what we send them when they're approved.</span><div class="meta"><span class="tag">community</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0006-vetted-join-flow.md" target="_blank" rel="noopener">0006 · A vetted join flow</a><span class="summary">Why newcomers fill a form instead of grabbing an open invite, what we send them when they're approved — and the public WhatsApp amendment.</span><div class="meta"><span class="tag">community</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0007-mqtt-uplink-policy.md" target="_blank" rel="noopener">0007 · MQTT uplink policy (map presence)</a><span class="summary">Should one beacon relay report an approximate position so the public map isn't empty? <strong>Proposed</strong> — awaiting the chair.</span><div class="meta"><span class="tag tag--open">proposed</span><span class="tag">privacy</span></div></li>
           </ul>
         </div>
 
         <div class="kb-group">
           <h3><svg style="width:18px;height:18px;color:var(--brand)" aria-hidden="true"><use href="#i-list"/></svg> Guides — doing it</h3>
           <ul class="kb-list">
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/emergency-protocol.md" target="_blank" rel="noopener">Emergency protocol</a><span class="summary">Message formats, scheduled check-ins by slot letter, coordinators, and what to do when a check-in is missed. <a href="#emergency">On the site</a>.</span><div class="meta"><span class="tag">safety</span><span class="tag tag--verified">verified limits</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/onboarding-runbook.md" target="_blank" rel="noopener">Onboarding runbook</a><span class="summary">For maintainers: handling a join request end to end — what to send, what to check, when to follow up.</span><div class="meta"><span class="tag">community</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/hardware-on-a-budget.md" target="_blank" rel="noopener">Hardware on a budget</a><span class="summary">What to buy in Pakistan, what to avoid, and a dated price table so nobody overpays.</span><div class="meta"><span class="tag">hardware</span><span class="tag tag--verified">verified</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/antennas-and-placement-in-karachi.md" target="_blank" rel="noopener">Antennas and placement in Karachi</a><span class="summary">Why height beats power, how to site a rooftop relay, and power that survives load-shedding.</span><div class="meta"><span class="tag">rf</span><span class="tag tag--inferred">inferred</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">Radio rules and PTA notes</a><span class="summary">What the SRD framework says, what we verified, what's inferred, what's open — and how to ask PTA.</span><div class="meta"><span class="tag">legal</span><span class="tag tag--open">open questions</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/etiquette-and-safety.md" target="_blank" rel="noopener">Etiquette and safety</a><span class="summary">Names, locations, channel manners, emergency limits, and the code of conduct over the air.</span><div class="meta"><span class="tag">privacy</span></div></li>
-            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/troubleshooting.md" target="_blank" rel="noopener">Troubleshooting</a><span class="summary">Symptom → likely cause → fix, for the ten things that go wrong most often.</span><div class="meta"><span class="tag">support</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/troubleshooting.md" target="_blank" rel="noopener">Troubleshooting</a><span class="summary">Symptom → likely cause → fix, for the things that go wrong most often.</span><div class="meta"><span class="tag">support</span></div></li>
           </ul>
         </div>
 
@@ -729,7 +977,12 @@
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/roadmap.md" target="_blank" rel="noopener">Roadmap</a><span class="summary">Proof of concept → pilot → city mesh → national chapters, with exit criteria for each phase.</span><div class="meta"><span class="tag">plan</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/governance.md" target="_blank" rel="noopener">Governance</a><span class="summary">Roles, how decisions get made and recorded, and how we handle conflict.</span><div class="meta"><span class="tag">community</span></div></li>
             <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/node-registry.md" target="_blank" rel="noopener">Node registry</a><span class="summary">The schema for data/nodes.json and the privacy rules for what may be published.</span><div class="meta"><span class="tag">privacy</span></div></li>
-            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/directory-listing-checklist.md" target="_blank" rel="noopener">Directory listing checklist</a><span class="summary">Getting PAK-MESH onto the Meshtastic local-groups page, MeshAtlas and elsewhere — with the trademark rules.</span><div class="meta"><span class="tag">outreach</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/site-data-files.md" target="_blank" rel="noopener">Site data files</a><span class="summary">Schemas for news, events, firmware, gallery and tested-hardware — the JSON the site reads.</span><div class="meta"><span class="tag">site</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/chat-setup.md" target="_blank" rel="noopener">Chat setup (Discord)</a><span class="summary">Channels, roles, the onboarding gate, non-expiring invites, and how the member QR is shared (never in a channel).</span><div class="meta"><span class="tag">community</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/outreach-kit.md" target="_blank" rel="noopener">Outreach kit</a><span class="summary">The pitch, a 20-minute demo script, a 90-minute flash workshop, and the follow-up email — for universities and clubs.</span><div class="meta"><span class="tag">outreach</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/directory-listing-checklist.md" target="_blank" rel="noopener">Directory listing checklist</a><span class="summary">Getting PAK-MESH onto the Meshtastic local-groups page, MeshAtlas and Reddit — with the trademark rules.</span><div class="meta"><span class="tag">outreach</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/pta-letter.md" target="_blank" rel="noopener">Letter to PTA — ready to send</a><span class="summary">The five questions we need answered, a one-page description to attach, and a submission checklist. Awaiting the chair's signature.</span><div class="meta"><span class="tag">legal</span><span class="tag tag--open">draft</span></div></li>
+            <li class="kb-item"><a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/custom-domain.md" target="_blank" rel="noopener">Custom domain and email</a><span class="summary">A runbook for moving to pak-mesh.pk with a hello@ address — when the chair says go.</span><div class="meta"><span class="tag">site</span><span class="tag tag--open">proposal</span></div></li>
           </ul>
         </div>
 
@@ -780,137 +1033,153 @@
           </div>
         </div>
         <p class="small muted" style="margin-top:22px">How roles and decisions work: <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/governance.md" target="_blank" rel="noopener">docs/community/governance.md</a></p>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="eyebrow">Member builds</span>
+            <h2>Nodes in windows, relays on roofs.</h2>
+            <p class="sub">What a real install looks like, from the people who did it. No faces, no house numbers, no exact positions — coarse areas only. <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/site-data-files.md" target="_blank" rel="noopener">How to add yours</a>.</p>
+          </div>
+          <div class="gallery" id="gallery"></div>
+          <div class="callout" id="gallery-empty">
+            <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-camera"/></svg> No photos yet</div>
+            <p>The pilot cohort is onboarding now. When the first rooftop relay goes up, its photo goes here. To add yours: a JPEG under <code>assets/gallery/</code> plus an entry in <code>data/gallery.json</code> — by you, or by a maintainer if you ask in the chat.</p>
+          </div>
+        </div>
       </section>
 
       <!-- ===================== FAQ ===================== -->
-      <section class="page" id="faq" data-title="FAQ & troubleshooting — PAK-MESH">
+      <section class="page" id="faq" data-title="FAQ & troubleshooting — PAK-MESH" data-translated="yes">
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">FAQ</span>
-          <h2>Questions everyone asks.</h2>
-          <p class="lead">General questions first, troubleshooting at the end. Still stuck? <a href="#join">Ask us</a>.</p>
+          <h2><span class="i18n" lang="en">Questions everyone asks.</span><span class="i18n" lang="ur" dir="rtl">وہ سوالات جو سب پوچھتے ہیں۔</span></h2>
+          <p class="lead"><span class="i18n" lang="en">General questions first, troubleshooting at the end. Still stuck? <a href="#join">Ask us</a>.</span><span class="i18n" lang="ur" dir="rtl">پہلے عمومی سوالات، آخر میں ٹربل شوٹنگ۔ اب بھی پھنسے ہوں؟ <a href="#join">پوچھیں</a>۔</span></p>
+          <p class="i18n review-note" lang="ur" dir="rtl">اردو ترجمہ زیرِ جائزہ ہے — بہتری کی تجویز ہو تو <a href="https://github.com/matx104/PAK-MESH/issues/new?template=docs.yml" target="_blank" rel="noopener">بتائیں</a>۔</p>
         </div>
 
         <div class="faq">
           <details open>
-            <summary>Do I need a licence to transmit?</summary>
-            <div class="a"><p>Short-range devices inside PTA's band limits may be used without an individual licence, on a secondary, non-interference basis. But the framework also makes type approval a written condition, hobby boards are unlikely to hold it, and the framework doesn't say whether a private mesh needs anything more. We operate inside the limits, keep the network private and non-commercial, and recommend asking PTA in writing if you need certainty. <strong>This is not legal advice.</strong> See <a href="#radio">Radio plan</a>.</p></div>
+            <summary><span class="i18n" lang="en">Do I need a licence to transmit?</span><span class="i18n" lang="ur" dir="rtl">کیا ٹرانسمٹ کرنے کے لیے لائسنس چاہیے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">Short-range devices inside PTA's band limits may be used without an individual licence, on a secondary, non-interference basis. But the framework also makes type approval a written condition, hobby boards are unlikely to hold it, and the framework doesn't say whether a private mesh needs anything more. We operate inside the limits, keep the network private and non-commercial, and recommend asking PTA in writing if you need certainty. <strong>This is not legal advice.</strong> See <a href="#radio">Radio plan</a>.</p><p class="i18n" lang="ur" dir="rtl">PTA کی بینڈ حدود کے اندر short-range ڈیوائسز بغیر انفرادی لائسنس، ثانوی بنیادوں پر استعمال ہو سکتی ہیں۔ مگر فریم ورک type approval کو بھی تحریری شرط بناتا ہے، شوقیہ بورڈز کے پاس یہ عموماً نہیں ہوتا، اور نجی میش کے لیے کیا درکار ہے اس پر وضاحت نہیں۔ ہم حدود کے اندر رہتے ہیں، نیٹ ورک نجی اور غیر تجارتی رکھتے ہیں، اور یقین کے لیے PTA سے تحریری سوال کی سفارش کرتے ہیں۔ <strong>یہ قانونی مشورہ نہیں ہے۔</strong> <a href="#radio">ریڈیو پلان</a> دیکھیں۔</p></div>
           </details>
           <details>
-            <summary>How far does it reach in Karachi?</summary>
-            <div class="a"><p>Planning estimates from the chair's guide: roughly 0.3–1.5 km between two handhelds at street level, 1–2 km (sometimes 3) from a roof node to a handheld in dense blocks, and perhaps 3–10 km with one end on a high roof with a clear view. Each hop extends that further. Height matters far more than transmit power.</p></div>
+            <summary><span class="i18n" lang="en">How far does it reach in Karachi?</span><span class="i18n" lang="ur" dir="rtl">کراچی میں یہ کتنی دور تک چلتا ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">Planning estimates from the chair's guide: roughly 0.3–1.5 km between two handhelds at street level, 1–2 km (sometimes 3) from a roof node to a handheld in dense blocks, and perhaps 3–10 km with one end on a high roof with a clear view. Each hop extends that further. Height matters far more than transmit power.</p><p class="i18n" lang="ur" dir="rtl">چیئر مین کی گائیڈ کے تخمینے: گلی کی سطح پر دو ہینڈ ہیلڈز کے درمیان تقریباً ۰٫۳–۱٫۵ کلومیٹر، چھت والے نوڈ سے ہینڈ ہیلڈ تک گنجائش والے علاقوں میں ۱–۲ کلومیٹر (کبھی ۳)، اور ایک طرف اونچی چھت ہو تو شاید ۳–۱۰ کلومیٹر۔ ہر ہاپ اسے مزید بڑھا دیتا ہے۔ اونچائی طاقت سے کہیں زیادہ اہم ہے۔</p></div>
           </details>
           <details>
-            <summary>Does it work without mobile coverage or internet?</summary>
-            <div class="a"><p>Yes — completely. The internet is only needed to install the app, flash firmware, or (optionally) to forward your node's position to the public map. Messages travel by radio only.</p></div>
+            <summary><span class="i18n" lang="en">Does it work without mobile coverage or internet?</span><span class="i18n" lang="ur" dir="rtl">کیا موبائل کوریج یا انٹرنیٹ کے بغیر چلتا ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">Yes — completely. The internet is only needed to install the app, flash firmware, or (optionally) to forward your node's position to the public map. Messages travel by radio only.</p><p class="i18n" lang="ur" dir="rtl">جی ہاں، مکمل طور پر۔ انٹرنیٹ صرف ایپ انسٹال کرنے، فرم ویئر فلش کرنے، یا (اختیاری طور پر) نوڈ کی پوزیشن عمومی نقشے پر بھیجنے کے لیے چاہیے۔ پیغامات صرف ریڈیو سے جاتے ہیں۔</p></div>
           </details>
           <details>
-            <summary>Is it secure?</summary>
-            <div class="a"><p>The member channel is encrypted with a shared 256-bit key that only members hold. Direct messages are end-to-end encrypted to the recipient's node. But the default public channel is readable by anyone, and node IDs and presence are always visible. So: don't use your real name or address on the public channel, and share exact positions only on the member channel.</p></div>
+            <summary><span class="i18n" lang="en">Is it secure?</span><span class="i18n" lang="ur" dir="rtl">کیا یہ محفوظ ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">The member channel is encrypted with a shared 256-bit key that only members hold. Direct messages are end-to-end encrypted to the recipient's node. But the default public channel is readable by anyone, and node IDs and presence are always visible. So: don't use your real name or address on the public channel, and share exact positions only on the member channel.</p><p class="i18n" lang="ur" dir="rtl">ممبر چینل ایک مشترکہ 256 بٹ کلید سے خفیہ ہے جو صرف ممبرز کے پاس ہے۔ ذاتی پیغامات وصول کنندہ کے نوڈ تک خفیہ رہتے ہیں۔ مگر عمومی public چینل کوئی بھی پڑھ سکتا ہے، اور نوڈ کی ID ہمیشہ نظر آتی ہے۔ اس لیے public چینل پر اصلی نام یا پتہ نہ دیں، اور درست مقام صرف ممبر چینل پر شیئر کریں۔</p></div>
           </details>
           <details>
-            <summary>How much does it cost?</summary>
-            <div class="a"><p>About Rs 6,250 for the common starter board (Heltec V3, December 2026), or roughly Rs 3,025 if you solder your own. Plus a USB cable and any power bank you already own. No subscriptions, no fees.</p></div>
+            <summary><span class="i18n" lang="en">How much does it cost?</span><span class="i18n" lang="ur" dir="rtl">لاگت کتنی ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">About Rs 6,250 for the common starter board (Heltec V3, December 2026), or roughly Rs 3,025 if you solder your own. Plus a USB cable and any power bank you already own. No subscriptions, no fees.</p><p class="i18n" lang="ur" dir="rtl">عام اسٹارٹر بورڈ (Heltec V3، دسمبر 2026) تقریباً ۶٬۲۵۰ روپے، یا خود soldering کریں تو تقریباً ۳٬۰۲۵ روپے۔ اس کے علاوہ USB کیبل اور کوئی بھی پاور بینک۔ کوئی سبسکرپشن نہیں، کوئی فیس نہیں۔</p></div>
           </details>
           <details>
-            <summary>Can I join with just my phone, no radio?</summary>
-            <div class="a"><p>You can join the community chat and follow along, but to talk over the mesh you need a node. The app is a remote control for a radio — without one there's nothing to control.</p></div>
+            <summary><span class="i18n" lang="en">Can I join with just my phone, no radio?</span><span class="i18n" lang="ur" dir="rtl">کیا صرف فون سے شامل ہو سکتے ہیں، ریڈیو کے بغیر؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">You can join the community chat and follow along, but to talk over the mesh you need a node. The app is a remote control for a radio — without one there's nothing to control.</p><p class="i18n" lang="ur" dir="rtl">کمیونٹی چیٹ میں شامل ہو سکتے ہیں، مگر میش پر بات کرنے کے لیے نوڈ چاہیے۔ ایپ ریڈیو کا ریموٹ ہے — ریڈیو کے بغیر کچھ نہیں۔</p></div>
           </details>
           <details>
-            <summary>Why don't I see PAK-MESH nodes on the map?</summary>
-            <div class="a"><p>The public map only shows nodes that forward their position over the internet (MQTT uplink). Many of ours deliberately don't, and encrypted channels never expose their traffic. A quiet map is not an empty mesh — check your Nodes list in the app instead.</p></div>
+            <summary><span class="i18n" lang="en">Why don't I see PAK-MESH nodes on the map?</span><span class="i18n" lang="ur" dir="rtl">نقشے پر PAK-MESH کے نوڈز کیوں نظر نہیں آتے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">The public map only shows nodes that forward their position over the internet (MQTT uplink). Many of ours deliberately don't, and encrypted channels never expose their traffic. A quiet map is not an empty mesh — check your Nodes list in the app instead.</p><p class="i18n" lang="ur" dir="rtl">عام نقشہ صرف وہ نوڈز دکھاتا ہے جو اپنی پوزیشن انٹرنیٹ (MQTT) پر بھیجتے ہیں۔ ہمارے زیادہ تر نوڈز جان بوجھ کر نہیں بھیجتے، اور خفیہ چینلز کی ٹریفک کبھی ظاہر نہیں ہوتی۔ خاموش نقشہ خالی میش نہیں — ایپ میں Nodes کی فہرست دیکھیں۔</p></div>
           </details>
           <details>
-            <summary>Does it work during load-shedding?</summary>
-            <div class="a"><p>Yes. A node runs for a long time on a power bank or a small solar panel, and your phone pairs over Bluetooth. Keep a charged power bank for the node and the phone, and test that the bank doesn't switch itself off at the node's low current draw.</p></div>
+            <summary><span class="i18n" lang="en">Does it work during load-shedding?</span><span class="i18n" lang="ur" dir="rtl">کیا لوڈشیڈنگ میں چلتا ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">Yes. A node runs for a long time on a power bank or a small solar panel, and your phone pairs over Bluetooth. Keep a charged power bank for the node and the phone, and test that the bank doesn't switch itself off at the node's low current draw. See the <a href="#emergency">emergency protocol</a> for outages.</p><p class="i18n" lang="ur" dir="rtl">جی ہاں۔ نوڈ پاور بینک یا چھوٹے سولر پینل پر دیر چلتا ہے، اور فون Bluetooth سے جڑتا ہے۔ نوڈ اور فون کے لیے چارجڈ پاور بینک رکھیں، اور جان لیں کہ بینک نوڈ کی کم کرنٹ پر بند تو نہیں ہو جاتا۔ بندشی کے لیے <a href="#emergency">ہنگامی طریقہ کار</a> دیکھیں۔</p></div>
           </details>
           <details>
-            <summary>I have a 433 MHz board. Can I use it?</summary>
-            <div class="a"><p>No. 433 MHz hardware cannot tune to our 920–925 MHz band. Boards sold as 868/915 MHz can. See <a href="#hardware">Hardware</a>.</p></div>
+            <summary><span class="i18n" lang="en">I have a 433 MHz board. Can I use it?</span><span class="i18n" lang="ur" dir="rtl">میرے پاس 433 MHz بورڈ ہے، استعمال کر سکتا ہوں؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">No. 433 MHz hardware cannot tune to our 920–925 MHz band. Boards sold as 868/915 MHz can. See <a href="#hardware">Hardware</a>.</p><p class="i18n" lang="ur" dir="rtl">نہیں۔ 433 MHz ہارڈویئر ہمارے 920–925 MHz بینڈ تک نہیں پہنچ سکتا۔ 868/915 MHz والے بورڈز پہنچ سکتے ہیں۔ <a href="#hardware">ہارڈویئر</a> دیکھیں۔</p></div>
           </details>
           <details>
-            <summary>Can I write in Urdu?</summary>
-            <div class="a"><p>Yes. Each Urdu letter takes two bytes, so a message holds about 100 Urdu characters instead of 200 Latin ones. Emoji take four bytes each.</p></div>
+            <summary><span class="i18n" lang="en">Can I write in Urdu?</span><span class="i18n" lang="ur" dir="rtl">کیا اردو میں لکھ سکتے ہیں؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">Yes. Each Urdu letter takes two bytes, so a message holds about 100 Urdu characters instead of 200 Latin ones. Emoji take four bytes each.</p><p class="i18n" lang="ur" dir="rtl">جی ہاں۔ اردو کا ہر حرف دو بائٹس لیتا ہے، اس لیے ایک پیغام میں تقریباً 100 اردو حروف آتے ہیں (200 انگریزی کے بجائے)۔ ایموجی چار بائٹس لیتے ہیں۔</p></div>
           </details>
           <details>
-            <summary>Is this the same as The Things Network Pakistan?</summary>
-            <div class="a"><p>No. TTN is LoRaWAN — sensors sending data to the internet through gateways. PAK-MESH is a Meshtastic text mesh between people. Both use LoRa radio, but they are separate systems and not interoperable.</p></div>
+            <summary><span class="i18n" lang="en">Is this the same as The Things Network Pakistan?</span><span class="i18n" lang="ur" dir="rtl">کیا یہ The Things Network Pakistan جیسا ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">No. TTN is LoRaWAN — sensors sending data to the internet through gateways. PAK-MESH is a Meshtastic text mesh between people. Both use LoRa radio, but they are separate systems and not interoperable.</p><p class="i18n" lang="ur" dir="rtl">نہیں۔ TTN ایک LoRaWAN ہے — سینسرز گیٹ وے کے ذریعے انٹرنیٹ پر ڈیٹا بھیجتے ہیں۔ PAK-MESH لوگوں کے درمیان Meshtastic ٹیکسٹ میش ہے۔ دونوں LoRa ریڈیو استعمال کرتے ہیں مگر الگ نظام ہیں اور آپس میں نہیں چلتے۔</p></div>
           </details>
           <details>
-            <summary>Is PAK-MESH official Meshtastic?</summary>
-            <div class="a"><p>No. We're an independent community that runs Meshtastic's open-source firmware. <em>Meshtastic</em> is a registered trademark of Meshtastic LLC, and we keep our own name primary so nobody mistakes us for an official chapter.</p></div>
+            <summary><span class="i18n" lang="en">Is PAK-MESH official Meshtastic?</span><span class="i18n" lang="ur" dir="rtl">کیا PAK-MESH سرکاری Meshtastic ہے؟</span></summary>
+            <div class="a"><p class="i18n" lang="en">No. We're an independent community that runs Meshtastic's open-source firmware. <em>Meshtastic</em> is a registered trademark of Meshtastic LLC, and we keep our own name primary so nobody mistakes us for an official chapter.</p><p class="i18n" lang="ur" dir="rtl">نہیں۔ ہم ایک آزاد کمیونٹی ہیں جو Meshtastic کا اوپن سورس فرم ویئر چلاتی ہے۔ <em>Meshtastic</em> درج تجارتی نشان ہے Meshtastic LLC کا، اور ہم اپنا نام نمایاں رکھتے ہیں تاکہ کوئی ہمیں سرکاری چاپٹر نہ سمجھے۔</p></div>
           </details>
         </div>
 
         <div class="section">
-          <div class="section-head"><span class="eyebrow">Troubleshooting</span><h2>When it doesn't work</h2></div>
+          <div class="section-head"><span class="eyebrow" data-en="Troubleshooting" data-ur="ٹربل شوٹنگ">Troubleshooting</span><h2><span class="i18n" lang="en">When it doesn't work</span><span class="i18n" lang="ur" dir="rtl">جب کام نہ کرے</span></h2></div>
           <div class="faq">
             <details>
-              <summary>My node won't transmit and the region says UNSET</summary>
-              <div class="a"><p>New nodes don't transmit until a region is set. In the app's LoRa settings, set <strong>Region: TH</strong>. There's no "Pakistan" entry — TH is the region whose frequencies sit inside a PTA band.</p></div>
+              <summary><span class="i18n" lang="en">My node won't transmit and the region says UNSET</span><span class="i18n" lang="ur" dir="rtl">نوڈ ٹرانسمٹ نہیں کر رہا اور علاقہ UNSET دکھاتا ہے</span></summary>
+              <div class="a"><p class="i18n" lang="en">New nodes don't transmit until a region is set. In the app's LoRa settings, set <strong>Region: TH</strong>. There's no "Pakistan" entry — TH is the region whose frequencies sit inside a PTA band.</p><p class="i18n" lang="ur" dir="rtl">نئے نوڈز علاقہ سیٹ ہونے تک ٹرانسمٹ نہیں کرتے۔ ایپ کی LoRa سیٹنگز میں <strong>Region: TH</strong> کریں۔ "Pakistan" کا کوئی اندراج نہیں — TH وہ علاقہ ہے جس کی فریکوئنسیز PTA کے بینڈ میں آتی ہیں۔</p></div>
             </details>
             <details>
-              <summary>Two nodes in the same room can't hear each other</summary>
-              <div class="a"><p>Check, on both: same region (TH), same <strong>frequency slot</strong> (16), same preset (LongFast), and the member channel added with <strong>Replace</strong>. A different slot means a different frequency, and the app shows no error. Also check that neither node is still waiting on a region.</p></div>
+              <summary><span class="i18n" lang="en">Two nodes in the same room can't hear each other</span><span class="i18n" lang="ur" dir="rtl">ایک ہی کمرے میں دو نوڈز ایک دوسرے کو نہیں سن رہے</span></summary>
+              <div class="a"><p class="i18n" lang="en">Check, on both: same region (TH), same <strong>frequency slot</strong> (16), same preset (LongFast), and the member channel added with <strong>Replace</strong>. A different slot means a different frequency, and the app shows no error. Also check that neither node is still waiting on a region.</p><p class="i18n" lang="ur" dir="rtl">دونوں پر دیکھیں: ایک ہی علاقہ (TH)، ایک ہی <strong>فریکوئنسی سلاٹ</strong> (16)، ایک ہی پریسیٹ (LongFast)، اور ممبر چینل <strong>Replace</strong> سے شامل ہو۔ الگ سلاٹ کا مطلب الگ فریکوئنسی — ایپ کوئی غلطی نہیں دکھاتی۔</p></div>
             </details>
             <details>
-              <summary>My node went quiet after a lot of traffic</summary>
-              <div class="a"><p>Region TH enforces a 10% duty cycle — about six minutes of airtime an hour. It's the firmware protecting the band. Leave "Override Duty Cycle" off and wait; it resumes on its own.</p></div>
+              <summary><span class="i18n" lang="en">My node went quiet after a lot of traffic</span><span class="i18n" lang="ur" dir="rtl">زیادہ ٹریفک کے بعد نوڈ خاموش ہو گیا</span></summary>
+              <div class="a"><p class="i18n" lang="en">Region TH enforces a 10% duty cycle — about six minutes of airtime an hour. It's the firmware protecting the band. Leave "Override Duty Cycle" off and wait; it resumes on its own.</p><p class="i18n" lang="ur" dir="rtl">TH علاقے میں 10% ڈیوٹی سائیکل ہے — گھنٹے میں تقریباً چھ منٹ ہوا کا وقت۔ یہ فرم ویئر بینڈ کی حفاظت ہے۔ Override Duty Cycle بند رکھیں اور انتظار کریں؛ یہ خود بحران ہو جاتا ہے۔</p></div>
             </details>
             <details>
-              <summary>Bluetooth won't pair</summary>
-              <div class="a"><p>Use the PIN shown on the board's screen (123456 on boards without one). On the phone, forget the device in Bluetooth settings and pair again. A full erase in the flasher wipes old pairings.</p></div>
+              <summary><span class="i18n" lang="en">Bluetooth won't pair</span><span class="i18n" lang="ur" dir="rtl">Bluetooth جوڑ نہیں بھیجتا</span></summary>
+              <div class="a"><p class="i18n" lang="en">Use the PIN shown on the board's screen (123456 on boards without one). On the phone, forget the device in Bluetooth settings and pair again. A full erase in the flasher wipes old pairings.</p><p class="i18n" lang="ur" dir="rtl">بورڈ کی اسکرین پر دیا گیا PIN استعمال کریں (بغیر اسکرین والے پر 123456)۔ فون کی Bluetooth سیٹنگز میں ڈیوائس بھول کر دوبارہ جوڑیں۔ فلشر میں full erase پرانے جوڑز مٹا دیتا ہے۔</p></div>
             </details>
             <details>
-              <summary>I flashed new firmware and my settings are gone</summary>
-              <div class="a"><p>Expected after a full erase — it resets keys, channels and pairings. Export your configuration from the app before upgrading, and re-scan the member channel afterwards. Stay on stable releases.</p></div>
+              <summary><span class="i18n" lang="en">I flashed new firmware and my settings are gone</span><span class="i18n" lang="ur" dir="rtl">نئی فرم ویئر فلش کی تو سیٹنگز غائب ہو گئیں</span></summary>
+              <div class="a"><p class="i18n" lang="en">Expected after a full erase — it resets keys, channels and pairings. Export your configuration from the app before upgrading, and re-scan the member channel afterwards. Stay on stable releases.</p><p class="i18n" lang="ur" dir="rtl">full erase کے بعد یہ عام ہے — کلیدز، چینلز اور جوڑز ری سیٹ ہو جاتے ہیں۔ اپ گریڈ سے پہلے ایپ سے کنفیگریشن ایکسپورٹ کریں اور بعد میں ممبر چینل دوبارہ اسکین کریں۔ stable ریلیز پر رہیں۔</p></div>
             </details>
             <details>
-              <summary>Messages send but nobody acknowledges</summary>
-              <div class="a"><p>Either nobody is in range yet, or you're on the public channel, which most members don't watch. Check the Nodes list for anyone heard in the last hour, try from a window or roof, and ask in the member chat for a scheduled test.</p></div>
+              <summary><span class="i18n" lang="en">Messages send but nobody acknowledges</span><span class="i18n" lang="ur" dir="rtl">پیغام جاتے ہیں مگر کوئی تسلیم نہیں کرتا</span></summary>
+              <div class="a"><p class="i18n" lang="en">Either nobody is in range yet, or you're on the public channel, which most members don't watch. Check the Nodes list for anyone heard in the last hour, try from a window or roof, and ask in the member chat for a scheduled test.</p><p class="i18n" lang="ur" dir="rtl">یا ابھی کوئی رینج میں نہیں، یا آپ public چینل پر ہیں جو زیادہ تر ممبرز نہیں دیکھتے۔ Nodes فہرست میں دیکھیں کہ پچھلے گھنٹے میں کوئی سنا ہے؛ کھڑکی یا چھت سے کوشش کریں؛ ممبر چیٹ میں مقررہ ٹیسٹ کی درخواست کریں۔</p></div>
             </details>
           </div>
         </div>
       </section>
 
       <!-- ===================== JOIN ===================== -->
-      <section class="page" id="join" data-title="Join PAK-MESH">
+      <section class="page" id="join" data-title="Join PAK-MESH" data-translated="yes">
         <div class="section-head" style="margin-top:8px">
-          <span class="eyebrow">Join</span>
-          <h2>Get on the mesh.</h2>
-          <p class="lead">Fill this in and a volunteer will reply with the chat invites, the member-channel QR code and everything you need to get on the air. You don't need hardware yet — curiosity is enough.</p>
+          <span class="eyebrow" data-en="Join" data-ur="شامل ہوں">Join</span>
+          <h2><span class="i18n" lang="en">Get on the mesh.</span><span class="i18n" lang="ur" dir="rtl">میش میں شامل ہوں۔</span></h2>
+          <p class="lead i18n" lang="en">Fill this in and a volunteer will reply with the chat invites, the member-channel QR code and everything you need to get on the air. You don't need hardware yet — curiosity is enough.</p>
+          <p class="lead i18n" lang="ur" dir="rtl">یہ فارم بھریں؛ ایک رضاکار آپ کو چیٹ کے دعوت نامے، ممبر چینل کا QR کوڈ اور آن ایئر ہونے کے لیے درکار ہر چیز بھیج دے گا۔ ابھی ہارڈویئر ہونے کی ضرورت نہیں — دلچسپی کافی ہے۔</p>
+          <p class="i18n review-note" lang="ur" dir="rtl">اردو ترجمہ زیرِ جائزہ ہے — بہتری کی تجویز ہو تو <a href="https://github.com/matx104/PAK-MESH/issues/new?template=docs.yml" target="_blank" rel="noopener">بتائیں</a>۔</p>
         </div>
 
         <div class="two-col--wide">
           <div>
-            <h3>What happens next</h3>
+            <h3 data-en="What happens next" data-ur="آگے کیا ہوگا">What happens next</h3>
             <ol class="timeline">
-              <li class="done"><span class="marker">1</span><h3>You send the form</h3><p>Takes two minutes. We ask for your area so we can guess who might hear you.</p></li>
-              <li><span class="marker">2</span><h3>We reply</h3><p>A volunteer sends the member-chat invite, the member-channel QR code and a settings card. We're volunteers — usually within a few days.</p></li>
-              <li><span class="marker">3</span><h3>You get on the air</h3><p>Follow the <a href="#start">eight-step guide</a>. If you get stuck, someone will help — screenshare, voice note, or in person where possible.</p></li>
-              <li><span class="marker">4</span><h3>You're on the registry</h3><p>Your node (short name and coarse area only) joins <code>data/nodes.json</code>, and you're on the monthly check-in drill.</p></li>
+              <li class="done"><span class="marker">1</span><h3><span class="i18n" lang="en">You send the form</span><span class="i18n" lang="ur" dir="rtl">آپ فارم بھیجتے ہیں</span></h3><p><span class="i18n" lang="en">Takes two minutes. We ask for your area so we can guess who might hear you.</span><span class="i18n" lang="ur" dir="rtl">دو منٹ لگتے ہیں۔ ہم علاقہ اس لیے پوچھتے ہیں کہ اندازہ ہو سکے کہ آپ کو کون سن سکتا ہے۔</span></p></li>
+              <li><span class="marker">2</span><h3><span class="i18n" lang="en">We reply</span><span class="i18n" lang="ur" dir="rtl">ہم جواب دیتے ہیں</span></h3><p><span class="i18n" lang="en">A volunteer sends the member-channel QR code and a settings card. We're volunteers — usually within a few days.</span><span class="i18n" lang="ur" dir="rtl">ایک رضاکار ممبر چینل کا QR کوڈ اور سیٹنگز کارڈ بھیجتا ہے۔ ہم رضاکار ہیں — عموماً چند دن میں۔</span></p></li>
+              <li><span class="marker">3</span><h3><span class="i18n" lang="en">You get on the air</span><span class="i18n" lang="ur" dir="rtl">آپ آن ایئر ہوتے ہیں</span></h3><p><span class="i18n" lang="en">Follow the <a href="#start">eight-step guide</a>. If you get stuck, someone will help — screenshare, voice note, or in person where possible.</span><span class="i18n" lang="ur" dir="rtl"><a href="#start">آٹھ مرحلوں والی گائیڈ</a> پر چلیں۔ مشکل ہو تو کوئی مدد کرے گا — اسکرین شیئر، وائس نوٹ، یا جہاں ممکن ہو حاضری۔</span></p></li>
+              <li><span class="marker">4</span><h3><span class="i18n" lang="en">You're on the registry</span><span class="i18n" lang="ur" dir="rtl">آپ رجسٹری میں شامل ہوتے ہیں</span></h3><p><span class="i18n" lang="en">Your node (short name and coarse area only) joins <code>data/nodes.json</code>, and you're on the monthly check-in drill.</span><span class="i18n" lang="ur" dir="rtl">آپ کا نوڈ (صرف مختصر نام اور علاقہ) <code>data/nodes.json</code> میں آ جاتا ہے، اور آپ ماہانہ مشق میں شامل ہوتے ہیں۔</span></p></li>
             </ol>
 
-            <h3 style="margin-top:36px">Other ways to reach us</h3>
+            <h3 style="margin-top:36px" data-en="Other ways to reach us" data-ur="رابطے کے دیگر طریقے">Other ways to reach us</h3>
             <ul class="contact-list">
               <li>
                 <span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-                <div><b>Email</b><a id="contact-email" href="mailto:muhammad.atx@gmail.com">muhammad.atx@gmail.com</a><br><span>For anything the form doesn't cover.</span></div>
+                <div><b data-en="Email" data-ur="ای میل">Email</b><a id="contact-email" href="mailto:muhammad.atx@gmail.com">muhammad.atx@gmail.com</a><br><span data-en="For anything the form doesn't cover." data-ur="اُس سب کے لیے جو فارم میں نہیں آتا۔">For anything the form doesn't cover.</span></div>
               </li>
               <li id="contact-reddit">
                 <span class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-                <div><b>Reddit</b><a id="contact-reddit-link" href="https://www.reddit.com/r/MeshtasticPK/" target="_blank" rel="noopener">r/MeshtasticPK</a><br><span>Pakistan-focused Meshtastic threads.</span></div>
+                <div><b>Reddit</b><a id="contact-reddit-link" href="https://www.reddit.com/r/MeshtasticPK/" target="_blank" rel="noopener">r/MeshtasticPK</a><br><span data-en="Pakistan-focused Meshtastic threads." data-ur="پاکستان کے لیے Meshtastic تھریڈز۔">Pakistan-focused Meshtastic threads.</span></div>
               </li>
               <li id="contact-discord" class="is-hidden">
                 <span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
-                <div><b>Discord</b><a id="contact-discord-link" target="_blank" rel="noopener">Join the server</a><br><span>Voice screenshares and quick help.</span></div>
+                <div><b>Discord</b><a id="contact-discord-link" target="_blank" rel="noopener" data-en="Join the server" data-ur="سرور میں شامل ہوں">Join the server</a><br><span data-en="Voice screenshares and quick help." data-ur="وائس اسکرین شیئر اور فوری مدد۔">Voice screenshares and quick help.</span></div>
               </li>
               <li id="contact-whatsapp" class="is-hidden">
                 <span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
-                <div><b>WhatsApp</b><a id="contact-whatsapp-link" target="_blank" rel="noopener">Join the group</a><br><span>Day-to-day chatter.</span></div>
+                <div><b>WhatsApp</b><a id="contact-whatsapp-link" target="_blank" rel="noopener" data-en="Join the group" data-ur="گروپ میں شامل ہوں">Join the group</a><br><span data-en="Open group — day-to-day chatter." data-ur="کھلا گروپ — روزمرہ کی بات چیت۔">Open group — day-to-day chatter.</span></div>
               </li>
               <li>
                 <span class="ico"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
-                <div><b>GitHub</b><a href="https://github.com/matx104/PAK-MESH/issues" target="_blank" rel="noopener">Report a site problem or suggest a doc</a><br><span>Ideas, corrections, translation offers.</span></div>
+                <div><b>GitHub</b><a href="https://github.com/matx104/PAK-MESH/issues" target="_blank" rel="noopener" data-en="Report a site problem or suggest a doc" data-ur="سائٹ کی خرابی رپورٹ کریں یا دستاویز کی تجویز دیں">Report a site problem or suggest a doc</a><br><span data-en="Ideas, corrections, translation offers." data-ur="تجاویز، اصلاحات، ترجمے کی پیشکش۔">Ideas, corrections, translation offers.</span></div>
               </li>
             </ul>
           </div>
@@ -923,62 +1192,62 @@
               <p class="honeypot" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
 
               <div class="field-row">
-                <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>
-                <div class="field"><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="hint">We reply here.</span></div>
+                <div class="field"><label for="f-name"><span data-en="Name" data-ur="نام">Name</span> <span aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required autocomplete="name" data-placeholder-en="Your name" data-placeholder-ur="آپ کا نام" placeholder="Your name"></div>
+                <div class="field"><label for="f-email"><span data-en="Email" data-ur="ای میل">Email</span> <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="hint" data-en="We reply here." data-ur="جواب اسی پر ملے گا۔">We reply here.</span></div>
               </div>
               <div class="field-row">
                 <div class="field">
-                  <label for="f-city">City</label>
+                  <label for="f-city" data-en="City" data-ur="شہر">City</label>
                   <select id="f-city" name="city">
-                    <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Peshawar</option><option>Another city</option><option>Outside Pakistan</option>
+                    <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Peshawar</option><option data-en="Another city" data-ur="کوئی اور شہر">Another city</option><option data-en="Outside Pakistan" data-ur="پاکستان سے باہر">Outside Pakistan</option>
                   </select>
                 </div>
-                <div class="field"><label for="f-area">Area / neighbourhood</label><input id="f-area" name="area" type="text" placeholder="e.g. Clifton, Gulshan-e-Iqbal"><span class="hint">Coarse only — never your address.</span></div>
+                <div class="field"><label for="f-area" data-en="Area / neighbourhood" data-ur="علاقہ / محلہ">Area / neighbourhood</label><input id="f-area" name="area" type="text" data-placeholder-en="e.g. Clifton, Gulshan-e-Iqbal" data-placeholder-ur="مثلاً Clifton، Gulshan-e-Iqbal" placeholder="e.g. Clifton, Gulshan-e-Iqbal"><span class="hint" data-en="Coarse only — never your address." data-ur="صرف علاقہ — پتہ کبھی نہیں۔">Coarse only — never your address.</span></div>
               </div>
               <div class="field-row">
-                <div class="field"><label for="f-whatsapp">WhatsApp number <span class="muted">(optional)</span></label><input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></div>
+                <div class="field"><label for="f-whatsapp"><span data-en="WhatsApp number" data-ur="واٹس ایپ نمبر">WhatsApp number</span> <span class="muted" data-en="(optional)" data-ur="(اختیاری)">(optional)</span></label><input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></div>
                 <div class="field">
-                  <label for="f-experience">Where are you with Meshtastic?</label>
+                  <label for="f-experience" data-en="Where are you with Meshtastic?" data-ur="آپ Meshtastic میں کہاں تک پہنچے ہیں؟">Where are you with Meshtastic?</label>
                   <select id="f-experience" name="experience">
-                    <option>Completely new</option><option>I own a node but haven't set it up</option><option>I have a working node</option><option>Experienced operator</option>
+                    <option data-en="Completely new" data-ur="بالکل نئے">Completely new</option><option data-en="I own a node but haven't set it up" data-ur="نوڈ ہے مگر سیٹ نہیں کیا">I own a node but haven't set it up</option><option data-en="I have a working node" data-ur="نوڈ چل رہا ہے">I have a working node</option><option data-en="Experienced operator" data-ur="تجربہ کار">Experienced operator</option>
                   </select>
                 </div>
               </div>
               <div class="field">
-                <span class="lbl">Hardware you have or plan to buy</span>
+                <span class="lbl" data-en="Hardware you have or plan to buy" data-ur="ہارڈویئر جو آپ کے پاس ہے یا لینے کا ارادہ ہے">Hardware you have or plan to buy</span>
                 <div class="checks">
                   <label><input type="checkbox" name="hardware" value="Heltec V3/V4"> Heltec V3/V4</label>
                   <label><input type="checkbox" name="hardware" value="RAK"> RAK</label>
                   <label><input type="checkbox" name="hardware" value="LilyGO"> LilyGO</label>
                   <label><input type="checkbox" name="hardware" value="Seeed"> Seeed</label>
-                  <label><input type="checkbox" name="hardware" value="DIY / other"> DIY / other</label>
-                  <label><input type="checkbox" name="hardware" value="None yet"> None yet</label>
+                  <label><input type="checkbox" name="hardware" value="DIY / other"> <span data-en="DIY / other" data-ur="خود بنائیں / دیگر">DIY / other</span></label>
+                  <label><input type="checkbox" name="hardware" value="None yet"> <span data-en="None yet" data-ur="ابھی کوئی نہیں">None yet</span></label>
                 </div>
               </div>
               <div class="field">
-                <span class="lbl">Want to help out? <span class="muted">(optional)</span></span>
+                <span class="lbl"><span data-en="Want to help out?" data-ur="مدد کرنا چاہتے ہیں؟">Want to help out?</span> <span class="muted" data-en="(optional)" data-ur="(اختیاری)">(optional)</span></span>
                 <div class="checks">
-                  <label><input type="checkbox" name="help" value="Host a rooftop relay"> Host a rooftop relay</label>
-                  <label><input type="checkbox" name="help" value="Documentation / translation"> Documentation / translation</label>
-                  <label><input type="checkbox" name="help" value="Outreach & onboarding"> Outreach &amp; onboarding</label>
-                  <label><input type="checkbox" name="help" value="Software & automation"> Software &amp; automation</label>
-                  <label><input type="checkbox" name="help" value="Testing & drills"> Testing &amp; drills</label>
+                  <label><input type="checkbox" name="help" value="Host a rooftop relay"> <span data-en="Host a rooftop relay" data-ur="چھت پر ریلے لگانا">Host a rooftop relay</span></label>
+                  <label><input type="checkbox" name="help" value="Documentation / translation"> <span data-en="Documentation / translation" data-ur="دستاویزات / ترجمہ">Documentation / translation</span></label>
+                  <label><input type="checkbox" name="help" value="Outreach & onboarding"> <span data-en="Outreach &amp; onboarding" data-ur="آؤٹ ریچ اور آن بورڈنگ">Outreach &amp; onboarding</span></label>
+                  <label><input type="checkbox" name="help" value="Software & automation"> <span data-en="Software &amp; automation" data-ur="سافٹ ویئر اور آٹومیشن">Software &amp; automation</span></label>
+                  <label><input type="checkbox" name="help" value="Testing & drills"> <span data-en="Testing &amp; drills" data-ur="ٹیسٹنگ اور مشقیں">Testing &amp; drills</span></label>
                 </div>
               </div>
-              <div class="field"><label for="f-message">Anything else? <span class="muted">(optional)</span></label><textarea id="f-message" name="message" placeholder="What do you want the mesh to do for you? What's your roof like?"></textarea></div>
+              <div class="field"><label for="f-message"><span data-en="Anything else?" data-ur="کچھ اور؟">Anything else?</span> <span class="muted" data-en="(optional)" data-ur="(اختیاری)">(optional)</span></label><textarea id="f-message" name="message" data-placeholder-en="What do you want the mesh to do for you? What's your roof like?" data-placeholder-ur="آپ میش سے کیا چاہتے ہیں؟ آپ کی چھت کیسی ہے؟" placeholder="What do you want the mesh to do for you? What's your roof like?"></textarea></div>
               <div class="field">
-                <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I understand PAK-MESH is a volunteer community, that this is not an emergency service, and that my details are used only to contact me about joining.</span></label>
+                <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span class="i18n" lang="en">I understand PAK-MESH is a volunteer community, that this is not an emergency service, and that my details are used only to contact me about joining.</span><span class="i18n" lang="ur" dir="rtl">میں سمجھتا/سمجھتی ہوں کہ PAK-MESH ایک رضاکارانہ کمیونٹی ہے، یہ ایمرجنسی سروس نہیں ہے، اور میری معلومات صرف شامل ہونے کے بارے میں رابطے کے لیے استعمال ہوں گی۔</span></label>
               </div>
               <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-              <button class="btn btn--primary btn--block" type="submit" id="form-submit">Send join request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="small muted" style="margin:0">Submissions go through FormSubmit to the maintainers' email. Nothing is stored on this site.</p>
+              <button class="btn btn--primary btn--block" type="submit" id="form-submit"><span class="submit-label" data-en="Send join request" data-ur="شامل ہونے کی درخواست بھیجیں">Send join request</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="small muted" style="margin:0" data-en="Submissions go through FormSubmit to the maintainers' email. Nothing is stored on this site." data-ur="جمع کرانا FormSubmit کے ذریعے رضاکاروں کے ای میل پر جاتا ہے۔ اس سائٹ پر کچھ محفوظ نہیں ہوتا۔">Submissions go through FormSubmit to the maintainers' email. Nothing is stored on this site.</p>
             </form>
 
             <div class="form-success is-hidden" id="form-success">
               <div class="big"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
-              <h3>Request sent</h3>
-              <p class="muted">Thanks — a volunteer will be in touch with the invites and your member-channel QR code. In the meantime, the <a href="#start">setup guide</a> and the <a href="#hardware">hardware page</a> are worth a read.</p>
-              <button class="btn btn--ghost" type="button" id="form-again">Send another request</button>
+              <h3><span class="i18n" lang="en">Request sent</span><span class="i18n" lang="ur" dir="rtl">درخواست بھیج دی گئی</span></h3>
+              <p class="muted"><span class="i18n" lang="en">Thanks — a volunteer will be in touch with the invites and your member-channel QR code. In the meantime, the <a href="#start">setup guide</a> and the <a href="#hardware">hardware page</a> are worth a read.</span><span class="i18n" lang="ur" dir="rtl">شکریہ — ایک رضاکار جلد دعوت ناموں اور ممبر چینل کے QR کوڈ کے ساتھ رابطہ کرے گا۔ اس دوران <a href="#start">سیٹ اپ گائیڈ</a> اور <a href="#hardware">ہارڈویئر کا صفحہ</a> پڑھ لیں۔</span></p>
+              <button class="btn btn--ghost" type="button" id="form-again" data-en="Send another request" data-ur="ایک اور درخواست بھیجیں">Send another request</button>
             </div>
           </div>
         </div>
@@ -1003,6 +1272,8 @@
             <li><a href="#hardware">Hardware</a></li>
             <li><a href="#radio">Radio plan</a></li>
             <li><a href="#map">Live map</a></li>
+            <li><a href="#news">News &amp; drills</a></li>
+            <li><a href="#emergency">Emergency protocol</a></li>
             <li><a href="#kb">Knowledge base</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#about">About</a></li>

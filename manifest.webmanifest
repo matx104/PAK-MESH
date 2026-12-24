@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PAK-MESH — Pakistan's community LoRa mesh",
+  "short_name": "PAK-MESH",
+  "description": "Off-grid text messaging that hops node to node across Karachi. Setup guide, radio plan, emergency protocol and knowledge base — works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f0d",
+  "theme_color": "#0a0f0d",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Setup guide", "short_name": "Setup", "url": "./#start" },
+    { "name": "Radio plan", "short_name": "Radio", "url": "./#radio" },
+    { "name": "Emergency protocol", "short_name": "Emergency", "url": "./#emergency" }
+  ]
+}
