@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Every section lives in index.html; hash routes (#start, #radio…) are not separate URLs.
+Sitemap: https://matx104.github.io/PAK-MESH/sitemap.xml

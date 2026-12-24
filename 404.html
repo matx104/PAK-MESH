@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — PAK-MESH</title>
+  <meta name="description" content="That page doesn't exist. PAK-MESH — Pakistan's community LoRa mesh, based in Karachi.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem("pm-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        r.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+    .nf .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(4rem, 20vw, 9rem); font-weight: 800; line-height: 1; color: var(--brand); letter-spacing: -.04em; }
+    .nf h1 { font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 12px 0 8px; }
+    .nf p { color: var(--muted); max-width: 480px; margin: 0 auto 22px; }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div>
+      <div class="code">404</div>
+      <h1>No signal on this frequency.</h1>
+      <p>That page doesn't exist — the link may be old. Everything lives on one page, so start from the top.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--primary" href="./">Go to PAK-MESH</a>
+        <a class="btn btn--ghost" href="./#start">Setup guide</a>
+        <a class="btn btn--ghost" href="./#emergency">Emergency protocol</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -19,14 +19,16 @@ sw.js               service worker — offline guide (CORE list must include new
 manifest.webmanifest  installable web app
 data/*.json         news, events, firmware, nodes (registry), gallery, hardware (tested)
 docs/               knowledge base: decisions/ (ADRs), guides/, community/, sources.md, README.md (index)
-scripts/            verify-site.js, check-links.py, build-assets.js, set-site-url.js
+scripts/            verify-site.js, a11y.js, serve.js, check-links.py, build-feed.js, build-assets.js, optimize-images.py, set-site-url.js
+404.html            the only other HTML file (GitHub Pages serves it for unknown paths)
 assets/             logo, icons, QR codes, social preview, gallery/
 .github/            CI workflow, issue templates, PR template
 ```
 
 ## Hard constraints
 
-- **Single `index.html`.** Do not split the site into multiple HTML pages. A new
+- **Single `index.html`.** Do not split the site into multiple HTML pages (`404.html` is the one exception —
+  it is GitHub Pages infrastructure, not a section). A new
   section is a `<section class="page" id="route" data-title="…">` with a matching nav
   link (`data-route="route"`). The router reads sections from the DOM.
 - **Hash routes without a slash** (`#start`, `#radio`, `#join`). The section `id`
@@ -53,12 +55,12 @@ assets/             logo, icons, QR codes, social preview, gallery/
 ## Verify before finishing
 
 ```bash
-python3 scripts/check-links.py                        # JSON, internal links, secrets
-python3 -m http.server 8080 &                         # then, with playwright installed:
-node scripts/verify-site.js http://127.0.0.1:8080/    # every route at 1280 + 390 px, EN + UR, search, form, offline, no-JS
+python3 scripts/check-links.py     # JSON, internal links, secrets
+node scripts/verify-site.js        # 205 checks, serves the repo itself: every route at 1280 + 390 px, EN + UR, search, form, offline, CSP, 404, no-JS
+node scripts/a11y.js               # axe-core, every route/theme/language; fails on serious findings
 ```
 
-CI runs both on every PR. Manual checks if you prefer: every nav route renders;
+CI runs all three on every PR. After editing `data/news.json` run `node scripts/build-feed.js` (CI fails if `news.xml` is stale). Manual checks if you prefer: every nav route renders;
 `document.title` updates; phone width (~390 px) has no horizontal overflow; light/dark
 and English/اردو toggles persist; no console errors; `data/*.json` is valid JSON.
 

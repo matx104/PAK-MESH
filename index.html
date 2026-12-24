@@ -9,6 +9,12 @@
   <meta name="theme-color" content="#0a0f0d" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f7f5" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://matx104.github.io/PAK-MESH/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1oojTHqFm5yKzduw/vq9DY/l9QrstoQWX/2Yh7Ewrik='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src https://meshmap.live; manifest-src 'self'; worker-src 'self'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="alternate" type="application/rss+xml" title="PAK-MESH news" href="news.xml">
+  <script type="application/ld+json" id="site-schema">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://matx104.github.io/PAK-MESH/#org","name":"PAK-MESH","url":"https://matx104.github.io/PAK-MESH/","description":"PAK-MESH is a volunteer-run Meshtastic LoRa mesh in Karachi, Pakistan: off-grid text messaging that hops node to node. Independent community, not affiliated with Meshtastic LLC.","areaServed":[{"@type":"City","name":"Karachi"},{"@type":"Country","name":"Pakistan"}],"founder":[{"@type":"Person","name":"Omair Aslam","jobTitle":"Chair"},{"@type":"Person","name":"Anwaar ul Hassan","jobTitle":"Vice Chair"},{"@type":"Person","name":"Muhammad Abdullah Tariq"},{"@type":"Person","name":"Asad Haqqui"}],"sameAs":["https://github.com/matx104/PAK-MESH","https://www.reddit.com/r/MeshtasticPK/","https://chat.whatsapp.com/IQjiNSfni8e1m86p2GLKcP"]},{"@type":"WebSite","@id":"https://matx104.github.io/PAK-MESH/#website","url":"https://matx104.github.io/PAK-MESH/","name":"PAK-MESH","inLanguage":["en","ur"],"publisher":{"@id":"https://matx104.github.io/PAK-MESH/#org"}},{"@type":"FAQPage","@id":"https://matx104.github.io/PAK-MESH/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need a licence to transmit?کیا ٹرانسمٹ کرنے کے لیے لائسنس چاہیے؟","acceptedAnswer":{"@type":"Answer","text":"Short-range devices inside PTA's band limits may be used without an individual licence, on a secondary, non-interference basis. But the framework also makes type approval a written condition, hobby boards are unlikely to hold it, and the framework doesn't say whether a private mesh needs anything more. We operate inside the limits, keep the network private and non-commercial, and recommend asking PTA in writing if you need certainty. This is not legal advice. See Radio plan."}},{"@type":"Question","name":"How far does it reach in Karachi?کراچی میں یہ کتنی دور تک چلتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"Planning estimates from the chair's guide: roughly 0.3–1.5 km between two handhelds at street level, 1–2 km (sometimes 3) from a roof node to a handheld in dense blocks, and perhaps 3–10 km with one end on a high roof with a clear view. Each hop extends that further. Height matters far more than transmit power."}},{"@type":"Question","name":"Does it work without mobile coverage or internet?کیا موبائل کوریج یا انٹرنیٹ کے بغیر چلتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"Yes — completely. The internet is only needed to install the app, flash firmware, or (optionally) to forward your node's position to the public map. Messages travel by radio only."}},{"@type":"Question","name":"Is it secure?کیا یہ محفوظ ہے؟","acceptedAnswer":{"@type":"Answer","text":"The member channel is encrypted with a shared 256-bit key that only members hold. Direct messages are end-to-end encrypted to the recipient's node. But the default public channel is readable by anyone, and node IDs and presence are always visible. So: don't use your real name or address on the public channel, and share exact positions only on the member channel."}},{"@type":"Question","name":"How much does it cost?لاگت کتنی ہے؟","acceptedAnswer":{"@type":"Answer","text":"About Rs 6,250 for the common starter board (Heltec V3, December 2026), or roughly Rs 3,025 if you solder your own. Plus a USB cable and any power bank you already own. No subscriptions, no fees."}},{"@type":"Question","name":"Can I join with just my phone, no radio?کیا صرف فون سے شامل ہو سکتے ہیں، ریڈیو کے بغیر؟","acceptedAnswer":{"@type":"Answer","text":"You can join the community chat and follow along, but to talk over the mesh you need a node. The app is a remote control for a radio — without one there's nothing to control."}},{"@type":"Question","name":"Why don't I see PAK-MESH nodes on the map?نقشے پر PAK-MESH کے نوڈز کیوں نظر نہیں آتے؟","acceptedAnswer":{"@type":"Answer","text":"The public map only shows nodes that forward their position over the internet (MQTT uplink). Many of ours deliberately don't, and encrypted channels never expose their traffic. A quiet map is not an empty mesh — check your Nodes list in the app instead."}},{"@type":"Question","name":"Does it work during load-shedding?کیا لوڈشیڈنگ میں چلتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"Yes. A node runs for a long time on a power bank or a small solar panel, and your phone pairs over Bluetooth. Keep a charged power bank for the node and the phone, and test that the bank doesn't switch itself off at the node's low current draw. See the emergency protocol for outages."}},{"@type":"Question","name":"I have a 433 MHz board. Can I use it?میرے پاس 433 MHz بورڈ ہے، استعمال کر سکتا ہوں؟","acceptedAnswer":{"@type":"Answer","text":"No. 433 MHz hardware cannot tune to our 920–925 MHz band. Boards sold as 868/915 MHz can. See Hardware."}},{"@type":"Question","name":"Can I write in Urdu?کیا اردو میں لکھ سکتے ہیں؟","acceptedAnswer":{"@type":"Answer","text":"Yes. Each Urdu letter takes two bytes, so a message holds about 100 Urdu characters instead of 200 Latin ones. Emoji take four bytes each."}},{"@type":"Question","name":"Is this the same as The Things Network Pakistan?کیا یہ The Things Network Pakistan جیسا ہے؟","acceptedAnswer":{"@type":"Answer","text":"No. TTN is LoRaWAN — sensors sending data to the internet through gateways. PAK-MESH is a Meshtastic text mesh between people. Both use LoRa radio, but they are separate systems and not interoperable."}},{"@type":"Question","name":"Is PAK-MESH official Meshtastic?کیا PAK-MESH سرکاری Meshtastic ہے؟","acceptedAnswer":{"@type":"Answer","text":"No. We're an independent community that runs Meshtastic's open-source firmware. Meshtastic is a registered trademark of Meshtastic LLC, and we keep our own name primary so nobody mistakes us for an official chapter."}},{"@type":"Question","name":"My node won't transmit and the region says UNSETنوڈ ٹرانسمٹ نہیں کر رہا اور علاقہ UNSET دکھاتا ہے","acceptedAnswer":{"@type":"Answer","text":"New nodes don't transmit until a region is set. In the app's LoRa settings, set Region: TH. There's no \"Pakistan\" entry — TH is the region whose frequencies sit inside a PTA band."}},{"@type":"Question","name":"Two nodes in the same room can't hear each otherایک ہی کمرے میں دو نوڈز ایک دوسرے کو نہیں سن رہے","acceptedAnswer":{"@type":"Answer","text":"Check, on both: same region (TH), same frequency slot (16), same preset (LongFast), and the member channel added with Replace. A different slot means a different frequency, and the app shows no error. Also check that neither node is still waiting on a region."}},{"@type":"Question","name":"My node went quiet after a lot of trafficزیادہ ٹریفک کے بعد نوڈ خاموش ہو گیا","acceptedAnswer":{"@type":"Answer","text":"Region TH enforces a 10% duty cycle — about six minutes of airtime an hour. It's the firmware protecting the band. Leave \"Override Duty Cycle\" off and wait; it resumes on its own."}},{"@type":"Question","name":"Bluetooth won't pairBluetooth جوڑ نہیں بھیجتا","acceptedAnswer":{"@type":"Answer","text":"Use the PIN shown on the board's screen (123456 on boards without one). On the phone, forget the device in Bluetooth settings and pair again. A full erase in the flasher wipes old pairings."}},{"@type":"Question","name":"I flashed new firmware and my settings are goneنئی فرم ویئر فلش کی تو سیٹنگز غائب ہو گئیں","acceptedAnswer":{"@type":"Answer","text":"Expected after a full erase — it resets keys, channels and pairings. Export your configuration from the app before upgrading, and re-scan the member channel afterwards. Stay on stable releases."}},{"@type":"Question","name":"Messages send but nobody acknowledgesپیغام جاتے ہیں مگر کوئی تسلیم نہیں کرتا","acceptedAnswer":{"@type":"Answer","text":"Either nobody is in range yet, or you're on the public channel, which most members don't watch. Check the Nodes list for anyone heard in the last hour, try from a window or roof, and ask in the member chat for a scheduled test."}}]}]}
+  </script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PAK-MESH">
@@ -115,7 +121,7 @@
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
         </div>
-        <a class="btn btn--ghost btn--emergency" href="#emergency" data-route="emergency"><svg aria-hidden="true"><use href="#i-alert"/></svg><span class="btn-long" data-en="Emergency" data-ur="ہنگامی">Emergency</span></a>
+        <a class="btn btn--ghost btn--emergency" href="#emergency" data-route="emergency" aria-label="Emergency protocol" data-aria-en="Emergency protocol" data-aria-ur="ہنگامی طریقہ کار"><svg aria-hidden="true"><use href="#i-alert"/></svg><span class="btn-long" aria-hidden="true" data-en="Emergency" data-ur="ہنگامی">Emergency</span></a>
         <a class="btn btn--primary" href="#join" data-route="join"><span class="btn-long" data-en="Join the mesh" data-ur="شامل ہوں">Join the mesh</span><span class="btn-short" data-en="Join" data-ur="شامل ہوں">Join</span></a>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -148,7 +154,7 @@
   <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
     <h2 id="search-title" class="sr-only">Search</h2>
     <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site and the knowledge base…" aria-controls="search-results" aria-label="Search">
-    <div id="search-results" role="listbox" aria-label="Results"></div>
+    <div id="search-results" aria-live="polite"></div>
     <p class="search-help" data-en="Press / to search · ↑ ↓ to move · Enter to open · Esc to close" data-ur="تلاش کے لیے / دبائیں · ↑ ↓ حرکت · Enter کھولیں · Esc بند کریں">Press / to search · ↑ ↓ to move · Enter to open · Esc to close</p>
   </dialog>
 
@@ -230,6 +236,7 @@
         </div>
 
         <div class="section section--tight">
+          <h2 class="sr-only" data-en="In an outage, and what's new" data-ur="بندشی کی صورت میں، اور نیا کیا ہے">In an outage, and what's new</h2>
           <div class="grid grid--2">
             <a class="card card--link card--alert" href="#emergency">
               <span class="ico"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
@@ -313,54 +320,56 @@
       </section>
 
       <!-- ===================== ABOUT ===================== -->
-      <section class="page" id="about" data-title="About — PAK-MESH">
+      <section class="page" id="about" data-translated="yes" data-title="About — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — About" data-ur="PAK-MESH — تعارف">PAK-MESH — About</h1>
         <div class="section-head" style="margin-top:8px">
-          <span class="eyebrow">About</span>
-          <h2>A mesh for when it matters, built in the ordinary times.</h2>
-          <p class="lead">PAK-MESH exists so that Karachi has a communications layer that nobody can switch off — and so that a generation of Pakistanis learns radio, firmware and network thinking with their own hands.</p>
+          <span class="eyebrow" data-en="About" data-ur="تعارف">About</span>
+          <h2><span class="i18n" lang="en">A mesh for when it matters, built in the ordinary times.</span><span class="i18n" lang="ur" dir="rtl">میش جو مشکل وقت کے لیے ہے، عام دنوں میں بنایا جاتا ہے۔</span></h2>
+          <p class="lead i18n" lang="en">PAK-MESH exists so that Karachi has a communications layer that nobody can switch off — and so that a generation of Pakistanis learns radio, firmware and network thinking with their own hands.</p>
+          <p class="lead i18n" lang="ur" dir="rtl">PAK-MESH اس لیے موجود ہے کہ کراچی کے پاس ایسا مواصلاتی نظام ہو جسے کوئی بند نہیں کر سکتا — اور اس لیے کہ پاکستان کی ایک نسل ریڈیو، فرم ویئر اور نیٹ ورک کا سوچنا اپنے ہاتھوں سیکھے۔</p>
         </div>
 
         <div class="two-col">
           <div>
-            <h3>What PAK-MESH is</h3>
+            <h3><span class="i18n" lang="en">What PAK-MESH is</span><span class="i18n" lang="ur" dir="rtl">PAK-MESH کیا ہے</span></h3>
             <ul>
-              <li>A <strong>text-messaging mesh</strong>: short messages (about 200 bytes — roughly 200 Latin characters or 100 in Urdu script) relayed node to node.</li>
-              <li><strong>Community-owned</strong>: founded in Karachi by four volunteers, grown one rooftop at a time.</li>
-              <li><strong>Open</strong>: open firmware, open knowledge base, open membership. Everything we decide is written down.</li>
-              <li><strong>Encrypted where it counts</strong>: a members-only channel and end-to-end direct messages.</li>
-              <li>Currently a <strong>successful proof of concept</strong>, onboarding its first wider cohort of operators.</li>
+              <li><span class="i18n" lang="en">A <strong>text-messaging mesh</strong>: short messages (about 200 bytes — roughly 200 Latin characters or 100 in Urdu script) relayed node to node.</span><span class="i18n" lang="ur" dir="rtl">ایک <strong>ٹیکسٹ پیغامات کا میش</strong>: مختصر پیغامات (تقریباً 200 بائٹس — 200 انگریزی حروف یا 100 اردو حروف) ایک نوڈ سے دوسرے نوڈ تک۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Community-owned</strong>: founded in Karachi by four volunteers, grown one rooftop at a time.</span><span class="i18n" lang="ur" dir="rtl"><strong>کمیونٹی کی ملکیت</strong>: کراچی میں چار رضاکاروں نے بنایا، ایک ایک چھت کے ساتھ بڑھا۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Open</strong>: open firmware, open knowledge base, open membership. Everything we decide is written down.</span><span class="i18n" lang="ur" dir="rtl"><strong>کھلا</strong>: کھلا فرم ویئر، کھلا نالج بیس، کھلی رکنیت۔ جو کچھ ہم طے کرتے ہیں وہ لکھا جاتا ہے۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Encrypted where it counts</strong>: a members-only channel and end-to-end direct messages.</span><span class="i18n" lang="ur" dir="rtl"><strong>جہاں ضروری ہے خفیہ</strong>: صرف ممبرز کا چینل اور ازخود خفیہ ذاتی پیغامات۔</span></li>
+              <li><span class="i18n" lang="en">Currently a <strong>successful proof of concept</strong>, onboarding its first wider cohort of operators.</span><span class="i18n" lang="ur" dir="rtl">فی الحال ایک <strong>کامیاب ثبوتِ تصور</strong>، اپنے پہلے وسیع آپریٹرز کے گروپ کو شامل کر رہا ہے۔</span></li>
             </ul>
           </div>
           <div>
-            <h3>What PAK-MESH is not</h3>
+            <h3><span class="i18n" lang="en">What PAK-MESH is not</span><span class="i18n" lang="ur" dir="rtl">PAK-MESH کیا نہیں ہے</span></h3>
             <ul>
-              <li><strong>Not the internet.</strong> No photos, video or browsing. LoRa trades speed for range.</li>
-              <li><strong>Not an emergency service.</strong> Call 15 (police), 1122 (rescue) or 115 (Edhi) first. The mesh is a supplement, not a substitute — see the <a href="#emergency">emergency protocol</a>.</li>
-              <li><strong>Not a commercial network</strong> and not affiliated with Meshtastic LLC. <em>Meshtastic</em> is their registered trademark; we're an independent community that runs their open-source firmware.</li>
-              <li><strong>Not guaranteed delivery.</strong> Messages are best-effort. If it matters, ask for a reply.</li>
+              <li><span class="i18n" lang="en"><strong>Not the internet.</strong> No photos, video or browsing. LoRa trades speed for range.</span><span class="i18n" lang="ur" dir="rtl"><strong>انٹرنیٹ نہیں۔</strong> تصویریں، ویڈیو یا براؤزنگ نہیں۔ LoRa رفتار کے بدلے رینج دیتا ہے۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Not an emergency service.</strong> Call 15 (police), 1122 (rescue) or 115 (Edhi) first. The mesh is a supplement, not a substitute — see the <a href="#emergency">emergency protocol</a>.</span><span class="i18n" lang="ur" dir="rtl"><strong>ایمرجنسی سروس نہیں۔</strong> پہلے 15 (پولیس)، 1122 (ریسکیو) یا 115 (ایدھی) کو کال کریں۔ میش تکمیل ہے، متبادل نہیں — <a href="#emergency">ہنگامی طریقہ کار</a> دیکھیں۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Not a commercial network</strong> and not affiliated with Meshtastic LLC. <em>Meshtastic</em> is their registered trademark; we're an independent community that runs their open-source firmware.</span><span class="i18n" lang="ur" dir="rtl"><strong>تجارتی نیٹ ورک نہیں</strong>، اور Meshtastic LLC سے وابستہ نہیں۔ <em>Meshtastic</em> ان کا درج تجارتی نشان ہے؛ ہم ایک آزاد کمیونٹی ہیں جو ان کا اوپن سورس فرم ویئر چلاتی ہے۔</span></li>
+              <li><span class="i18n" lang="en"><strong>Not guaranteed delivery.</strong> Messages are best-effort. If it matters, ask for a reply.</span><span class="i18n" lang="ur" dir="rtl"><strong>ترسیل کی ضمانت نہیں۔</strong> پیغام بہترین کوشش پر ہیں۔ اہم ہو تو جواب مانگیں۔</span></li>
             </ul>
           </div>
         </div>
 
         <div class="section">
           <div class="section-head">
-            <span class="eyebrow">Why Karachi</span>
-            <h2>Dense city, tall buildings, fragile links</h2>
+            <span class="eyebrow" data-en="Why Karachi" data-ur="کراچی کیوں">Why Karachi</span>
+            <h2><span class="i18n" lang="en">Dense city, tall buildings, fragile links</span><span class="i18n" lang="ur" dir="rtl">گنجان شہر، اونچی عمارتیں، نازک لنکس</span></h2>
           </div>
           <div class="grid grid--3">
-            <div class="card"><h3>Outages happen</h3><p>Load-shedding, monsoon flooding and backhaul cuts all take mobile networks down. A radio mesh with a power bank doesn't care.</p></div>
-            <div class="card"><h3>Height beats power</h3><p>Karachi's density kills street-level range. One rooftop node per neighbourhood changes the map more than any amplifier could. That's why we organise relays.</p></div>
-            <div class="card"><h3>Nobody had done it here</h3><p>Pakistan has no official Meshtastic group in the global directory yet. We're building it from scratch — and documenting everything so the next city doesn't have to.</p></div>
+            <div class="card"><h3><span class="i18n" lang="en">Outages happen</span><span class="i18n" lang="ur" dir="rtl">بندشیں ہوتی رہتی ہیں</span></h3><p><span class="i18n" lang="en">Load-shedding, monsoon flooding and backhaul cuts all take mobile networks down. A radio mesh with a power bank doesn't care.</span><span class="i18n" lang="ur" dir="rtl">لوڈشیڈنگ، مون سون کا سیلاب اور بیک ہال کٹ — سب موبائل نیٹ ورک گرا دیتے ہیں۔ پاور بینک والا ریڈیو میش ان کی پرواہ نہیں کرتا۔</span></p></div>
+            <div class="card"><h3><span class="i18n" lang="en">Height beats power</span><span class="i18n" lang="ur" dir="rtl">اونچائی طاقت سے بہتر</span></h3><p><span class="i18n" lang="en">Karachi's density kills street-level range. One rooftop node per neighbourhood changes the map more than any amplifier could. That's why we organise relays.</span><span class="i18n" lang="ur" dir="rtl">کراچی کی گنجائش گلی کی سطح کی رینج مار دیتی ہے۔ ہر محلے میں ایک چھت والا نوڈ کسی بھی ایمپلیفائر سے زیادہ نقشہ بدل دیتا ہے۔ اسی لیے ہم ریلے منظم کرتے ہیں۔</span></p></div>
+            <div class="card"><h3><span class="i18n" lang="en">Nobody had done it here</span><span class="i18n" lang="ur" dir="rtl">یہاں اس سے پہلے کسی نے نہیں کیا</span></h3><p><span class="i18n" lang="en">Pakistan has no official Meshtastic group in the global directory yet. We're building it from scratch — and documenting everything so the next city doesn't have to.</span><span class="i18n" lang="ur" dir="rtl">عالمی ڈائریکٹری میں پاکستان کا کوئی سرکاری Meshtastic گروپ ابھی نہیں۔ ہم اسے شروع سے بنا رہے ہیں — اور سب کچھ دستاویز کر رہے ہیں تاکہ اگلے شہر کو نہ کرنا پڑے۔</span></p></div>
           </div>
         </div>
 
         <div class="section">
-          <div class="section-head"><span class="eyebrow">Roadmap</span><h2>Proof of concept → pilot → city mesh</h2></div>
+          <div class="section-head"><span class="eyebrow" data-en="Roadmap" data-ur="روڈ میپ">Roadmap</span><h2><span class="i18n" lang="en">Proof of concept → pilot → city mesh</span><span class="i18n" lang="ur" dir="rtl">ثبوتِ تصور ← پائلٹ ← شہر کا میش</span></h2></div>
           <ol class="timeline">
-            <li class="done"><span class="marker">✓</span><h3>Proof of concept <span class="pill pill--live">done</span></h3><p>Founders' nodes talk to each other across Karachi. Radio plan chosen and written up. <strong>Outcome: successful.</strong></p></li>
-            <li class="now"><span class="marker">●</span><h3>Pilot cohort <span class="pill">now</span></h3><p>Onboard the first 10–20 member nodes, light up 1–2 rooftop relays, run a monthly check-in drill. <a href="#join">Request to join</a> or offer a rooftop.</p></li>
-            <li><span class="marker">3</span><h3>City mesh</h3><p>Continuous coverage between major districts, a public node registry, and a directory listing in the Meshtastic local groups page and MeshAtlas.</p></li>
-            <li><span class="marker">4</span><h3>National chapters</h3><p>Repeat the playbook in Lahore and Islamabad with the same radio plan and knowledge base. Same standard, more cities.</p></li>
+            <li class="done"><span class="marker">✓</span><h3><span class="i18n" lang="en">Proof of concept</span><span class="i18n" lang="ur" dir="rtl">ثبوتِ تصور</span> <span class="pill pill--live" data-en="done" data-ur="مکمل">done</span></h3><p><span class="i18n" lang="en">Founders' nodes talk to each other across Karachi. Radio plan chosen and written up. <strong>Outcome: successful.</strong></span><span class="i18n" lang="ur" dir="rtl">بانیوں کے نوڈز کراچی بھر میں ایک دوسرے سے بات کرتے ہیں۔ ریڈیو پلان چنا اور لکھا گیا۔ <strong>نتیجہ: کامیاب۔</strong></span></p></li>
+            <li class="now"><span class="marker">●</span><h3><span class="i18n" lang="en">Pilot cohort</span><span class="i18n" lang="ur" dir="rtl">پائلٹ گروپ</span> <span class="pill" data-en="now" data-ur="ابھی">now</span></h3><p><span class="i18n" lang="en">Onboard the first 10–20 member nodes, light up 1–2 rooftop relays, run a monthly check-in drill. <a href="#join">Request to join</a> or offer a rooftop.</span><span class="i18n" lang="ur" dir="rtl">پہلے 10–20 ممبر نوڈز شامل کریں، 1–2 چھت والے ریلے چلائیں، ماہانہ چیک اِن مشق کریں۔ <a href="#join">شامل ہونے کی درخواست دیں</a> یا چھت کی پیشکش کریں۔</span></p></li>
+            <li><span class="marker">3</span><h3><span class="i18n" lang="en">City mesh</span><span class="i18n" lang="ur" dir="rtl">شہر کا میش</span></h3><p><span class="i18n" lang="en">Continuous coverage between major districts, a public node registry, and a directory listing in the Meshtastic local groups page and MeshAtlas.</span><span class="i18n" lang="ur" dir="rtl">بڑے اضلاع کے درمیان مسلسل کوریج، عوامی نوڈ رجسٹری، اور Meshtastic local groups صفحہ اور MeshAtlas میں درج ہونا۔</span></p></li>
+            <li><span class="marker">4</span><h3><span class="i18n" lang="en">National chapters</span><span class="i18n" lang="ur" dir="rtl">قومی چیپٹرز</span></h3><p><span class="i18n" lang="en">Repeat the playbook in Lahore and Islamabad with the same radio plan and knowledge base. Same standard, more cities.</span><span class="i18n" lang="ur" dir="rtl">لاہور اور اسلام آباد میں وہی ریڈیو پلان اور نالج بیس کے ساتھ دہرائیں۔ ایک معیار، زیادہ شہر۔</span></p></li>
           </ol>
           <p class="small muted" style="margin-top:18px">Targets and exit criteria: <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/community/roadmap.md" target="_blank" rel="noopener">docs/community/roadmap.md</a></p>
         </div>
@@ -368,17 +377,18 @@
         <div class="section">
           <div class="cta-band">
             <div>
-              <span class="eyebrow">The people</span>
-              <h2>Four founders, one radio plan</h2>
-              <p>PAK-MESH started as a proof of concept among four people in Karachi. It's grown by teaching, not by gatekeeping.</p>
+              <span class="eyebrow" data-en="The people" data-ur="لوگ">The people</span>
+              <h2><span class="i18n" lang="en">Four founders, one radio plan</span><span class="i18n" lang="ur" dir="rtl">چار بانی، ایک ریڈیو پلان</span></h2>
+              <p><span class="i18n" lang="en">PAK-MESH started as a proof of concept among four people in Karachi. It's grown by teaching, not by gatekeeping.</span><span class="i18n" lang="ur" dir="rtl">PAK-MESH کراچی میں چار لوگوں کے درمیان ثبوتِ تصور کے طور پر شروع ہوا۔ یہ سکھا کر بڑھا ہے، روک کر نہیں۔</span></p>
             </div>
-            <div class="actions"><a class="btn btn--primary" href="#team">Meet the team</a><a class="btn btn--ghost" href="#kb">Read the knowledge base</a></div>
+            <div class="actions"><a class="btn btn--primary" href="#team" data-en="Meet the team" data-ur="ٹیم سے ملیں">Meet the team</a><a class="btn btn--ghost" href="#kb" data-en="Read the knowledge base" data-ur="نالج بیس پڑھیں">Read the knowledge base</a></div>
           </div>
         </div>
       </section>
 
       <!-- ===================== START (onboarding) ===================== -->
       <section class="page" id="start" data-title="Start here — 15-minute setup — PAK-MESH" data-translated="yes">
+        <h1 class="sr-only" data-en="PAK-MESH — Start here" data-ur="PAK-MESH — یہاں سے شروع کریں">PAK-MESH — Start here</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow" data-en="Start here" data-ur="یہاں سے شروع کریں">Start here</span>
           <h2><span class="i18n" lang="en">Your first node, in eight steps.</span><span class="i18n" lang="ur" dir="rtl">آپ کا پہلا نوڈ، آٹھ مراحل میں۔</span></h2>
@@ -500,6 +510,7 @@
 
       <!-- ===================== APPS ===================== -->
       <section class="page" id="apps" data-title="Apps — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Apps" data-ur="PAK-MESH — ایپس">PAK-MESH — Apps</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">The mobile app</span>
           <h2>Your phone is the screen and keyboard.</h2>
@@ -580,6 +591,7 @@
 
       <!-- ===================== HARDWARE ===================== -->
       <section class="page" id="hardware" data-title="Hardware — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Hardware" data-ur="PAK-MESH — ہارڈویئر">PAK-MESH — Hardware</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">Hardware</span>
           <h2>What to buy, and what to avoid.</h2>
@@ -592,7 +604,7 @@
         </div>
 
         <h3 style="margin-top:28px">Good starter boards</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
           <table>
             <thead><tr><th>Board</th><th>Approx. price</th><th>Why</th><th>Flash as</th></tr></thead>
             <tbody>
@@ -638,7 +650,7 @@
             <h2>What actually works here</h2>
             <p class="sub">Field results from PAK-MESH members and the chair's guide — separate from the list above, which is what the project supports. <a href="https://github.com/matx104/PAK-MESH/issues/new?template=hardware-test.yml" target="_blank" rel="noopener">Submit a test report</a> and it will be added.</p>
           </div>
-          <div class="table-wrap no-js-hide">
+          <div class="table-wrap no-js-hide" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
             <table>
               <thead><tr><th>Board</th><th>Radio</th><th>Firmware</th><th>Antenna</th><th>Result</th><th>Notes</th></tr></thead>
               <tbody id="hardware-body">
@@ -658,52 +670,55 @@
       </section>
 
       <!-- ===================== RADIO PLAN ===================== -->
-      <section class="page" id="radio" data-title="Radio plan — PAK-MESH">
+      <section class="page" id="radio" data-translated="yes" data-title="Radio plan — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Radio plan" data-ur="PAK-MESH — ریڈیو پلان">PAK-MESH — Radio plan</h1>
         <div class="section-head" style="margin-top:8px">
-          <span class="eyebrow">Radio plan</span>
-          <h2>One band. One slot. One preset.</h2>
-          <p class="lead">Everyone uses the same settings so everyone can hear everyone. This is the community standard; the reasoning behind it is written up as <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0001-use-region-th-920-925-mhz.md" target="_blank" rel="noopener">decision record 0001</a>.</p>
+          <span class="eyebrow" data-en="Radio plan" data-ur="ریڈیو پلان">Radio plan</span>
+          <h2><span class="i18n" lang="en">One band. One slot. One preset.</span><span class="i18n" lang="ur" dir="rtl">ایک بینڈ۔ ایک سلاٹ۔ ایک پریسیٹ۔</span></h2>
+          <p class="lead i18n" lang="en">Everyone uses the same settings so everyone can hear everyone. This is the community standard; the reasoning behind it is written up as <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0001-use-region-th-920-925-mhz.md" target="_blank" rel="noopener">decision record 0001</a>.</p>
+          <p class="lead i18n" lang="ur" dir="rtl">سب ایک ہی سیٹنگز استعمال کرتے ہیں تاکہ سب سب کو سن سکیں۔ یہ کمیونٹی کا معیار ہے؛ اس کے پیچھے کا استدلال <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/decisions/0001-use-region-th-920-925-mhz.md" target="_blank" rel="noopener">فیصلہ ریکارڈ 0001</a> میں لکھا ہے۔</p>
         </div>
 
         <div class="spec">
-          <div class="setting"><span class="setting-label"><b>Region</b><small>Sits inside PTA's 920–925 MHz SRD band</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-          <div class="setting"><span class="setting-label"><b>Frequency slot</b><small>Set the number by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-          <div class="setting"><span class="setting-label"><b>Centre frequency</b><small>Slot 16 on TH</small></span><span class="setting-value">923.875 MHz <button class="copy-btn" type="button" data-copy="923.875" aria-label="Copy frequency 923.875 MHz"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-          <div class="setting"><span class="setting-label"><b>Modem preset</b><small>250 kHz bandwidth · SF11 · coding rate 4/5</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
-          <div class="setting"><span class="setting-label"><b>Hop limit</b><small>Relays per message; 3 is the default, 7 the maximum</small></span><span class="setting-value">3</span></div>
-          <div class="setting"><span class="setting-label"><b>Channel bandwidth</b><small>Defined by the preset — don't change it</small></span><span class="setting-value">250 kHz</span></div>
-          <div class="setting"><span class="setting-label"><b>Override duty cycle</b><small>TH stops transmitting at 10% airtime per hour</small></span><span class="setting-value">OFF</span></div>
-          <div class="setting"><span class="setting-label"><b>Device role</b><small>CLIENT for handhelds, CLIENT_BASE for rooftop relays</small></span><span class="setting-value">CLIENT</span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Region" data-ur="علاقہ">Region</b><small data-en="Sits inside PTA's 920–925 MHz SRD band" data-ur="PTA کے 920–925 MHz SRD بینڈ کے اندر">Sits inside PTA's 920–925 MHz SRD band</small></span><span class="setting-value">TH <button class="copy-btn" type="button" data-copy="TH" aria-label="Copy region TH"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Frequency slot" data-ur="فریکوئنسی سلاٹ">Frequency slot</b><small data-en="Set the number by hand on every node" data-ur="ہر نوڈ پر نمبر ہاتھ سے سیٹ کریں">Set the number by hand on every node</small></span><span class="setting-value">16 <button class="copy-btn" type="button" data-copy="16" aria-label="Copy slot 16"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Centre frequency" data-ur="مرکزی فریکوئنسی">Centre frequency</b><small data-en="Slot 16 on TH" data-ur="TH پر سلاٹ 16">Slot 16 on TH</small></span><span class="setting-value">923.875 MHz <button class="copy-btn" type="button" data-copy="923.875" aria-label="Copy frequency 923.875 MHz"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Modem preset" data-ur="موڈیم پریسیٹ">Modem preset</b><small data-en="250 kHz bandwidth · SF11 · coding rate 4/5" data-ur="بینڈوتھ 250 kHz · SF11 · کوڈنگ ریٹ 4/5">250 kHz bandwidth · SF11 · coding rate 4/5</small></span><span class="setting-value">LongFast <button class="copy-btn" type="button" data-copy="LongFast" aria-label="Copy preset LongFast"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Hop limit" data-ur="ہاپ حد">Hop limit</b><small data-en="Relays per message; 3 is the default, 7 the maximum" data-ur="ہر پیغام کے ریلے؛ 3 پہلے سے طے شدہ، 7 زیادہ سے زیادہ">Relays per message; 3 is the default, 7 the maximum</small></span><span class="setting-value">3</span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Channel bandwidth" data-ur="چینل بینڈوتھ">Channel bandwidth</b><small data-en="Defined by the preset — don't change it" data-ur="پریسیٹ سے طے ہوتا ہے — بدل نہیں">Defined by the preset — don't change it</small></span><span class="setting-value">250 kHz</span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Override duty cycle" data-ur="ڈیوٹی سائیکل اووررائیڈ">Override duty cycle</b><small data-en="TH stops transmitting at 10% airtime per hour" data-ur="TH ہوا کا وقت گھنٹے میں 10% پر ٹرانسمٹ روک دیتا ہے">TH stops transmitting at 10% airtime per hour</small></span><span class="setting-value">OFF</span></div>
+          <div class="setting"><span class="setting-label"><b data-en="Device role" data-ur="ڈیوائس کا کردار">Device role</b><small data-en="CLIENT for handhelds, CLIENT_BASE for rooftop relays" data-ur="ہینڈ ہیلڈز کے لیے CLIENT، چھت والے ریلے کے لیے CLIENT_BASE">CLIENT for handhelds, CLIENT_BASE for rooftop relays</small></span><span class="setting-value">CLIENT</span></div>
         </div>
 
         <div class="section">
           <div class="two-col">
             <div>
-              <h3>Transmit power — set it for your antenna</h3>
-              <p>Meshtastic's region maximum is a <em>firmware ceiling</em>, not the legal limit. PTA allows up to <strong>200 mW ERP</strong> on 920–925 MHz, and ERP counts your antenna's gain. Subtract the gain:</p>
-              <div class="table-wrap">
+              <h3><span class="i18n" lang="en">Transmit power — set it for your antenna</span><span class="i18n" lang="ur" dir="rtl">ٹرانسمٹ پاور — اپنے اینٹینا کے مطابق سیٹ کریں</span></h3>
+              <p class="i18n" lang="en">Meshtastic's region maximum is a <em>firmware ceiling</em>, not the legal limit. PTA allows up to <strong>200 mW ERP</strong> on 920–925 MHz, and ERP counts your antenna's gain. Subtract the gain:</p>
+              <p class="i18n" lang="ur" dir="rtl">Meshtastic کی علاقائی زیادہ سے زیادہ حد فرم ویئر کی حد ہے، قانونی حد نہیں۔ PTA 920–925 MHz پر <strong>200 mW ERP</strong> تک اجازت دیتا ہے، اور ERP میں اینٹینا کا gain شامل ہوتا ہے۔ gain اتنا کم کریں:</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
                 <table>
-                  <thead><tr><th>Antenna</th><th>Set power to</th></tr></thead>
+                  <thead><tr><th data-en="Antenna" data-ur="اینٹینا">Antenna</th><th data-en="Set power to" data-ur="پاور سیٹ کریں">Set power to</th></tr></thead>
                   <tbody>
-                    <tr><td>Stock rubber-duck (~2 dBi)</td><td><span class="mono">20 dBm</span></td></tr>
-                    <tr><td>3 dBi roof antenna</td><td><span class="mono">20 dBm</span></td></tr>
-                    <tr><td>8 dBi outdoor</td><td><span class="mono">16 dBm</span></td></tr>
-                    <tr><td>11 dBi outdoor</td><td><span class="mono">13 dBm</span></td></tr>
+                    <tr><td data-en="Stock rubber-duck (~2 dBi)" data-ur="اسٹاک ربر ڈک (~2 dBi)">Stock rubber-duck (~2 dBi)</td><td><span class="mono">20 dBm</span></td></tr>
+                    <tr><td data-en="3 dBi roof antenna" data-ur="چھت کا 3 dBi اینٹینا">3 dBi roof antenna</td><td><span class="mono">20 dBm</span></td></tr>
+                    <tr><td data-en="8 dBi outdoor" data-ur="باہر کا 8 dBi">8 dBi outdoor</td><td><span class="mono">16 dBm</span></td></tr>
+                    <tr><td data-en="11 dBi outdoor" data-ur="باہر کا 11 dBi">11 dBi outdoor</td><td><span class="mono">13 dBm</span></td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="small muted" style="margin-top:10px">On a board with a built-in amplifier, make sure the number you set is the power that comes out. In Meshtastic a setting of <code>0</code> means "region maximum", not zero.</p>
+              <p class="small muted" style="margin-top:10px"><span class="i18n" lang="en">On a board with a built-in amplifier, make sure the number you set is the power that comes out. In Meshtastic a setting of <code>0</code> means "region maximum", not zero.</span><span class="i18n" lang="ur" dir="rtl">بورڈ میں بلٹ اِن ایمپلیفائر ہو تو دیکھیں کہ آپ کا لکھا نمبر وہی پاور ہے جو باہر نکلتی ہے۔ Meshtastic میں <code>0</code> کا مطلب "علاقے کی زیادہ سے زیادہ حد" ہے، صفر نہیں۔</span></p>
             </div>
             <div>
-              <h3>Why not EU_868, US or IN?</h3>
-              <div class="table-wrap">
+              <h3><span class="i18n" lang="en">Why not EU_868, US or IN?</span><span class="i18n" lang="ur" dir="rtl">EU_868، US یا IN کیوں نہیں؟</span></h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
                 <table>
-                  <thead><tr><th>Region</th><th>Fits PTA's table?</th><th>Why</th></tr></thead>
+                  <thead><tr><th data-en="Region" data-ur="علاقہ">Region</th><th data-en="Fits PTA's table?" data-ur="PTA کی جدول میں فٹ؟">Fits PTA's table?</th><th data-en="Why" data-ur="کیوں">Why</th></tr></thead>
                   <tbody>
-                    <tr><td><span class="mono">TH</span> / <span class="mono">TW</span><br><span class="small muted">920–925 MHz</span></td><td class="tbl-ok">Yes</td><td>Highest licence-free allowance (200 mW ERP). TH adds a 10% duty-cycle cap, the more cautious choice.</td></tr>
-                    <tr><td><span class="mono">EU_868</span><br><span class="small muted">869.4–869.65 MHz</span></td><td class="tbl-no">No</td><td>Not inside any band in PTA's SRD table. Some forum threads mention 868 MHz; our reading of the framework says otherwise.</td></tr>
-                    <tr><td><span class="mono">US</span><br><span class="small muted">902–928 MHz</span></td><td class="tbl-no">No</td><td>Overlaps Pakistan's 900 MHz <em>mobile</em> band (880–915 / 925–960 MHz). You'd be transmitting on top of a licensed network.</td></tr>
-                    <tr><td><span class="mono">IN</span> / <span class="mono">NP_865</span><br><span class="small muted">865–868 MHz</span></td><td class="tbl-warn">Too weak</td><td>Allowed, but under 20 mW with a listed range of 10 m. Useless for a mesh.</td></tr>
+                    <tr><td><span class="mono">TH</span> / <span class="mono">TW</span><br><span class="small muted">920–925 MHz</span></td><td class="tbl-ok" data-en="Yes" data-ur="ہاں">Yes</td><td><span class="i18n" lang="en">Highest licence-free allowance (200 mW ERP). TH adds a 10% duty-cycle cap, the more cautious choice.</span><span class="i18n" lang="ur" dir="rtl">سب سے زیادہ لائسنس فری اجازت (200 mW ERP)۔ TH میں 10% ڈیوٹی سائیکل کی حد بھی ہے — زیادہ محتاط انتخاب۔</span></td></tr>
+                    <tr><td><span class="mono">EU_868</span><br><span class="small muted">869.4–869.65 MHz</span></td><td class="tbl-no" data-en="No" data-ur="نہیں">No</td><td><span class="i18n" lang="en">Not inside any band in PTA's SRD table. Some forum threads mention 868 MHz; our reading of the framework says otherwise.</span><span class="i18n" lang="ur" dir="rtl">PTA کی SRD جدول کے کسی بینڈ میں نہیں آتا۔ کچھ فورم تھریڈز میں 868 MHz کا ذکر ہے؛ فریم ورک کے ہمارے مطالعے سے کچھ اور نتیجہ نکلتا ہے۔</span></td></tr>
+                    <tr><td><span class="mono">US</span><br><span class="small muted">902–928 MHz</span></td><td class="tbl-no" data-en="No" data-ur="نہیں">No</td><td><span class="i18n" lang="en">Overlaps Pakistan's 900 MHz <em>mobile</em> band (880–915 / 925–960 MHz). You'd be transmitting on top of a licensed network.</span><span class="i18n" lang="ur" dir="rtl">پاکستان کے 900 MHz <em>موبائل</em> بینڈ (880–915 / 925–960 MHz) پر چڑھ جاتا ہے۔ آپ ایک لائسنس یافتہ نیٹ ورک کے اوپر ٹرانسمٹ کریں گے۔</span></td></tr>
+                    <tr><td><span class="mono">IN</span> / <span class="mono">NP_865</span><br><span class="small muted">865–868 MHz</span></td><td class="tbl-warn" data-en="Too weak" data-ur="بہت کمزور">Too weak</td><td><span class="i18n" lang="en">Allowed, but under 20 mW with a listed range of 10 m. Useless for a mesh.</span><span class="i18n" lang="ur" dir="rtl">اجازت ہے، مگر 20 mW سے کم اور درج رینج 10 میٹر۔ میش کے لیے بے کار۔</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -713,8 +728,9 @@
 
         <div class="section">
           <div class="callout callout--warn">
-            <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-alert"/></svg> Not legal advice — and there are open questions</div>
-            <p>Pakistan's regulator is the <strong>Pakistan Telecommunication Authority (PTA)</strong>; spectrum is coordinated with the Frequency Allocation Board. Short-range devices may be used licence-free inside band limits on a <em>secondary, non-interference</em> basis — but the framework also makes <strong>type approval</strong> a condition, lists a 100 m range for this band, and is silent on <strong>encryption</strong> over SRD links. Hobby boards almost certainly lack type approval. Read the full analysis in <a href="https://omairaslam.com/lora/rules.html" target="_blank" rel="noopener">Radio rules in Pakistan</a> and in <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">our PTA notes</a>. Ask PTA in writing if you need certainty.</p>
+            <div class="callout-title"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-alert"/></svg> <span class="i18n" lang="en">Not legal advice — and there are open questions</span><span class="i18n" lang="ur" dir="rtl">یہ قانونی مشورہ نہیں — اور کچھ سوالات کھلے ہیں</span></div>
+            <p class="i18n" lang="en">Pakistan's regulator is the <strong>Pakistan Telecommunication Authority (PTA)</strong>; spectrum is coordinated with the Frequency Allocation Board. Short-range devices may be used licence-free inside band limits on a <em>secondary, non-interference</em> basis — but the framework also makes <strong>type approval</strong> a condition, lists a 100 m range for this band, and is silent on <strong>encryption</strong> over SRD links. Hobby boards almost certainly lack type approval. Read the full analysis in <a href="https://omairaslam.com/lora/rules.html" target="_blank" rel="noopener">Radio rules in Pakistan</a> and in <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">our PTA notes</a>. Ask PTA in writing if you need certainty.</p>
+            <p class="i18n" lang="ur" dir="rtl">پاکستان کا ریگولیٹر <strong>پاکستان ٹیلی کامنگیشن اتھارٹی (PTA)</strong> ہے؛ اسپیکٹرم فریکوئنسی الاکیشن بورڈ کے ساتھ مربوط ہوتا ہے۔ بینڈ کی حدود کے اندر short-range ڈیوائسز بغیر لائسنس، <em>ثانوی، بغیر مداخلت</em> کی بنیاد پر استعمال ہو سکتی ہیں — مگر فریم ورک <strong>type approval</strong> کو بھی شرط بناتا ہے، اس بینڈ کے لیے 100 میٹر رینج درج کرتا ہے، اور SRD لنکز پر <strong>خفیہ کاری</strong> کے بارے میں خاموش ہے۔ شوقیہ بورڈز کے پاس type approval تقریباً یقینی طور پر نہیں ہوتا۔ مکمل تجزیہ کے لیے <a href="https://omairaslam.com/lora/rules.html" target="_blank" rel="noopener">Radio rules in Pakistan</a> اور <a href="https://github.com/matx104/PAK-MESH/blob/main/docs/guides/radio-rules-and-pta-notes.md" target="_blank" rel="noopener">ہمارے PTA نوٹس</a> پڑھیں۔ یقین چاہیے تو PTA سے تحریری سوال کریں۔</p>
             <ul class="small" style="margin-bottom:0">
               <li>Framework: <a href="https://www.pta.gov.pk/assets/media/2025-12-18-Revised-IoT-and-SRD-Framework-18-Dec-2025.pdf" target="_blank" rel="noopener">PTA Regulatory Framework for Short Range Devices and Terrestrial IoT Services</a> (v1.4, 18 Dec 2025).</li>
               <li>Stop transmitting if you interfere with anything. Keep the network private and non-commercial.</li>
@@ -723,17 +739,18 @@
         </div>
 
         <div class="section">
-          <div class="section-head"><span class="eyebrow">How sure are we?</span><h2>What's verified, what's inferred, what's open</h2></div>
+          <div class="section-head"><span class="eyebrow" data-en="How sure are we?" data-ur="ہم کتنے یقینی ہیں؟">How sure are we?</span><h2><span class="i18n" lang="en">What's verified, what's inferred, what's open</span><span class="i18n" lang="ur" dir="rtl">کیا تصدیق شدہ ہے، کیا استنباطی، کیا کھلا ہوا</span></h2></div>
           <div class="grid grid--3">
-            <div class="card card--flat"><span class="tag tag--verified">verified</span><h3 style="margin-top:12px">The region table</h3><p>TH's frequency range, power ceiling and 10% duty cycle were read from Meshtastic's firmware source by the chair's guide (December 2026).</p></div>
-            <div class="card card--flat"><span class="tag tag--inferred">inferred</span><h3 style="margin-top:12px">Slot 16</h3><p>That slot 16 is 923.875 MHz, and that it lines up with the public LongFast channel, is arithmetic from the region table — not a statement from PTA or Meshtastic.</p></div>
-            <div class="card card--flat"><span class="tag tag--open">open</span><h3 style="margin-top:12px">Authorisation</h3><p>Whether a private mesh needs type approval or any authorisation beyond the SRD limits — and whether encrypted traffic is permitted — is unresolved. We keep the network private and non-commercial, and we're asking PTA.</p></div>
+            <div class="card card--flat"><span class="tag tag--verified" data-en="verified" data-ur="تصدیق شدہ">verified</span><h3 style="margin-top:12px"><span class="i18n" lang="en">The region table</span><span class="i18n" lang="ur" dir="rtl">علاقوں کی جدول</span></h3><p><span class="i18n" lang="en">TH's frequency range, power ceiling and 10% duty cycle were read from Meshtastic's firmware source by the chair's guide (December 2026).</span><span class="i18n" lang="ur" dir="rtl">TH کی فریکوئنسی رینج، پاور حد اور 10% ڈیوٹی سائیکل چیئر مین کی گائیڈ نے Meshtastic کے فرم ویئر سورس سے پڑھی (دسمبر 2026)۔</span></p></div>
+            <div class="card card--flat"><span class="tag tag--inferred" data-en="inferred" data-ur="استنباطی">inferred</span><h3 style="margin-top:12px"><span class="i18n" lang="en">Slot 16</span><span class="i18n" lang="ur" dir="rtl">سلاٹ 16</span></h3><p><span class="i18n" lang="en">That slot 16 is 923.875 MHz, and that it lines up with the public LongFast channel, is arithmetic from the region table — not a statement from PTA or Meshtastic.</span><span class="i18n" lang="ur" dir="rtl">یہ کہ سلاٹ 16 یعنی 923.875 MHz ہے، اور یہ کہ یہ عمومی LongFast چینل سے ملتا ہے، علاقوں کی جدول سے حساب ہے — PTA یا Meshtastic کا بیان نہیں۔</span></p></div>
+            <div class="card card--flat"><span class="tag tag--open" data-en="open" data-ur="کھلا">open</span><h3 style="margin-top:12px"><span class="i18n" lang="en">Authorisation</span><span class="i18n" lang="ur" dir="rtl">اجازت نامہ</span></h3><p><span class="i18n" lang="en">Whether a private mesh needs type approval or any authorisation beyond the SRD limits — and whether encrypted traffic is permitted — is unresolved. We keep the network private and non-commercial, and we're asking PTA.</span><span class="i18n" lang="ur" dir="rtl">کیا نجی میش کو SRD حدود سے آگے type approval یا کوئی اور اجازت چاہیے — اور خفیہ ٹریفک جائز ہے یا نہیں — طے نہیں ہوا۔ ہم نیٹ ورک نجی اور غیر تجارتی رکھتے ہیں، اور PTA سے پوچھ رہے ہیں۔</span></p></div>
           </div>
         </div>
       </section>
 
       <!-- ===================== MAP ===================== -->
       <section class="page" id="map" data-title="Live map — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Live map" data-ur="PAK-MESH — نقشہ">PAK-MESH — Live map</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">Live map</span>
           <h2>The mesh, as far as it reports.</h2>
@@ -771,6 +788,7 @@
 
       <!-- ===================== EMERGENCY ===================== -->
       <section class="page" id="emergency" data-title="Emergency protocol — PAK-MESH" data-translated="yes">
+        <h1 class="sr-only" data-en="PAK-MESH — Emergency protocol" data-ur="PAK-MESH — ہنگامی طریقہ کار">PAK-MESH — Emergency protocol</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow" data-en="Emergency protocol" data-ur="ہنگامی طریقہ کار">Emergency protocol</span>
           <h2><span class="i18n" lang="en">When nothing else works.</span><span class="i18n" lang="ur" dir="rtl">جب کچھ بھی نہ چل رہا ہو۔</span></h2>
@@ -812,7 +830,7 @@
 
         <div class="section">
           <h3><span class="i18n" lang="en">Message formats — keep them Latin and short</span><span class="i18n" lang="ur" dir="rtl">پیغام کے فارمیٹ — مختصر اور انگریزی حروف میں رکھیں</span></h3>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
             <table>
               <thead><tr><th data-en="Purpose" data-ur="مقصد">Purpose</th><th>Format</th><th data-en="Example" data-ur="مثال">Example</th></tr></thead>
               <tbody>
@@ -852,7 +870,7 @@
         <div class="section">
           <h3><span class="i18n" lang="en">The hour: scheduled check-ins</span><span class="i18n" lang="ur" dir="rtl">گھٹے کا منصوبہ — مقررہ چیک اِن</span></h3>
           <p><span class="i18n" lang="en">Find your slot by the <strong>first letter of your node's short name</strong>.</span><span class="i18n" lang="ur" dir="rtl">اپنے نوڈ کے <strong>مختصر نام کے پہلے حرف</strong> سے اپنا سلٹ تلاش کریں۔</span></p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
             <table>
               <thead><tr><th data-en="Minutes past the hour" data-ur="گھٹے کے منٹ">Minutes past the hour</th><th data-en="Who transmits" data-ur="کون بھیجتا ہے">Who transmits</th></tr></thead>
               <tbody>
@@ -909,6 +927,7 @@
 
       <!-- ===================== NEWS ===================== -->
       <section class="page" id="news" data-title="News — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — News" data-ur="PAK-MESH — خبریں">PAK-MESH — News</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">News</span>
           <h2>What's new on the mesh.</h2>
@@ -934,6 +953,7 @@
 
       <!-- ===================== KNOWLEDGE BASE ===================== -->
       <section class="page" id="kb" data-title="Knowledge base — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Knowledge base" data-ur="PAK-MESH — نالج بیس">PAK-MESH — Knowledge base</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">Knowledge base</span>
           <h2>Everything we know, and how sure we are.</h2>
@@ -997,6 +1017,7 @@
 
       <!-- ===================== TEAM ===================== -->
       <section class="page" id="team" data-title="Team — PAK-MESH">
+        <h1 class="sr-only" data-en="PAK-MESH — Team" data-ur="PAK-MESH — ٹیم">PAK-MESH — Team</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">Founders</span>
           <h2>The four who started it.</h2>
@@ -1050,6 +1071,7 @@
 
       <!-- ===================== FAQ ===================== -->
       <section class="page" id="faq" data-title="FAQ & troubleshooting — PAK-MESH" data-translated="yes">
+        <h1 class="sr-only" data-en="PAK-MESH — FAQ and troubleshooting" data-ur="PAK-MESH — عمومی سوالات اور ٹربل شوٹنگ">PAK-MESH — FAQ and troubleshooting</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow">FAQ</span>
           <h2><span class="i18n" lang="en">Questions everyone asks.</span><span class="i18n" lang="ur" dir="rtl">وہ سوالات جو سب پوچھتے ہیں۔</span></h2>
@@ -1141,6 +1163,7 @@
 
       <!-- ===================== JOIN ===================== -->
       <section class="page" id="join" data-title="Join PAK-MESH" data-translated="yes">
+        <h1 class="sr-only" data-en="PAK-MESH — Join PAK-MESH" data-ur="PAK-MESH — شامل ہوں">PAK-MESH — Join PAK-MESH</h1>
         <div class="section-head" style="margin-top:8px">
           <span class="eyebrow" data-en="Join" data-ur="شامل ہوں">Join</span>
           <h2><span class="i18n" lang="en">Get on the mesh.</span><span class="i18n" lang="ur" dir="rtl">میش میں شامل ہوں۔</span></h2>
@@ -1265,7 +1288,7 @@
           <span class="pill pill--live"><span class="dot"></span> Live · 923.875 MHz</span>
         </div>
         <div>
-          <h4>Navigate</h4>
+          <h2>Navigate</h2>
           <ul>
             <li><a href="#start">Start here</a></li>
             <li><a href="#apps">Apps</a></li>
@@ -1282,7 +1305,7 @@
           </ul>
         </div>
         <div>
-          <h4>Community</h4>
+          <h2>Community</h2>
           <ul>
             <li><a href="https://github.com/matx104/PAK-MESH" target="_blank" rel="noopener">GitHub repository</a></li>
             <li><a href="https://www.reddit.com/r/MeshtasticPK/" target="_blank" rel="noopener">r/MeshtasticPK</a></li>
@@ -1294,7 +1317,7 @@
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2>Contact</h2>
           <ul>
             <li><a id="foot-email" href="mailto:muhammad.atx@gmail.com">muhammad.atx@gmail.com</a></li>
             <li><a href="https://github.com/matx104/PAK-MESH/issues" target="_blank" rel="noopener">Report a problem</a></li>

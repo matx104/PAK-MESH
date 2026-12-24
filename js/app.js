@@ -115,6 +115,7 @@
   /* ---------- Language ---------- */
   var langNotice = doc.createElement("div");
   langNotice.className = "toast toast--lang";
+  langNotice.setAttribute("role", "status");
   langNotice.id = "lang-notice";
   langNotice.hidden = true;
   langNotice.innerHTML = '<span data-en="' + STR.en.langNotice + '" data-ur="' + STR.ur.langNotice + '"></span> · <a href="https://github.com/matx104/PAK-MESH/issues/new?template=docs.yml" target="_blank" rel="noopener" data-en="' + STR.en.langHelp + '" data-ur="' + STR.ur.langHelp + '"></a>';
@@ -125,6 +126,7 @@
     if (persist) store.set("pm-lang", l);
     $$("[data-en][data-ur]").forEach(function (el) { el.textContent = el.getAttribute("data-" + l); });
     $$("[data-placeholder-en][data-placeholder-ur]").forEach(function (el) { el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + l)); });
+    $$("[data-aria-en][data-aria-ur]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-aria-" + l)); });
     $$(".lang-toggle button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
     var si = $("#search-input"); if (si) si.setAttribute("placeholder", T().searchPlaceholder);
     var sh = $(".search-help"); if (sh) sh.textContent = sh.getAttribute("data-" + l);
@@ -421,7 +423,7 @@
     var found = search(q), terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!found.length) { results.innerHTML = "<p class=\"search-empty\">" + esc(T().noResults(q)) + "</p>"; return; }
     results.innerHTML = found.map(function (r) {
-      return "<a class=\"search-result\" role=\"option\" href=\"#" + r.e.route + "\"><span class=\"where\">" + esc(r.e.where) + "</span><span class=\"title\">" + esc(r.e.heading) + "</span><span class=\"snippet\">" + mark(r.e.text, terms) + "</span></a>";
+      return "<a class=\"search-result\" href=\"#" + r.e.route + "\"><span class=\"where\">" + esc(r.e.where) + "</span><span class=\"title\">" + esc(r.e.heading) + "</span><span class=\"snippet\">" + mark(r.e.text, terms) + "</span></a>";
     }).join("");
   }
   function openSearch() {
@@ -532,6 +534,17 @@
       window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
     }
   }
+
+  /* ---------- Scrollable tables: unique landmark names from the nearest heading ---------- */
+  $$(".table-wrap[role=region]").forEach(function (tw) {
+    var el = tw, label = "";
+    while (el && !label) {
+      var prev = el.previousElementSibling, parent = el.parentElement;
+      while (prev && !label) { var hd = prev.matches("h1, h2, h3, h4") ? prev : prev.querySelector("h2, h3, h4"); if (hd) label = textOf(hd); prev = prev.previousElementSibling; }
+      el = parent;
+    }
+    if (label) tw.setAttribute("aria-label", label + " — table, scrolls horizontally on small screens");
+  });
 
   /* ---------- Misc ---------- */
   var year = $("#year");

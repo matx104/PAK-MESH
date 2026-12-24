@@ -35,14 +35,15 @@ what to send, when, and in what format. Read it once before you need it.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#emergency`, `#join`…), in English and Urdu. |
+| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#emergency`, `#join`…), in English and Urdu (7 of 13 pages fully translated). |
 | `css/styles.css` | Design system. Dark by default, light toggle, Urdu/RTL rules, mobile-first, no frameworks. |
 | `js/config.js` | **Edit this first.** Links, contact email, chat invites, map centre. |
 | `js/app.js` | Router, theme, language toggle, search, copy buttons, progress tracker, join form, news/events, registry, service worker registration. |
 | `sw.js`, `manifest.webmanifest` | Makes the site installable and the guide readable offline. |
+| `404.html`, `robots.txt`, `sitemap.xml`, `news.xml` | Branded not-found page, crawler files, RSS feed (generated from `data/news.json`). |
 | `data/` | JSON the site reads: `news`, `events`, `firmware`, `nodes` (registry), `gallery`, `hardware` (tested). |
 | `docs/` | The knowledge base: 7 decision records, 7 guides, 9 community docs, sources. |
-| `scripts/` | `verify-site.js` (end-to-end checks), `check-links.py` (JSON/links/secrets), `build-assets.js`, `set-site-url.js`. |
+| `scripts/` | `verify-site.js` (205 end-to-end checks), `a11y.js` (axe-core), `check-links.py` (JSON/links/secrets), `build-feed.js` (RSS), `build-assets.js`, `optimize-images.py`, `set-site-url.js`. |
 | `.github/` | CI workflow, issue templates (site, docs, proposal, hardware test), PR template. |
 
 No build step. No dependencies to serve. No analytics. Push to `main` and GitHub Pages serves it.
@@ -84,14 +85,20 @@ Every claim is labelled **verified / inferred / open**.
 ## Checking your change
 
 ```bash
-python3 -m http.server 8080                      # preview at http://localhost:8080/
 python3 scripts/check-links.py                   # JSON, internal links, secret patterns
-npm install --no-save playwright && npx playwright install chromium
-node scripts/verify-site.js http://127.0.0.1:8080/ # every route, theme, language, search, form, offline
+npm install --no-save playwright axe-core && npx playwright install chromium
+node scripts/verify-site.js                      # 205 checks: every route, theme, language, search, form, offline, CSP, 404
+node scripts/a11y.js                             # axe-core across every route, theme and language (serves the repo itself)
 ```
 
-GitHub Actions runs both checks on every pull request and on `main`, and a monthly
-external link check. Editing only markdown or JSON? The static check is enough.
+No separate server needed — the scripts serve the repo on a local port. GitHub Actions
+runs all three on every pull request and on `main`, a monthly external link check, and
+checks that `news.xml` matches `data/news.json` (run `node scripts/build-feed.js` after
+editing the news). Editing only markdown or JSON? The static check is enough.
+
+Other scripts: `scripts/build-assets.js` regenerates icons and the social preview from
+`assets/logo.svg`; `scripts/optimize-images.py` shrinks them (needs Pillow);
+`scripts/set-site-url.js` rewrites the site URL and contact email everywhere (for a custom domain).
 
 ## Founders
 

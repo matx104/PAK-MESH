@@ -1,8 +1,14 @@
 /*
  * PAK-MESH service worker — makes the guide work offline.
- * Strategy: navigations are network-first (fresh page when online, cached page when not);
- * everything else is stale-while-revalidate (instant from cache, updated in the background).
- * Only same-origin GET requests are handled. The live map and the join form always go to the network.
+ *
+ * Strategy
+ *  - pages, code (scripts, styles), data JSON and the worker itself: network-first.
+ *    An online visitor always gets the version that matches the page; the cache is
+ *    only used when the network fails.
+ *  - images and everything else: stale-while-revalidate (instant from cache, updated
+ *    in the background).
+ * Only same-origin GET requests are handled. The live map and the join form always
+ * go to the network.
  */
 var CACHE = "pakmesh-v1";
 var CORE = [
@@ -44,20 +50,29 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function save(req, res) {
+  var copy = res.clone();
+  caches.open(CACHE).then(function (c) { c.put(req, copy); });
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === "navigate") {
+  var isNav = req.mode === "navigate";
+  var isCode = /^(script|style|worker|manifest)$/.test(req.destination) || /\/data\/[^/]+\.json$/.test(url.pathname) || /\/sw\.js$/.test(url.pathname);
+
+  if (isNav || isCode) {
     event.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        if (res && res.ok) save(isNav ? "index.html" : req, res);
         return res;
       }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || caches.match("index.html"); });
+        return caches.match(req).then(function (hit) {
+          return hit || (isNav ? caches.match("index.html") : Response.error());
+        });
       })
     );
     return;
@@ -66,10 +81,7 @@ self.addEventListener("fetch", function (event) {
   event.respondWith(
     caches.match(req).then(function (cached) {
       var network = fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
+        if (res && res.ok) save(req, res);
         return res;
       }).catch(function () { return cached; });
       return cached || network;

@@ -51,16 +51,20 @@ package manager for serving the site.
   `data-ur="…"`. Mark a fully translated section with `data-translated="yes"`. Keep
   technical terms (LoRa, firmware, region TH, slot) in Latin script inside Urdu.
 - **Offline.** New core files go in the `CORE` list in `sw.js`.
+- **Accessibility is a hard gate.** Every page has one `h1` (a hidden one on non-home pages), headings never skip
+  levels, scrollable tables carry `tabindex="0"`, icon-only buttons carry `aria-label`, and text meets 4.5:1 in
+  both themes. `scripts/a11y.js` fails the build otherwise.
 
 ## Checking your change
 
 ```bash
-python3 scripts/check-links.py                       # JSON, internal links, secrets
-python3 -m http.server 8080 &                        # then, with playwright installed:
-node scripts/verify-site.js http://127.0.0.1:8080/   # every route at 1280 + 390 px, both languages, search, form, offline
+python3 scripts/check-links.py     # JSON, internal links, secrets
+node scripts/verify-site.js        # with playwright installed; serves the repo itself
+node scripts/a11y.js               # with playwright + axe-core installed
 ```
 
-GitHub Actions runs both on every PR. If you can't run them locally, the PR check will.
+GitHub Actions runs all three on every PR. If you can't run them locally, the PR check will.
+After editing `data/news.json`, run `node scripts/build-feed.js` so `news.xml` stays in sync.
 
 Manual pass: click every nav item at phone width (~390 px) and desktop width; toggle
 dark/light and English/اردو; if you touched the join form, remember the first real

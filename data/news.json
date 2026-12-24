@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-24",
+    "tag": "site",
+    "title": "Urdu, offline mode, search — and an emergency protocol",
+    "body": "The site now switches to اردو, installs as an app that works with no signal, and searches every page. There is an emergency protocol: message formats, check-in slots and coordinators for when the grid or the mobile network fails.",
+    "link": "#emergency"
+  },
+  {
     "date": "2026-12-23",
     "tag": "site",
     "title": "Site and knowledge base are live",

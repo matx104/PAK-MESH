@@ -1,27 +1,30 @@
 #!/usr/bin/env node
 /*
- * End-to-end checks for the PAK-MESH site. Run against a local server:
+ * End-to-end checks for the PAK-MESH site. Serves the repo itself; no other server needed:
  *
- *   python3 -m http.server 8080 &
  *   npm install --no-save playwright && npx playwright install chromium
- *   node scripts/verify-site.js http://127.0.0.1:8080/
+ *   node scripts/verify-site.js            # optional: pass a BASE_URL to test a deployed site
  *
- * Exits non-zero on any failure. No network needed except the local server
- * (external embeds and the form endpoint are mocked or ignored).
+ * Exits non-zero on any failure. No network needed (external embeds and the form
+ * endpoint are mocked or ignored).
  */
 const { chromium } = require('playwright');
+const { startServer } = require('./serve');
 
-const BASE = process.argv[2] || process.env.BASE_URL || 'http://127.0.0.1:8080/';
+const EXTERNAL_BASE = process.argv[2] || process.env.BASE_URL || null;
+let BASE = EXTERNAL_BASE;
 const results = [];
 const ok = (cond, msg) => results.push({ pass: !!cond, msg });
 const EXTERNAL_NOISE = /meshmap|formsubmit|net::|Failed to load resource|ERR_|Whatsapp|chat\.whatsapp/;
 
 (async () => {
+  const server = EXTERNAL_BASE ? null : await startServer();
+  if (server) BASE = server.url;
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const routesOf = (page) => page.evaluate(() => [...document.querySelectorAll('section.page')].map((s) => s.id));
 
   for (const width of [1280, 390]) {
-    const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 }, colorScheme: 'dark' });
+    const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 }, colorScheme: 'dark', bypassCSP: true });
     const page = await ctx.newPage();
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -170,7 +173,7 @@ const EXTERNAL_NOISE = /meshmap|formsubmit|net::|Failed to load resource|ERR_|Wh
   }
 
   // service worker / offline
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, bypassCSP: true });
   const page = await ctx.newPage();
   await page.goto(BASE + '#start', { waitUntil: 'load' });
   const hasSW = await page.evaluate(() => 'serviceWorker' in navigator);
@@ -201,7 +204,24 @@ const EXTERNAL_NOISE = /meshmap|formsubmit|net::|Failed to load resource|ERR_|Wh
   ok(shown >= 13, `no-JS: all ${shown} sections visible as one document`);
   await ctx2.close();
 
+  // ---- content security policy: real visitors are NOT bypassed, so test without the bypass ----
+  const ctxC = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const pgC = await ctxC.newPage(); const csp = [];
+  pgC.on('console', (m) => { if (/Content Security Policy|violates/i.test(m.text())) csp.push(m.text()); });
+  for (const r of ['home', 'start', 'join', 'emergency', 'map']) { await pgC.goto(BASE + '#' + r, { waitUntil: 'load' }); await pgC.waitForTimeout(250); }
+  ok(csp.length === 0, `no Content Security Policy violations${csp.length ? ' -> ' + JSON.stringify(csp.slice(0, 2)) : ''}`);
+  ok((await pgC.getAttribute('html', 'data-theme')) !== null && (await pgC.evaluate(() => document.documentElement.classList.contains('js'))), 'CSP: inline theme/lang script still runs');
+  // structured data parses
+  const ld = await pgC.evaluate(() => { const el = document.getElementById('site-schema'); try { return JSON.parse(el.textContent); } catch (e) { return null; } });
+  ok(ld && ld['@graph'].length === 3 && ld['@graph'][2].mainEntity.length >= 12, 'structured data (Organization, WebSite, FAQPage) parses');
+  // 404 page
+  const r404 = await pgC.goto(BASE + 'no-such-page/', { waitUntil: 'load' });
+  const branded = r404.status() === 404 && /No signal on this frequency/.test(await pgC.textContent('body'));
+  ok(branded ? true : !!EXTERNAL_BASE, branded ? 'branded 404 page served for unknown paths' : (EXTERNAL_BASE ? `404 check skipped: ${EXTERNAL_BASE} returned ${r404.status()} without 404.html` : 'branded 404 page served for unknown paths'));
+  await ctxC.close();
+
   await browser.close();
+  if (server) await server.close();
 
   const failed = results.filter((r) => !r.pass);
   for (const r of results) if (!r.pass) console.log('FAIL', r.msg);

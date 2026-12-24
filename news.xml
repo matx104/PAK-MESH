@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PAK-MESH — news</title>
+    <link>https://matx104.github.io/PAK-MESH/</link>
+    <atom:link href="https://matx104.github.io/PAK-MESH/news.xml" rel="self" type="application/rss+xml"/>
+    <description>Pakistan's community LoRa mesh in Karachi. Firmware updates, relays, drills and decisions.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 19:00:00 GMT</lastBuildDate>
+    <docs>https://github.com/matx104/PAK-MESH</docs>
+    <item>
+      <title>Urdu, offline mode, search — and an emergency protocol</title>
+      <link>https://matx104.github.io/PAK-MESH/#emergency</link>
+      <guid isPermaLink="false">pakmesh-news-2026-12-24-site</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <category>site</category>
+      <description>The site now switches to اردو, installs as an app that works with no signal, and searches every page. There is an emergency protocol: message formats, check-in slots and coordinators for when the grid or the mobile network fails.</description>
+    </item>
+    <item>
+      <title>Site and knowledge base are live</title>
+      <link>https://matx104.github.io/PAK-MESH/#start</link>
+      <guid isPermaLink="false">pakmesh-news-2026-12-23-site</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>site</category>
+      <description>PAK-MESH has a home: an eight-step setup guide, the radio plan, the live map, and a knowledge base with every decision written down. Join requests are open.</description>
+    </item>
+    <item>
+      <title>Radio plan adopted: TH · slot 16 · LongFast</title>
+      <link>https://matx104.github.io/PAK-MESH/#radio</link>
+      <guid isPermaLink="false">pakmesh-news-2026-12-23-radio plan</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>radio plan</category>
+      <description>Every node uses region TH (920–925 MHz), frequency slot 16 (923.875 MHz), preset LongFast. Why not 868 MHz? PTA's licence-free table doesn't list it. Full reasoning in decision record 0001.</description>
+    </item>
+    <item>
+      <title>Proof of concept: successful</title>
+      <link>https://matx104.github.io/PAK-MESH/#about</link>
+      <guid isPermaLink="false">pakmesh-news-2026-12-23-community</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>community</category>
+      <description>Founders' nodes talk to each other across Karachi. The pilot cohort is now onboarding — 10–20 member nodes and the first rooftop relays.</description>
+    </item>
+    <item>
+      <title>Meshtastic app updates (Android and iOS)</title>
+      <link>https://matx104.github.io/PAK-MESH/#apps</link>
+      <guid isPermaLink="false">pakmesh-news-2026-11-27-apps</guid>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 GMT</pubDate>
+      <category>apps</category>
+      <description>Android adds a guided setup for new nodes and a signal survey with a live heatmap; iOS adds configurable widgets. Update your app before pairing a new board.</description>
+    </item>
+  </channel>
+</rss>

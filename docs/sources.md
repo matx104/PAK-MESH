@@ -30,6 +30,7 @@ the page/document on the date shown. If a source changes, update the claim that 
 | [Meshtastic — Google Play](https://play.google.com/store/apps/details?id=com.geeksville.mesh) | Android app: publisher (Meshtastic), 500K+ installs, guided setup, signal survey, "Share channels as Replace or Add"; official Discord `discord.gg/meshtastic`; discussion forum | listing read 2026-12-23 (app updated 27 Nov 2026) |
 | [Meshtastic — App Store](https://apps.apple.com/app/id1586432531) | iOS app: publisher Meshtastic LLC, v2.7.30 (27 Nov 2026), iOS 17.5+, widgets | via iTunes lookup API, 2026-12-23 |
 | [Web flasher](https://flasher.meshtastic.org) · [Web client](https://client.meshtastic.org) | Flashing and configuring from a browser | per the chair's guide |
+| [Meshtastic firmware releases](https://github.com/meshtastic/firmware/releases) (GitHub API) | Newest non-prerelease firmware **2.7.26** (24 Jun 2026); 2.8.x all alpha, latest 2.8.3 (30 Nov 2026). Feeds `data/firmware.json`. | 2026-12-23 |
 | [Wikipedia — Meshtastic](https://en.wikipedia.org/wiki/Meshtastic) | Background | via founders' research |
 
 ## Maps & directories
