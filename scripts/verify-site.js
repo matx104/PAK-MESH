@@ -44,6 +44,10 @@ const EXTERNAL_NOISE = /meshmap|formsubmit|net::|Failed to load resource|ERR_|Wh
       ok(info.active.length === 1 && info.active[0] === r, `${width} #${r}: one active page (${JSON.stringify(info.active)})`);
       ok(info.shown === 1, `${width} #${r}: only one page displayed`);
       ok(info.title.includes('PAK-MESH'), `${width} #${r}: title "${info.title}"`);
+      if (info.overflow > 0) {
+        const culprits = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => { const rc = el.getBoundingClientRect(); return rc.right > window.innerWidth + 1 && rc.width > 0; }).slice(0, 5).map((el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').join('.') : ''} "${(el.textContent || '').trim().slice(0, 40)}"`));
+        console.log('   overflow culprits:', JSON.stringify(culprits));
+      }
       ok(info.overflow <= 0, `${width} #${r}: no horizontal overflow (${info.overflow}px)`);
       ok(info.current.length > 0 && info.current.every((h) => h === '#' + r), `${width} #${r}: aria-current ${JSON.stringify(info.current)}`);
       const local = errors.filter((e) => !EXTERNAL_NOISE.test(e));
