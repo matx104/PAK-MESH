@@ -43,8 +43,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Serve the site
         run: |
-          python3 -m http.server 8080 --bind 127.0.0.1 &
-          sleep 1
-          curl -sSf http://127.0.0.1:8080/ > /dev/null
+          nohup python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sSf http://127.0.0.1:8080/ > /dev/null 2>&1; then echo "server up after $i tries"; exit 0; fi
+            sleep 0.5
+          done
+          echo "server did not start"; cat /tmp/http.log; exit 1
       - name: Verify every route, theme, language, search, form and offline mode
         run: node scripts/verify-site.js http://127.0.0.1:8080/
