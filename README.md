@@ -35,7 +35,7 @@ what to send, when, and in what format. Read it once before you need it.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#emergency`, `#join`…), in English and Urdu (7 of 13 pages fully translated). |
+| `index.html` | The whole site. Every section is a page inside one file (hash-routed: `#start`, `#radio`, `#emergency`, `#join`…), in English and Urdu (12 of 13 pages fully translated; the knowledge-base index stays English because the documents it links to are English). |
 | `css/styles.css` | Design system. Dark by default, light toggle, Urdu/RTL rules, mobile-first, no frameworks. |
 | `js/config.js` | **Edit this first.** Links, contact email, chat invites, map centre. |
 | `js/app.js` | Router, theme, language toggle, search, copy buttons, progress tracker, join form, news/events, registry, service worker registration. |

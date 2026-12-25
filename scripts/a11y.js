@@ -37,7 +37,7 @@ const AXE = require.resolve('axe-core/axe.min.js');
   for (const width of [1280, 390]) {
     for (const lang of ['en', 'ur']) {
       for (const theme of ['dark', 'light']) {
-        const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, bypassCSP: true }); /* axe is injected inline; real visitors keep the site's CSP */
+        const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, bypassCSP: true, reducedMotion: 'reduce' }); /* axe is injected inline; the site honours reduced motion, so nothing is measured mid-animation; real visitors keep the CSP */
         const page = await ctx.newPage();
         await page.goto(BASE, { waitUntil: 'load' });
         await page.evaluate(([l, t]) => { if (l !== 'en') localStorage.setItem('pm-lang', l); else localStorage.removeItem('pm-lang'); localStorage.setItem('pm-theme', t); }, [lang, theme]);
