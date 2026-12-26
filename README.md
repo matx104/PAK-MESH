@@ -68,6 +68,10 @@ Why not `EU_868` or `US`? Short answer: PTA's licence-free table lists 920–925
 200 mW ERP; 869.4 MHz is not in any listed band, and the US region overlaps Pakistan's
 900 MHz mobile band. Long answer: ADR 0001.
 
+## What is left to do
+
+[`TODO.md`](TODO.md) lists the open tasks and who each one needs (maintainers, the chair, members), with links to the GitHub issues.
+
 ## Knowledge base
 
 Start at [`docs/README.md`](docs/README.md). Highlights:
